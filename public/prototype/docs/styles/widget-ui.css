@@ -1,0 +1,42 @@
+/* Widget spacing is independent of the account-cell UI setting. */
+.workspace-stack .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] :is(.home-card, .new-credit-banner) {
+  border-radius: 24px;
+  /* TUI uses circular corners, not the Future 32px smoothed contour. */
+  clip-path: none !important;
+}
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] :is(.home-accounts[data-account-ui], .new-credit-accounts) { padding: 20px 0 8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] :is(.home-accounts, .new-credit-accounts) > .home-card__header { padding: 0 24px 16px; margin: 0; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-accounts[data-accounts-balance="true"] > .home-card__header { padding-bottom: 8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .accounts-header-balance { padding: 0 24px 16px; margin: 0; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-accounts[data-account-ui] .home-account,
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-credit-accounts .new-credit-account { width: calc(100% - 16px); min-height: 72px; margin: 0 8px; padding: 8px 16px; gap: 16px; border-radius: 16px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-accounts[data-account-ui] .accounts-header-balance + .home-account,
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-credit-accounts > .home-card__header + .new-credit-account { margin-top: -4px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-accounts[data-account-ui] .home-account__avatar,
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-credit-accounts .new-credit-avatar { margin-top: 8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-accounts[data-account-ui] .home-account__copy,
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-credit-accounts .new-credit-copy { padding: 4px 0 8px; gap: 4px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-accounts .home-account-amount { height: auto; min-height: 24px; margin: 0; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-accounts .home-account-kebab { left: 16px; top: 16px; background: white; border: 0; outline: none; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-accounts .account-tui-cards { margin-top: 10px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-accounts:not([data-accounts-page="true"]) { padding-bottom: 8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] :is(.home-all-accounts, .home-hidden-accounts) { width: calc(100% - 16px); min-height: 56px; margin: 16px 8px 0; padding: 4px 16px; border-radius: 8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-savings .new-savings-heading,
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-future-credit .home-credit-summary { padding: 20px 24px 16px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-savings .new-savings-heading h2,
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-future-credit .home-credit-summary h2 { margin-bottom: 8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] :is(.new-savings-callout, .new-future-credit .home-credit-offer) { margin: 0 8px 8px; width: calc(100% - 16px); min-height: 72px; height: auto; padding: 8px 16px; border-radius: 16px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-savings .new-savings-callout { align-items: flex-start; gap: 16px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-savings-callout .new-savings-date { margin-block: 8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-savings-callout .new-savings-details { padding: 4px 0 8px; gap: 4px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-savings-callout .new-savings-title strong { line-height: 24px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-preapproved { padding: 20px 24px 24px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-operations { padding: 20px 16px 24px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-operations > .home-card__header { width: auto; margin: 0 8px -8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) :is(.home-operation-tabs, .home-operation-search, .home-operation-filters, .home-analytics) { margin-inline: 8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-day > h3 { margin-inline: 8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-operation { margin-top: 4px; padding: 8px; border-radius: 8px; }
+@media (hover: hover) {
+  .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-card:not(.home-accounts, .new-credit-accounts, .new-future-credit, .home-operations):hover { filter: drop-shadow(0 6px 17px rgba(0,0,0,.12)); }
+  .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] :is(.home-account, .new-credit-accounts .new-credit-account, .new-savings-callout, .new-future-credit .home-credit-offer):hover { background: rgba(36,74,127,.06); }
+}

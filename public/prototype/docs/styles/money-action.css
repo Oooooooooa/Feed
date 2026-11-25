@@ -1,0 +1,5 @@
+.bbd-money-action { position: relative; isolation: isolate; overflow: hidden; }
+.bbd-gold-ruble { display: block; flex: 0 0 24px; width: 24px; height: 24px; background: linear-gradient(135deg, #ffe6a0 0%, #d39a28 45%, #a66d13 65%, #f6d779 100%); mask: url('../future/assets/home/bbd-payment.svg') center / 24px 24px no-repeat; }
+.bbd-money-action--shine::after { content: ''; position: absolute; z-index: 1; inset: -50% auto -50% -60%; width: 45%; background: linear-gradient(90deg, transparent, rgba(255, 222, 133, .2) 25%, rgba(255, 205, 84, .55) 50%, rgba(255, 239, 186, .3) 75%, transparent); filter: blur(8px); transform: skewX(-22deg); pointer-events: none; animation: bbd-gold-shine 1200ms cubic-bezier(.22,.61,.36,1) 450ms both; }
+@keyframes bbd-gold-shine { 0% { left: -60%; opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { left: 140%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bbd-money-action--shine::after { display: none; } }

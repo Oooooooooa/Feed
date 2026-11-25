@@ -1,0 +1,40 @@
+.display-settings-bar { align-items: flex-start; width: calc(100vw - 192px); max-width: 1560px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); border-radius: 24px; overflow: visible; }
+.display-settings-bar[hidden], .prototype-floating-button[hidden] { display: none !important; }
+.display-settings-bar .prototype-settings { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: flex-start; gap: 12px 16px; align-items: flex-end; overflow: visible; }
+.display-settings-bar .prototype-settings::-webkit-scrollbar { display: none; }
+.display-settings-bar [data-setting-label] { position: relative; margin-top: 22px; }
+.display-settings-bar [data-setting-label]::before { content: attr(data-setting-label); position: absolute; top: -22px; left: 8px; color: rgba(0,0,0,.54); font: 400 12px/16px var(--nav-shell-ui-font); white-space: nowrap; }
+.display-settings-bar .prototype-mode-switch { border-radius: 12px; }
+.display-settings-bar [data-setting-label="Видимых счетов"] { min-width: 108px; }
+.display-settings-bar [data-setting-label="Номер счета"] { min-width: 88px; }
+.display-settings-bar [data-setting-label="Страница счетов"] { min-width: 116px; }
+.display-settings-bar .prototype-mode-switch .prototype-mode-pill { min-height: 32px; border-radius: 10px; }
+.display-settings-bar .prototype-mode-pill[aria-pressed="true"] { box-shadow: 0 1px 4px rgba(0,16,36,.08); }
+.display-settings-bar .prototype-setting-dropdown { flex: 0 0 auto; min-width: var(--setting-label-width, 76px); padding: 0; background: transparent; box-shadow: none; }
+.display-settings-bar .prototype-setting-dropdown > .prototype-mode-pill { display: none; }
+.prototype-setting-select { width: 100%; min-width: 76px; height: 36px; padding: 0 8px; border: 0; border-radius: 10px; background: #f6f7f8; color: rgba(0,0,0,.8); font: 400 13px/20px var(--nav-shell-ui-font); cursor: pointer; }
+.prototype-setting-select:focus-visible { outline: 2px solid #9299a2; outline-offset: 2px; }
+.display-settings-bar .prototype-setting-dropdown::before { left: 0; }
+.prototype-setting-toggles { display: flex; flex: 0 0 auto; gap: 4px; }
+.settings-visibility-button { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; padding: 0; margin-left: 16px; border: 0; border-radius: 50%; background: #fff; color: rgba(0,0,0,.54); cursor: pointer; transition: color 160ms ease, box-shadow 160ms ease; }
+.settings-visibility-button > span { display: block; width: 24px; height: 24px; background: currentColor; mask: center / contain no-repeat; }
+.settings-visibility-button > img { display: block; width: 24px; height: 24px; filter: brightness(0); opacity: .54; }
+.settings-visibility-button:hover > img { opacity: .8; }
+.prototype-floating-button > img { display: block; width: 24px; height: 24px; }
+.prototype-floating-button--settings > img { visibility: visible; filter: brightness(0) invert(1); }
+.prototype-floating-button--chat > img { filter: brightness(0); opacity: .8; }
+.settings-visibility-button:hover { color: rgba(0,0,0,.8); box-shadow: 0 2px 8px rgba(0,16,36,.12); }
+.prototype-floating-actions { position: fixed; z-index: 100; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; }
+.prototype-floating-button { display: grid; place-items: center; width: 56px; height: 56px; padding: 16px; border: 0; border-radius: 999px; cursor: pointer; }
+.prototype-floating-button span { display: block; width: 24px; height: 24px; background: currentColor; mask: center / contain no-repeat; }
+.prototype-floating-button--settings { position: relative; background: rgba(0,0,0,.8); color: white; transition: background-color 160ms ease; }
+.prototype-floating-button--settings:hover { background: #2c2c2e; }
+.prototype-floating-button--settings:active { background: #575b61; }
+.prototype-floating-button--chat { background: #ffdd2d; color: #333; }
+.prototype-floating-button:focus-visible, .settings-visibility-button:focus-visible { outline: 2px solid #9299a2; outline-offset: 3px; }
+.desktop-app .workspace-stack { padding-bottom: calc(var(--settings-panel-space, 112px) + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 767px) {
+  .display-settings-bar { left: 16px; right: 16px; bottom: 96px; width: auto; max-width: none; max-height: calc(100dvh - 112px); overflow-y: auto; padding-inline: 12px; transform: none; }
+  .display-settings-bar .prototype-settings { gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .prototype-floating-button--settings, .settings-visibility-button { transition: none; } }

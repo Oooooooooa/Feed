@@ -1,0 +1,269 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #efefef;
+  font-family:
+    "SF Pro Display",
+    "SF Pro Text",
+    "Segoe UI",
+    sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.page-shell {
+  --frame-width: min(100vw, 430px);
+  --scale: calc(var(--frame-width) / 375);
+  --bottom-svg-width: calc(var(--frame-width) * 395 / 375);
+  display: grid;
+  justify-items: center;
+  min-height: 100vh;
+  padding: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0)),
+    #efefef;
+}
+
+.phone-frame {
+  position: relative;
+  width: var(--frame-width);
+  min-height: 100vh;
+  background: #efefef;
+}
+
+.phone-frame__content {
+  display: grid;
+  gap: calc(20px * var(--scale));
+  padding-top: calc(88px * var(--scale));
+  padding-bottom: calc(40px * var(--scale));
+}
+
+.phone-frame__hero,
+.phone-frame__body {
+  width: 100%;
+  height: auto;
+}
+
+.fixed-ui {
+  position: fixed;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.fixed-nav-blur {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 3;
+  width: var(--frame-width);
+  height: calc(140px * var(--scale));
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fixed-nav-blur::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -25;
+  background: linear-gradient(180deg, rgba(239, 239, 239, 0.32), rgba(239, 239, 239, 0.01));
+  pointer-events: none;
+}
+
+.fixed-nav-controls {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 5;
+  width: var(--frame-width);
+  height: calc(140px * var(--scale));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.fixed-nav-controls__button {
+  position: absolute;
+  top: calc(43px * var(--scale));
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: calc(44px * var(--scale));
+  height: calc(44px * var(--scale));
+  border: 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.16) 44%, rgba(255, 255, 255, 0.08)),
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0) 48%);
+  color: #428bf9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -8px 18px rgba(255, 255, 255, 0.16),
+    inset 10px 10px 20px rgba(255, 255, 255, 0.12),
+    0 10px 28px rgba(31, 31, 31, 0.1);
+  backdrop-filter: blur(30px) saturate(1.28) contrast(1.04);
+  -webkit-backdrop-filter: blur(30px) saturate(1.28) contrast(1.04);
+  pointer-events: auto;
+}
+
+.fixed-nav-controls__button:first-child {
+  left: calc(16px * var(--scale));
+}
+
+.fixed-nav-controls__button:last-child {
+  right: calc(16px * var(--scale));
+}
+
+.fixed-nav-controls__button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 10px 18px rgba(255, 255, 255, 0.2);
+}
+
+.fixed-nav-controls__button::after {
+  content: "";
+  position: absolute;
+  left: calc(6px * var(--scale));
+  right: calc(6px * var(--scale));
+  top: calc(5px * var(--scale));
+  height: calc(14px * var(--scale));
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+  opacity: 0.78;
+}
+
+.fixed-nav-controls__button svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: calc(20px * var(--scale));
+  height: calc(20px * var(--scale));
+}
+
+.fixed-nav-controls__button:first-child svg {
+  width: calc(12px * var(--scale));
+  height: calc(20px * var(--scale));
+}
+
+.fixed-nav-controls__blur-step {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: calc(-1 * var(--step));
+  height: calc((200px - 10px * var(--step)) * var(--scale));
+  backdrop-filter: blur(calc(0.06px * var(--step)));
+  -webkit-backdrop-filter: blur(calc(0.06px * var(--step)));
+  background: transparent;
+  pointer-events: none;
+}
+
+.fixed-ui--top {
+  top: 0;
+  width: var(--frame-width);
+  height: auto;
+  transition: opacity 180ms ease;
+}
+
+.fixed-ui--top-scroll {
+  opacity: 0;
+}
+
+.fixed-ui--bottom {
+  bottom: 0;
+  width: var(--bottom-svg-width);
+  height: auto;
+}
+
+.fixed-tabbar-glass {
+  position: fixed;
+  left: 50%;
+  bottom: calc(26px * var(--scale));
+  z-index: 3;
+  width: var(--bottom-svg-width);
+  height: calc(62px * var(--scale));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.fixed-tabbar-glass__main,
+.fixed-tabbar-glass__side {
+  position: absolute;
+  top: 0;
+  display: block;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.16) 46%, rgba(255, 255, 255, 0.08)),
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0) 46%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -10px 20px rgba(255, 255, 255, 0.14),
+    inset 12px 12px 24px rgba(255, 255, 255, 0.1),
+    0 10px 28px rgba(31, 31, 31, 0.1);
+  backdrop-filter: blur(30px) saturate(1.28) contrast(1.04);
+  -webkit-backdrop-filter: blur(30px) saturate(1.28) contrast(1.04);
+}
+
+.fixed-tabbar-glass__main::before,
+.fixed-tabbar-glass__side::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 12px 20px rgba(255, 255, 255, 0.18);
+}
+
+.fixed-tabbar-glass__main::after,
+.fixed-tabbar-glass__side::after {
+  content: "";
+  position: absolute;
+  left: calc(10px * var(--scale));
+  right: calc(10px * var(--scale));
+  top: calc(6px * var(--scale));
+  height: calc(18px * var(--scale));
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0));
+  opacity: 0.74;
+}
+
+.fixed-tabbar-glass__main {
+  left: calc(26px * var(--scale));
+  width: calc(269px * var(--scale));
+  height: calc(62px * var(--scale));
+}
+
+.fixed-tabbar-glass__side {
+  right: calc(26px * var(--scale));
+  width: calc(62px * var(--scale));
+  height: calc(62px * var(--scale));
+}
+
+body.is-header-scrolled .fixed-ui--top {
+  opacity: 0;
+}
+
+body.is-header-scrolled .fixed-ui--top-scroll {
+  opacity: 1;
+}

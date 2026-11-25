@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 12342900">
+<g id="tui-ic-medium / cloud-upload">
+<mask id="mask0_0_104" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="4" width="22" height="16">
+<g id="Mask">
+<path id="Mask_2" fill-rule="evenodd" clip-rule="evenodd" d="M1 20H8H8.92454C9.84908 20 11.4045 19.6321 11.4043 18V14.3492H9.18861L14.4738 9L19.8869 14.3492H17.3336C17.3421 15.0689 17.3464 15.8434 17.3464 15.967V16.321C17.3464 17.7539 16.7722 19.0528 15.8413 20H16C19.866 20 23 16.866 23 13V11.5C23 7.35786 19.6421 4 15.5 4C11.3858 4 8.04536 7.3127 8.00046 11.4162C7.38787 11.1485 6.71128 11 6 11C3.23858 11 1 13.2386 1 16V20Z" fill="black"/>
+<path id="Mask_3" fill-rule="evenodd" clip-rule="evenodd" d="M11 20H15.8413C16.7722 19.0528 17.3464 17.7539 17.3464 16.321V15.967C17.3464 15.8434 17.3421 15.0689 17.3336 14.3492H19.8869L14.4738 9L9.1886 14.3492H11.4043V18C11.4044 19.6321 9.84907 20 8.92453 20H11Z" fill="url(#paint0_linear_0_104)"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_104)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="#428BF9"/>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_104" x1="11.5" y1="20" x2="16.9106" y2="10.7399" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.3"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

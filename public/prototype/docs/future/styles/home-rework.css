@@ -1,0 +1,107 @@
+.home-dashboard { grid-template-columns: minmax(300px, 1fr) minmax(0, 2fr); }
+.desktop-app:has([data-home-content]:not([hidden])) .workspace-stack { margin-top: -82px; }
+.desktop-app:has([data-home-content]:not([hidden])) .app-topbar__search { visibility: hidden; pointer-events: none; }
+.desktop-app:has([data-home-content]:not([hidden])) .app-topbar { pointer-events: none; }
+.desktop-app:has([data-home-content]:not([hidden])) .app-topbar__start,
+.desktop-app:has([data-home-content]:not([hidden])) .app-topbar__end { pointer-events: auto; }
+.home-quick-actions { position: sticky; top: 22px; z-index: 40; display: flex; flex-wrap: wrap; align-self: start; gap: 8px; min-width: 0; overflow: visible; }
+.bbd-invoice-icon { display: block; width: 24px; height: 24px; flex: 0 0 24px; background: #428bf9; mask: url('../assets/home/bbd-invoice.svg') center / 24px 24px no-repeat; }
+.home-quick-actions button { display: flex; align-items: center; gap: 2px; padding: 10px; height: 44px; box-sizing: border-box; border: 0; border-radius: 100px; background: white; flex-shrink: 0; cursor: pointer; font: 400 15px/20px 'Accounts Unica', sans-serif; transition: box-shadow .2s; }
+.home-quick-actions button span { padding: 2px 6px; }
+.home-quick-actions button:hover { box-shadow: 0 4px 16px #00000012; }
+/* Apply outside the scroll clip so the buttons' shadow is not cropped. */
+.home-quick-actions { filter: drop-shadow(0 5px 10px transparent); transition: filter 200ms ease; }
+.home-quick-actions.is-scrolled { filter: drop-shadow(0 5px 10px rgba(0,0,0,.1)); }
+@media (prefers-reduced-motion: reduce) { .home-quick-actions { transition: none; } }
+.home-quick-actions img { flex: 0 0 24px; }
+.workspace-stack:has(.home-dashboard[hidden]) .home-quick-actions { display: none; }
+.home-dashboard .home-accounts { padding-top: 16px; }
+.home-accounts > .home-card__header { padding-bottom: 2px; }
+.home-dashboard .home-accounts > .home-card__header h2 { margin: 0; font: 500 17px/28px 'Accounts Unica', sans-serif; }
+.home-account-summary .home-balance__foreign { display: none; }
+.home-dashboard .home-account-summary__caption { display: flex; align-items: center; gap: 4px; margin-top: 0; }
+.home-account-summary__caption span { color: rgba(0,0,0,.8); }
+.home-account-growth { position: relative; height: 64px; margin: 0 12px; padding: 12px; overflow: hidden; border-radius: 20px; background: linear-gradient(90deg, #85d59952, #d6f4dd52); }
+.home-account-growth strong, .home-account-growth span { display: block; position: relative; z-index: 1; font: 500 17px/18px 'Accounts Unica', sans-serif; }
+.home-account-growth span { margin-top: 4px; font: 400 13px/16px 'Accounts Unica', sans-serif; }
+.home-account-growth > img { position: absolute; top: 0; right: 8px; }
+.home-accounts .home-account:nth-child(1 of .home-account:not([hidden])) { margin-top: 24px; }
+.desktop-app:not([data-sidebar-collapsed="true"]) .app-topbar__end { width: 272px; min-width: 272px; }
+.desktop-app:not([data-sidebar-collapsed="true"]) .app-topbar__account-cluster { display: flex; width: 272px; min-width: 0; gap: 12px; }
+.desktop-app:not([data-sidebar-collapsed="true"]) .app-topbar__profile { width: 204px; min-width: 0; flex: 1 1 0; }
+.desktop-app .topbar-company__content { min-width: 0; }
+.desktop-app .topbar-company__title { overflow: hidden; text-overflow: clip; white-space: nowrap; width: 100%; mask-image: linear-gradient(to right, #000 66.814%, rgba(0,0,0,.964) 71.239%, rgba(0,0,0,.853) 75.664%, rgba(0,0,0,.668) 80.088%, rgba(0,0,0,.443) 84.513%, rgba(0,0,0,.232) 88.938%, rgba(0,0,0,.082) 93.363%, transparent 100%); }
+.desktop-app:not([data-sidebar-collapsed="true"]) .topbar-company__action { flex: 0 0 16px; width: 16px; min-width: 16px; margin-left: 12px; padding: 0; }
+.desktop-app:not([data-sidebar-collapsed="true"]) .topbar-company__action-surface { width: 16px; min-width: 16px; padding: 0; }
+.home-main-column { min-width: 0; align-self: start; display: flex; flex-direction: column; gap: 24px; }
+.home-card-hover-shell { width: 100%; min-width: 0; display: grid; align-self: start; filter: drop-shadow(0 8px 16px transparent); transition: filter 200ms ease; }
+@media (hover: hover) {
+  .home-card-hover-shell:hover { filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .16)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-card-hover-shell { transition: none; }
+}
+.home-right-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.home-right-products .home-card { min-width: 0; margin: 0; }
+.home-right-products .home-finance, .home-right-products .home-investments { height: 186px; min-height: 186px; display: flex; flex-direction: column; padding: 0; }
+.home-right-products .home-product-heading,
+.home-right-products .home-credit-summary { position: relative; padding: 16px 24px; height: 110px; flex: 0 0 110px; }
+.home-right-products .home-product-heading h2,
+.home-right-products .home-credit-summary h2 { margin: 0 0 2px; font: 500 17px/28px 'Accounts Unica', sans-serif; color: rgba(0,0,0,.8); }
+.home-right-products .home-product-heading .home-balance,
+.home-right-products .home-credit-amount { margin: 0; padding: 0; font: 500 24px/28px 'T-Sans', sans-serif; letter-spacing: 0; color: rgba(0, 0, 0, 0.8); }
+.home-right-products .home-credit-limit { margin: 0; font: 400 13px/20px 'Accounts Unica', sans-serif; }
+.home-right-products .home-credit-progress { top: 20px; right: 12px; }
+.home-right-products .home-credit-summary:hover { background: white; }
+.home-right-products .home-product-callout,
+.home-right-products .home-credit-offer { display: flex; align-items: center; margin: 0 12px 12px; width: calc(100% - 24px); height: 64px; min-height: 64px; flex: 0 0 64px; padding: 12px; border: 0; border-radius: 20px; gap: 12px; background: rgba(0,16,36,.03); text-align: left; color: rgba(0, 0, 0, 0.8); white-space: normal; font: 400 13px/20px 'Accounts Unica', sans-serif; }
+.home-right-products .home-product-callout { background: #eef7ff; }
+.rework-product-icon, .rework-product-date { flex: 0 0 40px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+.rework-product-date { flex-direction: column; background: white; border-radius: 12px; font: 400 12px/15px 'Accounts Unica', sans-serif; }
+.rework-product-date strong { font-size: 13px; font-weight: 500; }
+.rework-product-details { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; }
+.rework-product-details strong { font: 500 17px/18px 'Accounts Unica', sans-serif; }
+.rework-product-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rework-product-description { display: block; font: 400 13px/16px 'Accounts Unica', sans-serif; white-space: nowrap; }
+.rework-investment-return { display: flex; align-items: center; gap: 4px; margin-top: 2px; font: 400 13px/20px 'Accounts Unica', sans-serif; }
+.rework-positive-badge { flex-shrink: 0; padding: 0 4px; border-radius: 100px; background: rgba(0,185,45,.16); color: #00b92d; font: 700 11px/16px 'SF Pro Text', sans-serif; letter-spacing: -.1px; white-space: nowrap; }
+.home-right-products .home-credit-divider { display: none; }
+.home-accounts .home-account-summary { padding: 0 24px 16px; margin: 0; background: none; border-radius: 0; }
+.home-accounts .home-account-summary .home-balance { margin: 0; font: 500 24px/28px 'T-Sans', sans-serif; letter-spacing: 0; }
+.home-account-summary__caption { margin: 8px 0 0; color: #9299a2; font: 400 13px/20px 'Accounts Unica', sans-serif; }
+.home-external-accounts { padding: 24px; }
+.home-external-accounts h2 { margin: 0 0 20px; font: 500 20px/24px 'Credit Tinkoff Sans', sans-serif; }
+.external-account { display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+.external-account strong { font: 500 20px/24px 'Credit Tinkoff Sans', sans-serif; }
+.external-account p { margin: 4px 0 0; color: rgba(0,0,0,.54); font: 400 13px/16px 'Accounts Unica', sans-serif; }
+.external-bank { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 500; color: white; }
+.external-bank img { display: block; width: 40px; height: 40px; object-fit: contain; border-radius: 50%; }
+.desktop-app .topbar-search, .desktop-app .product-header__search { display: none !important; }
+.desktop-app:not([data-product-page="true"]) .app-topbar__search { background: transparent !important; box-shadow: none !important; }
+.desktop-app .app-topbar__account-cluster { gap: 12px; overflow: visible; }
+.rework-search-button { flex: 0 0 56px; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: white; display: grid; place-items: center; cursor: pointer; transition: box-shadow .2s ease; }
+.rework-search-button:hover { box-shadow: 0 4px 20px #00000014; }
+.desktop-app .rework-search-button { width: 44px; height: 44px; flex-basis: 44px; }
+.desktop-app .topbar-company { min-height: 44px; height: 44px; }
+.desktop-app .topbar-company__avatar-container { padding-top: 6px; padding-bottom: 6px; }
+.desktop-app .topbar-company__avatar { width: 32px; min-width: 32px; height: 32px; }
+.desktop-app[data-sidebar-collapsed="true"] .app-topbar__account-cluster { display: flex; position: relative; align-items: center; justify-content: center; width: 56px; }
+.desktop-app[data-sidebar-collapsed="true"] .app-topbar__profile,
+.desktop-app[data-sidebar-collapsed="true"] .topbar-company { width: 44px; min-width: 44px; flex: 0 0 44px; }
+.desktop-app[data-sidebar-collapsed="true"] .topbar-company { padding: 6px; }
+.desktop-app[data-sidebar-collapsed="true"] .topbar-company__avatar-container { padding: 0; }
+.desktop-app[data-sidebar-collapsed="true"] .rework-search-button { position: absolute; top: 56px; left: 6px; }
+.desktop-app[data-sidebar-collapsed="true"]:not([data-normal-collapse-active="true"]) .rail--right { margin-top: 56px; top: calc(var(--nav-shell-shell-top) + 56px); }
+.rework-search-button .product-header__search-icon { display: block; width: 24px; height: 24px; }
+.rework-search-dialog { width: min(600px, calc(100vw - 48px)); border: 0; border-radius: 24px; padding: 24px; }
+.rework-search-dialog::backdrop { background: #00000026; }
+.rework-search-dialog form { display: flex; gap: 16px; }
+.rework-search-dialog input { min-width: 0; flex: 1; border: 0; padding: 12px; font: inherit; background: #f3f4f6; border-radius: 12px; }
+.rework-search-dialog button { border: 0; background: transparent; color: #428bf9; cursor: pointer; font: inherit; }
+@container (max-width: 960px) {
+  .home-dashboard { grid-template-columns: minmax(0, 1fr); }
+  .home-products { display: flex; align-items: stretch; }
+}
+@container (max-width: 640px) {
+  .home-right-products { grid-template-columns: minmax(0, 1fr); }
+}

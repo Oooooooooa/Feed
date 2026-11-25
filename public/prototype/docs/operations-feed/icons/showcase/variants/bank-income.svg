@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="AvatarIcon">
+<mask id="mask0_0_920" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+<g id="Mask">
+<path id="Mask_2" opacity="0.4" d="M5 17.1412V24L10.0304 21.8441C11.2881 21.3051 12.7119 21.3051 13.9696 21.8441L19 24V17.1412C17.1962 18.9095 14.7255 19.9998 12 19.9998C9.27455 19.9998 6.80375 18.9095 5 17.1412Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+<path id="Mask_3" d="M2 10C2 4.47715 6.47715 0 12 0C17.5228 0 22 4.47715 22 10C22 15.5228 17.5228 20 12 20C6.47715 20 2 15.5228 2 10ZM10.874 7.18518C10.874 8.11716 10.1185 8.87268 9.18652 8.87268C8.25454 8.87268 7.49902 8.11716 7.49902 7.18518C7.49902 6.2532 8.25454 5.49768 9.18652 5.49768C10.1185 5.49768 10.874 6.2532 10.874 7.18518ZM14.8115 14.4977C15.7435 14.4977 16.499 13.7422 16.499 12.8102C16.499 11.8782 15.7435 11.1227 14.8115 11.1227C13.8795 11.1227 13.124 11.8782 13.124 12.8102C13.124 13.7422 13.8795 14.4977 14.8115 14.4977ZM8.62387 13.9352C7.88137 13.1814 7.94887 11.9552 8.78137 11.2914L15.3739 6.06018C16.1164 6.81393 16.0489 8.04018 15.2164 8.70393L8.62387 13.9352Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_920)"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_920)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_920" x1="5.7" y1="2.7" x2="18.3" y2="15.3" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.8"/>
+</linearGradient>
+</defs>
+</svg>

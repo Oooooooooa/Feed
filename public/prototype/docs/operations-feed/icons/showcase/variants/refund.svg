@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="AvatarIcon">
+<mask id="mask0_0_922" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="2" y="3" width="19" height="18">
+<g id="Mask">
+<path id="Mask_2" d="M9 21C6.79086 21 5 19.2091 5 17V11L21 11V16C21 18.7614 18.7614 21 16 21H9Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_922)"/>
+<path id="Mask_3" d="M10 6H16C18.7614 6 21 8.23858 21 11V16C21 18.7614 18.7614 21 16 21H14V14C14 13.4477 13.5523 13 13 13H10V6Z" fill="url(#paint1_linear_0_922)"/>
+<path id="Mask_4" d="M10 3L10 16L2 9.5L10 3Z" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_922)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_922" x1="7.5" y1="18" x2="20.5" y2="18" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0"/>
+<stop offset="1" stop-opacity="0.65"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_922" x1="16.5" y1="12.5" x2="16.5" y2="19" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

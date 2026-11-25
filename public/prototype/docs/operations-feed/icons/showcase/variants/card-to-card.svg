@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="22" height="17" viewBox="0 0 22 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask">
+<path id="Mask_2" d="M18 4H22V14C22 15.6569 20.6569 17 19 17H4V13H15C16.6569 13 18 11.6569 18 10V4Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_973)"/>
+<path id="Mask_3" d="M18 0H3C1.34315 0 0 1.34315 0 3H18V0ZM18 6H0V13H15C16.6569 13 18 11.6569 18 10V6ZM4.5 8.5H8C8 9.60457 7.10457 10.5 6 10.5H2.5C2.5 9.39543 3.39543 8.5 4.5 8.5Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+<path id="Mask_4" d="M18 3H0V6H18V3Z" fill="url(#paint1_linear_0_973)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_973" x1="5" y1="13" x2="22" y2="13" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.5"/>
+<stop offset="1" stop-opacity="0.3"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_973" x1="-1.22003e-07" y1="5" x2="18" y2="5" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.4"/>
+<stop offset="1" stop-opacity="0.2"/>
+</linearGradient>
+</defs>
+</svg>

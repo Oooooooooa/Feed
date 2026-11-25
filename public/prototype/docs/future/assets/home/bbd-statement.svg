@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="24px / doc">
+<mask id="mask0_0_145" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="4" y="1" width="16" height="22">
+<g id="Mask" clip-path="url(#clip0_0_145)">
+<path id="Mask_2" fill-rule="evenodd" clip-rule="evenodd" d="M14 1H4V20C4 21.6569 5.34315 23 7 23H20V7H14V1ZM7 11.5H16V12C16 13.1046 15.1046 14 14 14H7V11.5ZM13 16.5H7V19H11C12.1046 19 13 18.1046 13 17V16.5Z" fill="url(#paint0_linear_0_145)"/>
+<path id="Mask_3" opacity="0.4" d="M14 1V7H20L14 1Z" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_145)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="#428BF9"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_145" x1="4" y1="1" x2="24.4528" y2="17.4706" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.7"/>
+</linearGradient>
+<clipPath id="clip0_0_145">
+<rect width="16" height="22" fill="white" transform="translate(4 1)"/>
+</clipPath>
+</defs>
+</svg>

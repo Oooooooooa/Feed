@@ -1,0 +1,35 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="AvatarIcon">
+<mask id="mask0_0_1014" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="2" y="2" width="20" height="20">
+<g id="Mask">
+<path id="Mask_2" d="M7 19C7 15.6863 9.68629 13 13 13H16C19.3137 13 22 15.6863 22 19V22H7V19Z" fill="black"/>
+<path id="Mask_3" opacity="0.35" d="M12 10.759C12.6848 11.308 13.5541 11.6363 14.5 11.6363C16.7091 11.6363 18.5 9.84549 18.5 7.63635V5.27271C18.5 4.74476 18.375 4.24601 18.153 3.80444C17.7242 4.52057 16.9408 4.99998 16.0455 4.99998H14.4545C13.0989 4.99998 12 6.09892 12 7.45453V10.759Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+<path id="Mask_4" d="M18.153 3.80446C17.6148 2.73429 16.5068 2 15.2273 2H10.5V7.63636C10.5 8.89956 11.0855 10.026 12 10.759V7.45455C12 6.09894 13.0989 5 14.4545 5H16.0455C16.9408 5 17.7242 4.52059 18.153 3.80446Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_1014)"/>
+<path id="Mask_5" d="M8 13C4.68629 13 2 15.6863 2 19V22H7V19C7 15.6863 9.68629 13 13 13H8Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_linear_0_1014)"/>
+<path id="Mask_6" d="M10.5 5H9.45455C8.09894 5 7 6.09894 7 7.45454V10.759C7.6848 11.308 8.55405 11.6364 9.5 11.6364C10.4459 11.6364 11.3152 11.308 12 10.759C11.0855 10.026 10.5 8.89956 10.5 7.63637V5Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint2_linear_0_1014)"/>
+<path id="Mask_7" d="M10.5 2H5.5V7.63636C5.5 8.89956 6.08554 10.026 7 10.759V7.45454C7 6.09894 8.09894 5 9.45455 5H10.5V2Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint3_linear_0_1014)"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_1014)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1014" x1="15.5248" y1="2" x2="14.3634" y2="11.6866" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.5"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_1014" x1="2" y1="18" x2="8.6" y2="18" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.6"/>
+<stop offset="1" stop-opacity="0.3"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_1014" x1="7" y1="8" x2="11.5" y2="8" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.35"/>
+<stop offset="1" stop-opacity="0.15"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_1014" x1="5.5" y1="2" x2="10.9163" y2="2.04282" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.7"/>
+<stop offset="1" stop-opacity="0.4"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,308 @@
+@import '@taiga-ui/proprietary/styles/tbank-theme.less';
+
+@font-face {
+  font-family: tuiHeading;
+  src: url('./fonts/T-Sans_Medium.woff2') format('woff2');
+  font-weight: 500 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: tuiText;
+  src: url('./fonts/Neue-Haas-Unica-W1G-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+body { margin: 0; background: transparent; }
+
+/* TuiRoot's canvas fill would hide the Maratone page behind the frame. */
+operation-dialog-app tui-root { border-image: none; }
+
+tui-dialog[data-appearance='operation-details'] {
+  --operation-details-width: min(600px, calc(100vw - 32px));
+
+  width: var(--operation-details-width);
+  max-width: none;
+  margin-block: 4.25rem;
+  padding: 0;
+  border-radius: var(--tui-radius-xl);
+  background: var(--tui-background-base);
+  color: var(--tui-text-primary);
+}
+
+tui-dialog[data-appearance='operation-details']:has(> .operation-details_showcase) {
+  border-radius: 32px;
+}
+
+@keyframes operation-details-enter {
+  from { inset-block-start: 32px; }
+  to { inset-block-start: 0; }
+}
+
+@keyframes operation-details-exit {
+  from { inset-block-start: var(--operation-details-exit-start); opacity: 1; }
+  to { inset-block-start: 32px; opacity: 0; }
+}
+
+@keyframes operation-details-dim-exit {
+  from { backdrop-filter: var(--operation-details-exit-dim, brightness(.25)); }
+  to { backdrop-filter: brightness(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  tui-dialog[data-appearance='operation-details'].tui-enter:not(.operation-details-closing):has(> .operation-details_showcase) {
+    animation: operation-details-enter 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  tui-dialog[data-appearance='operation-details'].operation-details-closing {
+    animation: operation-details-exit .2s cubic-bezier(.55, .06, .68, .19) forwards;
+    pointer-events: none;
+
+    .operation-details__navigation > div { pointer-events: none; }
+  }
+
+  tui-modal:has(tui-dialog[data-appearance='operation-details'].operation-details-closing)::before {
+    animation: operation-details-dim-exit .2s ease-out both;
+  }
+}
+
+.operation-details {
+  padding: var(--tui-padding-l) 32px 32px;
+  font: var(--tui-typography-ui-m);
+
+  h1, h2, p, dl, dd { margin: 0; }
+
+  h1 { font: var(--tui-typography-body-l); }
+  h2 { font: var(--tui-typography-heading-h5); font-weight: 500; }
+
+  small, dt, &__summary p { color: var(--tui-text-secondary); }
+  small, dt { font: var(--tui-typography-ui-s); }
+  small { display: block; margin-top: 4px; }
+
+  &__navigation {
+    position: fixed;
+    z-index: 2;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: space-between;
+    inline-size: calc(var(--operation-details-width) + 2 * (32px + 2.75rem));
+    pointer-events: none;
+
+    > div { pointer-events: auto; }
+
+    @media (hover: hover) {
+      &.tui-liquid-glass > [tuiAppBarButton]:hover:not(:active) {
+        --t-glass-background: var(--tui-background-neutral-2-hover);
+      }
+    }
+  }
+
+  &__next { scale: -1 1; }
+
+  &__header {
+    display: grid;
+    place-items: center;
+    min-block-size: var(--tui-height-s);
+    padding-inline: var(--tui-height-s);
+    text-align: center;
+  }
+
+  &__summary {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  &__avatar[tuiAvatar], &__account-icon[tuiAvatar], &__status-icon[tuiAvatar] {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  picture.operation-details__avatar[tuiAvatar]:has(img) {
+    margin-bottom: 12px;
+    background: var(--tui-background-accent-2);
+  }
+
+  &__avatar[tuiAvatar] img { padding: 20px; }
+
+  &__amount {
+    margin-top: 12px;
+    font: var(--tui-typography-numbers-xl);
+    font-weight: 500;
+  }
+
+  &_showcase &__amount {
+    font-kerning: normal;
+    letter-spacing: 1px;
+  }
+
+  &__amount_positive { color: var(--tui-text-positive); }
+  &__amount_negative { color: var(--tui-text-negative); }
+  &__mobile-status { display: none; }
+
+  &__actions {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-block: 34px 32px;
+  }
+
+  &__action {
+    position: relative;
+    width: min(106px, 31%);
+  }
+
+  &__action > button:first-child {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    width: 100%;
+    height: 86px;
+    gap: 6px;
+    padding: 12px;
+    font: var(--tui-typography-ui-s);
+    white-space: normal;
+    text-align: center;
+  }
+
+  &__showcase-action[tuiButton] {
+    --tui-radius-m: 1rem;
+
+    inline-size: min(106px, 31%);
+    min-inline-size: 0;
+    min-block-size: 86px;
+    text-align: center;
+  }
+
+  &_showcase &__actions {
+    margin-block-start: 32px;
+    column-gap: 12px;
+  }
+
+  &_showcase &__showcase-action[tuiButton] {
+    --tui-background-neutral-1: var(--tui-component-button-vertical);
+    --tui-background-neutral-1-hover: var(--tui-component-button-vertical-hover);
+    --tui-background-neutral-1-pressed: var(--tui-component-button-vertical-pressed);
+
+    min-block-size: 78px;
+  }
+
+  &__action-option {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: var(--tui-shadow-small);
+  }
+
+  &__announcement {
+    position: absolute;
+    inset-block-end: -22px;
+    font: var(--tui-typography-ui-s);
+  }
+
+  &__cards {
+    display: grid;
+    gap: 20px;
+  }
+
+  &__card[tuiCardLarge] {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 20px 20px;
+    box-sizing: border-box;
+    background: var(--tui-background-elevation-1);
+    box-shadow: var(--tui-shadow-small);
+  }
+
+  dl { display: grid; gap: 16px; }
+  dt { margin-bottom: 6px; }
+
+  summary, &__account {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details > p { margin: 12px 0 0 40px; }
+  &__history-avatar { display: flex; }
+  &__chevron { margin-inline-start: auto; }
+  details[open] &__chevron { transform: rotate(180deg); }
+
+  &__status-icon[tuiAvatar][data-size] {
+    --t-size: 1.5rem;
+    background: var(--tui-status-positive);
+  }
+
+  &__status-icon span {
+    width: 13px;
+    height: 13px;
+    background: var(--tui-text-primary-on-dark);
+    mask: url('./icons/check.svg') center no-repeat;
+  }
+
+  &__account-icon[tuiAvatar][data-size] {
+    --t-size: 2.5rem;
+    background: var(--tui-background-accent-2);
+  }
+
+  &__account-icon span {
+    width: 24px;
+    height: 24px;
+    background: var(--tui-text-primary-on-dark);
+    mask: url('./icons/rub.svg') center no-repeat;
+  }
+
+  &__account-icon .operation-details__account-icon_usd {
+    mask-image: url('./icons/usd.svg');
+  }
+
+  &__requisites-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
+
+@media (width < 784px) {
+  tui-dialog[data-appearance='operation-details']:has(.operation-details__navigation) {
+    margin-block-end: 5rem;
+  }
+
+  .operation-details__navigation {
+    inset-block: auto 16px;
+    inline-size: auto;
+    gap: 16px;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 480px) {
+  tui-dialog[data-appearance='operation-details'] {
+    width: calc(100vw - 32px);
+    margin-block: var(--tui-padding-l);
+  }
+
+  .operation-details {
+    padding: var(--tui-padding-l) 16px 24px;
+
+    &__avatar[tuiAvatar][data-size] { --t-size: 5rem; }
+    &__avatar[tuiAvatar] img { padding: 16px; }
+    &__amount { font: var(--tui-typography-heading-h4); font-weight: 500; }
+    &__mobile-status { display: block; }
+    &__actions { gap: 12px; }
+    &__card[tuiCardLarge] { padding: 16px; }
+  }
+}

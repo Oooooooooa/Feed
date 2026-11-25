@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tui-ic-service / write">
+<mask id="mask0_0_113" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="3" y="2" width="18" height="20">
+<g id="Mask">
+<path id="Mask_2" d="M10.5 3H7C4.79086 3 3 4.79086 3 7V17C3 19.2091 4.79086 21 7 21H17C19.2091 21 21 19.2091 21 17V13.5H18.5V16.5019C18.5 17.6065 17.6046 18.5019 16.5 18.5019H7.5C6.39543 18.5019 5.5 17.6065 5.5 16.5019V7.50189C5.5 6.39732 6.39543 5.50189 7.5 5.50189H10.5V3Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+<path id="Mask_3" d="M15.5183 5.65341L9.26098 11.9108L9.08421 14.916L12.0894 14.7392L18.3468 8.48184L15.5183 5.65341Z" fill="black"/>
+<path id="Mask_4" opacity="0.5" d="M15.5186 5.65337L18.3471 8.4818L19.4076 7.42122C20.2863 6.54254 20.3655 5.19706 19.5844 4.41601L18.1702 3.0018L15.5186 5.65337Z" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_113)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="black" fill-opacity="0.4"/>
+</g>
+</g>
+</svg>

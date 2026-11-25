@@ -1,0 +1,32 @@
+@font-face {
+  font-family: 'Credit Tinkoff Sans';
+  font-style: normal;
+  font-weight: 500;
+  src: url('../assets/fonts/tinkoff-sans-medium.woff2') format('woff2');
+}
+.home-finance { border-radius: 32px; }
+.home-dashboard .home-credit-summary {
+  position: relative; display: block; width: 100%; padding: 20px 20px 16px 24px;
+  background: transparent; color: rgba(0, 0, 0, 0.8); text-align: left; font-synthesis: none;
+}
+.home-dashboard .home-credit-summary h2 { margin: 0 0 4px; font: 500 20px/24px 'Credit Tinkoff Sans', sans-serif; color: rgba(0,0,0,.8); }
+.home-credit-summary .home-credit-amount { padding-right: 64px; font: 500 28px/32px 'Credit Tinkoff Sans', sans-serif; letter-spacing: -.5px; white-space: nowrap; }
+.home-credit-summary .home-credit-limit { font: 400 13px/20px 'Accounts Unica', sans-serif; color: #9299a2; }
+.home-credit-limit > span { color: rgba(0, 0, 0, 0.8); }
+.home-credit-progress { position: absolute; top: 39px; right: 20px; width: 56px; height: 56px; }
+.home-credit-progress img { position: absolute; display: block; }
+.home-credit-cash { left: 16px; top: 16px; }
+.home-credit-ring { left: 0; top: 0; }
+.home-credit-arc { right: 0; top: 0; }
+.home-credit-divider { display: block; max-width: 100%; }
+.home-dashboard .home-credit-offer {
+  display: flex; align-items: center; gap: 16px; width: 100%; min-height: 76px;
+  padding: 16px 37px 20px 20px; text-align: left; color: rgba(0, 0, 0, 0.8);
+  background: linear-gradient(74.23deg,rgba(255,255,255,0) 56.922%,#fff 101.51%);
+  font: 400 15px/18px 'SF Pro Text', -apple-system, sans-serif; letter-spacing: -.24px;
+}
+.home-credit-offer-icon { position: relative; flex: 0 0 40px; height: 40px; }
+.home-credit-offer-icon img { position: absolute; left: 7px; top: 5px; display: block; }
+.home-credit-offer > span:nth-child(2) { flex: 1; }
+.home-credit-chevron { flex: 0 0 7px; height: 16px; margin-left: 12px; background: rgba(0,16,36,.22); mask: url('../assets/home/finance-chevron.svg') center / 7px 16px no-repeat; }
+.home-credit-summary:hover, .home-dashboard .home-credit-offer:hover { background-color: rgba(36,74,127,.03); }

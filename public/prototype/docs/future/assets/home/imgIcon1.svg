@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<mask id="mask0_0_2349" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="2" y="2" width="20" height="20">
+<g id="Mask" clip-path="url(#clip0_0_2349)">
+<path id="Mask_2" opacity="0.65" d="M18.3228 20.4596L16.2016 13.9312L12 16.9838L17.5534 21.0186C17.9453 21.3033 18.4725 20.9203 18.3228 20.4596Z" fill="black"/>
+<path id="Mask_3" d="M11.5245 2.46353C11.6742 2.00288 12.3259 2.00288 12.4755 2.46353L14.4845 8.64649C14.5515 8.8525 14.7434 8.99198 14.96 8.99198H21.4612C21.9455 8.99198 22.1469 9.61179 21.7551 9.89649L16.2016 13.9313L12 16.9839L6.4466 21.0187C6.05474 21.3034 5.5275 20.9204 5.67718 20.4597L7.68614 14.2768C7.75307 14.0708 7.67975 13.8451 7.5045 13.7178L2.24497 9.89649C1.85311 9.61178 2.0545 8.99198 2.53886 8.99198H9.04C9.25661 8.99198 9.44859 8.8525 9.51553 8.64649L11.5245 2.46353Z" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_2349)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="#428BF9"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_2349">
+<rect width="19.9242" height="18.9985" fill="white" transform="translate(2.0379 2.11804)"/>
+</clipPath>
+</defs>
+</svg>

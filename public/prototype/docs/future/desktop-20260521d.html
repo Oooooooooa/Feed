@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>T-Bank Desktop Prototype</title>
+    <link rel="stylesheet" href="./styles/tokens.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/desktop.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/local-fonts.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/navigation-shell-20260521d.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/home-dashboard.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/product-page.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/content-corners.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/account-page.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/account-dashboard.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/account-menu.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/finance-widget.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/home-rework.css?v=20261009-primary-80" />
+    <link rel="stylesheet" href="./styles/home-customize.css?v=20261028-compact-height" />
+    <link rel="stylesheet" href="../styles/desired-menu.css?v=20261009-instant-icons" />
+    <link rel="stylesheet" href="../styles/acquiring-page.css?v=20261009-control-threshold" />
+  </head>
+  <body>
+    <div
+      class="desktop-app"
+      data-nav-ready="false"
+      data-sidebar-mode="classic"
+      data-service-nav-mode="default"
+      data-nav-structure-mode="current"
+      data-header-alignment="center"
+      data-normal-collapse-enabled="false"
+      data-normal-collapse-active="false"
+      data-normal-collapse-panel="none"
+      data-normal-notifications-mode="false"
+      data-notice-stack-expanded="false"
+      data-barbie-mode="button"
+      data-barbie-open="false"
+      data-barbie-preview-open="false"
+      data-sidebar-collapsed="true"
+      data-sidebar-open="false"
+      data-section-open="false"
+      data-content-scrolled="false"
+      data-sidebar-hover-ready="true"
+    >
+      <button
+        class="desktop-app__scrim"
+        type="button"
+        aria-label="Закрыть меню"
+        data-sidebar-close
+      ></button>
+
+      <header class="app-topbar" aria-label="Верхняя панель">
+        <div class="app-topbar__start">
+          <div class="brand-pill brand-pill--brand" aria-label="Т-Бизнес">
+            <img class="brand-pill__logo brand-pill__logo--full" src="../assets/topbar/studio-brand.svg" alt="Банк Бизнес" />
+            <img class="brand-pill__logo brand-pill__logo--mark" src="../assets/topbar/studio-brand-mark.svg" alt="" />
+          </div>
+
+          <button
+            class="brand-pill brand-pill--utility"
+            type="button"
+            aria-label="Навигация"
+          >
+            <span class="brand-pill__utility-icon brand-pill__utility-icon--collapse" aria-hidden="true">
+              <img src="./assets/toggle/default-toggle.png" alt="" />
+            </span>
+            <span class="brand-pill__utility-icon brand-pill__utility-icon--burger" aria-hidden="true">
+              <img src="./assets/toggle/barbie-toggle.png" alt="" />
+            </span>
+          </button>
+
+        </div>
+
+        <section class="content-sticky-bar app-topbar__search" aria-label="Поиск">
+          <div class="product-header" hidden>
+            <button class="product-header__round product-header__back" type="button" data-product-page="financing" aria-label="Назад в финансирование" hidden><span class="product-header__back-icon" aria-hidden="true"></span></button>
+            <div class="product-header__heading">
+              <div class="account-heading" hidden>
+                <div class="account-heading__expanded">
+                  <div class="account-heading__label"><span class="account-name"><span class="account-currency" data-account-currency>₽</span><span data-account-title></span><img src="./assets/account/pencil.svg" width="16" height="16" alt=""></span><span class="account-number">• <span data-account-number></span><img src="./assets/account/copy.svg" width="16" height="16" alt=""></span></div>
+                  <h1 class="account-heading__amount" data-account-amount></h1>
+                  <div class="account-actions">
+                    <button type="button"><span class="account-action-icon" style="--icon: url('../assets/account/plus.svg')"></span>Пополнить</button>
+                    <button type="button"><span class="account-action-icon" style="--icon: url('../assets/account/invoice.svg')"></span>Выставить счет</button>
+                    <button type="button"><img src="./assets/account/pay.svg" width="16" height="16" alt="">Оплатить</button>
+                    <button type="button"><span class="account-action-icon" style="--icon: url('../assets/account/details.svg')"></span>Реквизиты</button>
+                  </div>
+                </div>
+                <div class="account-heading__compact" aria-hidden="true"><span class="account-currency" data-account-currency>₽</span><div><strong data-account-amount></strong><p><span data-account-title></span> • <span data-account-number></span></p></div></div>
+              </div>
+              <h1 class="product-header__title" data-product-title>Финансирование</h1>
+              <div class="product-header__finance-summary" data-finance-summary hidden>
+                <p class="product-header__finance-label">Доступный лимит <span class="product-header__info" aria-hidden="true">i</span></p>
+                <p class="product-header__finance-amount">4 341 242 ₽</p>
+                <span class="product-header__progress" aria-label="Использовано 5,4 миллиона рублей из 20 миллионов">
+                  <span class="product-header__progress-value"></span>
+                </span>
+                <p class="product-header__finance-caption"><strong>Взяли 5,4 млн ₽</strong> из 20 млн ₽</p>
+              </div>
+            </div>
+            <div class="product-header__actions">
+              <button class="product-header__limit" type="button"><img src="./assets/product/limit.svg" width="16" height="16" alt="">Увеличить лимит</button>
+              <button class="product-header__money" type="button"><img src="./assets/product/money.svg" width="24" height="24" alt="">Взять деньги</button>
+            </div>
+            <button class="product-header__round product-header__search" type="button" aria-label="Открыть поиск" aria-expanded="false"><span class="product-header__search-icon" aria-hidden="true"></span></button>
+            <form class="product-search-panel" role="search" hidden>
+              <input type="search" aria-label="Поиск по сайту" placeholder="Найти">
+              <button type="button" data-product-search-close>Закрыть</button>
+            </form>
+          </div>
+          <div class="topbar-search" aria-hidden="true">
+            <div class="topbar-search__start">
+              <span class="topbar-search__icon topbar-search__icon--magnifier"></span>
+            </div>
+
+            <div class="topbar-search__content">
+              <span class="topbar-search__placeholder topbar-search__placeholder--default">
+                <span class="topbar-search__lead">Найти</span>
+                <span class="topbar-search__dynamic" data-search-dynamic>
+                  <span class="topbar-search__dynamic-line is-current" data-search-current>счета</span>
+                  <span class="topbar-search__dynamic-line is-next" data-search-next>операцию</span>
+                </span>
+              </span>
+
+              <span class="topbar-search__placeholder topbar-search__placeholder--barbie">Поиск</span>
+              <span class="topbar-search__measure" data-search-measure></span>
+            </div>
+
+            <div class="topbar-search__end">
+              <span class="topbar-search__icon topbar-search__icon--assistant"></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="app-topbar__end">
+          <button
+            class="topbar-icon-button app-topbar__bell"
+            type="button"
+            aria-label="Показать уведомления"
+            aria-expanded="false"
+            data-topbar-bell-toggle
+          >
+            <span
+              class="topbar-icon-button__icon topbar-icon-button__icon--bell"
+              aria-hidden="true"
+            ></span>
+            <span class="topbar-icon-button__badge" aria-hidden="true">2</span>
+          </button>
+
+          <div class="app-topbar__account-cluster">
+            <button
+              class="topbar-icon-button app-topbar__mail"
+              type="button"
+              aria-label="Письма"
+            >
+              <span
+                class="topbar-icon-button__icon topbar-icon-button__icon--letter"
+                aria-hidden="true"
+              ></span>
+              <span class="topbar-icon-button__badge" aria-hidden="true">1</span>
+            </button>
+
+            <button
+              class="topbar-icon-button app-topbar__docs"
+              type="button"
+              aria-label="Документы"
+            >
+              <span
+                class="topbar-icon-button__icon topbar-icon-button__icon--doc"
+                aria-hidden="true"
+              ></span>
+            </button>
+
+            <section class="topbar-company app-topbar__profile" aria-label="Текущая компания">
+              <div class="topbar-company__avatar-container" aria-hidden="true">
+                <span class="topbar-company__avatar">
+                  <img src="./assets/topbar/company-avatar.png" alt="" />
+                </span>
+              </div>
+              <div class="topbar-company__content">
+                <div class="topbar-company__title-row">
+                  <span class="topbar-company__title">Додо Франчайзинг</span>
+                </div>
+              </div>
+              <button class="topbar-company__action" type="button" aria-label="Выбрать компанию">
+                <span class="topbar-company__action-surface" aria-hidden="true">
+                  <img
+                    class="topbar-company__action-icon"
+                    src="./assets/topbar/sort-chevrons-mask.svg"
+                    alt=""
+                  />
+                </span>
+              </button>
+            </section>
+          </div>
+
+        </div>
+      </header>
+
+      <div class="page-top-blur" aria-hidden="true">
+        <div class="page-top-blur__stack">
+          <span class="page-top-blur__layer" style="--step: 0"></span>
+          <span class="page-top-blur__layer" style="--step: 1"></span>
+          <span class="page-top-blur__layer" style="--step: 2"></span>
+          <span class="page-top-blur__layer" style="--step: 3"></span>
+          <span class="page-top-blur__layer" style="--step: 4"></span>
+          <span class="page-top-blur__layer" style="--step: 5"></span>
+          <span class="page-top-blur__layer" style="--step: 6"></span>
+          <span class="page-top-blur__layer" style="--step: 7"></span>
+          <span class="page-top-blur__layer" style="--step: 8"></span>
+          <span class="page-top-blur__layer" style="--step: 9"></span>
+          <span class="page-top-blur__layer" style="--step: 10"></span>
+          <span class="page-top-blur__layer" style="--step: 11"></span>
+          <span class="page-top-blur__layer" style="--step: 12"></span>
+          <span class="page-top-blur__layer" style="--step: 13"></span>
+          <span class="page-top-blur__layer" style="--step: 14"></span>
+          <span class="page-top-blur__layer" style="--step: 15"></span>
+          <span class="page-top-blur__layer" style="--step: 16"></span>
+          <span class="page-top-blur__layer" style="--step: 17"></span>
+          <span class="page-top-blur__layer" style="--step: 18"></span>
+          <span class="page-top-blur__layer" style="--step: 19"></span>
+          <span class="page-top-blur__layer" style="--step: 20"></span>
+          <span class="page-top-blur__layer" style="--step: 21"></span>
+          <span class="page-top-blur__layer" style="--step: 22"></span>
+          <span class="page-top-blur__layer" style="--step: 23"></span>
+          <span class="page-top-blur__layer" style="--step: 24"></span>
+          <span class="page-top-blur__layer" style="--step: 25"></span>
+          <span class="page-top-blur__layer" style="--step: 26"></span>
+          <span class="page-top-blur__layer" style="--step: 27"></span>
+          <span class="page-top-blur__layer" style="--step: 28"></span>
+          <span class="page-top-blur__layer" style="--step: 29"></span>
+          <span class="page-top-blur__layer" style="--step: 30"></span>
+          <span class="page-top-blur__layer" style="--step: 31"></span>
+        </div>
+      </div>
+
+      <div class="app-shell">
+      <aside id="mobile-sidebar" class="nav-sidebar" aria-label="Навигация по сайту">
+        <div class="nav-sidebar__frame">
+          <div class="nav-sidebar__surface">
+            <div class="nav-sidebar__clip">
+              <div class="nav-sidebar__scroll" data-nav-scroll>
+                <nav class="site-nav" aria-label="Разделы сайта">
+                  <div class="site-nav__cluster">
+                    <button
+                      class="nav-item nav-item--tone-home"
+                      type="button"
+                      data-page="home"
+                    >
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--home"></span>
+                      </span>
+                      <span class="nav-item__label">Главная</span>
+                    </button>
+
+                    <button class="nav-item nav-item--tone-payments" type="button" data-page="payments">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--payments"></span>
+                      </span>
+                      <span class="nav-item__label">Платежи</span>
+                    </button>
+
+                    <button class="nav-item nav-item--tone-services nav-item--all-services-main" type="button" data-page="all-services">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--all-services"></span>
+                      </span>
+                      <span class="nav-item__label">Все сервисы</span>
+                    </button>
+                  </div>
+
+                  <div class="site-nav__section">
+                    <div class="nav-branch" data-branch-group="finance">
+                      <button
+                        class="nav-item nav-item--tone-finance"
+                        type="button"
+                        data-page="financing"
+                      >
+                        <span class="nav-item__icon" aria-hidden="true">
+                          <span class="nav-item__glyph nav-item__glyph--financing"></span>
+                        </span>
+                        <span class="nav-item__label">Финансирование</span>
+                        <span class="nav-item__chevron" data-branch-toggle="finance" aria-hidden="true">
+                          <span class="nav-item__chevron-glyph"></span>
+                        </span>
+                      </button>
+
+                    <div class="nav-submenu">
+                      <button class="nav-item nav-item--sub" type="button" data-page="financing-overview">
+                        <span class="nav-item__label">Обзор</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="financing-operations">
+                        <span class="nav-item__label">Операции</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="financing-documents">
+                        <span class="nav-item__label">Документы</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button class="nav-item nav-item--tone-deposits" type="button" data-page="deposits">
+                    <span class="nav-item__icon" aria-hidden="true">
+                      <span class="nav-item__glyph nav-item__glyph--deposits"></span>
+                    </span>
+                    <span class="nav-item__label">Депозиты</span>
+                  </button>
+
+                  <div class="nav-branch" data-branch-group="acceptance">
+                    <button class="nav-item nav-item--tone-acceptance" type="button" data-page="acceptance">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--acceptance"></span>
+                      </span>
+                      <span class="nav-item__label">Торговый эквайринг</span>
+                      <span class="nav-item__chevron" data-branch-toggle="acceptance" aria-hidden="true">
+                        <span class="nav-item__chevron-glyph"></span>
+                      </span>
+                    </button>
+
+                    <div class="nav-submenu">
+                      <button class="nav-item nav-item--sub" type="button" data-page="acceptance-overview">
+                        <span class="nav-item__label">Обзор</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="acceptance-terminals">
+                        <span class="nav-item__label">Терминалы</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="acceptance-reports">
+                        <span class="nav-item__label">Отчеты</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="nav-branch" data-branch-group="accounting">
+                    <button class="nav-item nav-item--tone-accounting" type="button" data-page="accounting">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--accounting"></span>
+                      </span>
+                      <span class="nav-item__label">Бухгалтерия</span>
+                      <span class="nav-item__chevron" data-branch-toggle="accounting" aria-hidden="true">
+                        <span class="nav-item__chevron-glyph"></span>
+                      </span>
+                    </button>
+
+                    <div class="nav-submenu">
+                      <button class="nav-item nav-item--sub" type="button" data-page="accounting-overview">
+                        <span class="nav-item__label">Обзор</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="accounting-acts">
+                        <span class="nav-item__label">Акты</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="accounting-reports">
+                        <span class="nav-item__label">Отчеты</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="nav-shortcuts nav-shortcuts--normal-notifications-current" aria-label="Документы и письма">
+                    <button class="nav-item nav-item--tone-shortcut" type="button" data-page="documents">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--documents"></span>
+                      </span>
+                      <span class="nav-item__label">Документы</span>
+                    </button>
+
+                    <button class="nav-item nav-item--tone-shortcut" type="button" data-page="mail">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--mail"></span>
+                      </span>
+                      <span class="nav-item__label">Письма</span>
+                    </button>
+                  </div>
+
+                  <button class="nav-item nav-item--extra" type="button" data-page="promotion">
+                    <span class="nav-item__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.5 4L6 13.1H11L9.8 20L18 10.4H13.1L13.5 4Z" />
+                      </svg>
+                    </span>
+                    <span class="nav-item__label">Продвижение бизнеса</span>
+                  </button>
+
+                  <button class="nav-item nav-item--extra" type="button" data-page="seller">
+                    <span class="nav-item__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="9" opacity="0.18" />
+                        <path
+                          d="M13.1 6.7C11.1 6.7 9.7 7.8 9.7 9.3C9.7 10.8 10.9 11.5 12.8 11.9C14.1 12.2 14.7 12.5 14.7 13.2C14.7 14.1 13.9 14.6 12.6 14.6C11.4 14.6 10.1 14.1 9.1 13.3L8 15.1C9 15.9 10.3 16.5 11.6 16.7V18H13.3V16.8C15.4 16.6 16.8 15.5 16.8 13.6C16.8 11.8 15.6 11 13.5 10.6C12.1 10.3 11.7 10 11.7 9.3C11.7 8.7 12.3 8.1 13.3 8.1C14.2 8.1 15.1 8.4 16 9L17.1 7.2C16.2 6.6 15.2 6.2 14 6.1V5H12.3V6.1C12.1 6.1 12 6.1 11.8 6.1"
+                        />
+                      </svg>
+                    </span>
+                    <span class="nav-item__label">Селлер</span>
+                  </button>
+
+                  <button class="nav-item nav-item--extra" type="button" data-page="payroll">
+                    <span class="nav-item__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M4.5 8.5C4.5 7.4 5.4 6.5 6.5 6.5H17.5C18.6 6.5 19.5 7.4 19.5 8.5V15.5C19.5 16.6 18.6 17.5 17.5 17.5H6.5C5.4 17.5 4.5 16.6 4.5 15.5V8.5Z"
+                        />
+                        <path d="M4.5 11H19.5" stroke="#EFEFEF" stroke-width="1.8" stroke-linecap="round" />
+                        <circle cx="8" cy="14.2" r="1.2" fill="#EFEFEF" />
+                      </svg>
+                    </span>
+                    <span class="nav-item__label">Зарплатный проект</span>
+                  </button>
+
+                  <button class="nav-item nav-item--extra" type="button" data-page="fuel">
+                    <span class="nav-item__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9 5.5C9 4.67 9.67 4 10.5 4H15.5C16.33 4 17 4.67 17 5.5V18.5C17 19.33 16.33 20 15.5 20H10.5C9.67 20 9 19.33 9 18.5V5.5Z"
+                        />
+                        <path d="M10.5 8H15.5" stroke="#EFEFEF" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M15.8 8.5H18L19.5 10V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="nav-item__label">Топливо</span>
+                  </button>
+
+                  <div class="nav-shortcuts nav-shortcuts--normal-notifications-desired" aria-label="Документы и письма">
+                    <button class="nav-item nav-item--tone-shortcut" type="button" data-page="documents">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--documents"></span>
+                      </span>
+                      <span class="nav-item__label">Документы</span>
+                    </button>
+
+                    <button class="nav-item nav-item--tone-shortcut" type="button" data-page="mail">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--mail"></span>
+                      </span>
+                      <span class="nav-item__label">Письма</span>
+                    </button>
+                  </div>
+
+                    <button class="nav-item nav-item--tone-services nav-item--all-services-tail" type="button" data-page="all-services">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--all-services"></span>
+                      </span>
+                      <span class="nav-item__label">Все сервисы</span>
+                    </button>
+                  </div>
+                </nav>
+              </div>
+
+              <div class="nav-sidebar__fade" aria-hidden="true"></div>
+
+              <div class="nav-sidebar__scrollbar" aria-hidden="true">
+                <span class="nav-sidebar__scrollbar-thumb"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace" aria-label="Content area">
+        <div class="workspace-stack">
+          <section class="prototype-shell" aria-label="Управление прототипом" data-page-heading hidden>
+            <div class="prototype-toolbar">
+              <div class="prototype-toolbar__copy">
+                <p class="prototype-toolbar__eyebrow">Кулич</p>
+                <h1 class="prototype-toolbar__title" data-route-title>Главная</h1>
+                <p class="prototype-toolbar__description" data-route-description>
+                  Базовый сценарий
+                </p>
+              </div>
+
+              <button
+                class="workspace-menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-sidebar"
+                data-sidebar-toggle
+              >
+                <span class="workspace-menu-toggle__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 7H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M5 17H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span>Навигация</span>
+              </button>
+            </div>
+
+          </section>
+
+          <section class="product-content" aria-label="Финансирование" data-product-content hidden>
+            <div class="product-content__lead">
+              <div class="product-content__card"></div>
+              <div class="product-content__small-cards">
+                <button class="product-content__card product-content__covenants" type="button" data-product-page="financing-covenants">Ковенанты<img src="./assets/product/back.svg" width="24" height="24" alt=""></button>
+                <div class="product-content__card" data-covenants-placeholder hidden></div>
+                <div class="product-content__card"></div>
+                <div class="product-content__card"></div>
+              </div>
+            </div>
+            <div class="product-content__triple"><div class="product-content__card"></div><div class="product-content__card"></div><div class="product-content__card"></div></div>
+            <div class="product-content__double"><div class="product-content__card"></div><div class="product-content__card"></div></div>
+          </section>
+          <section class="home-dashboard" aria-label="Счета и операции" data-home-content>
+            <div class="home-products">
+              <article class="home-card home-total">
+                <header class="home-card__header"><h2>Денег всего</h2><button class="home-link" type="button">Настроить</button></header>
+                <p class="home-balance">121 320,50 ₽</p>
+              </article>
+              <article class="home-card home-accounts">
+                <header class="home-card__header"><h2>Ваши счета</h2><button class="home-link" type="button">Добавить</button></header>
+                <div class="home-account" role="button" tabindex="0" data-product-page="account-rub">
+                  <span class="home-account__avatar home-account__avatar--export home-account__avatar--rub"><img src="./assets/home/rub.png" alt=""></span>
+                  <div class="home-account__copy"><strong>10 789 289,01 ₽</strong><p>Рублевый счет <span>· 1145</span></p><span class="home-badge">Еще 750 000 ₽</span></div>
+                  <span class="home-bank-card"><img src="./assets/home/imgTuiThumbnailCard.png" alt="Бизнес-карта 4572"><span>4572</span><img class="home-icon " src="./assets/home/imgTuiLogoPaymentUnionpayMonochrome.svg" alt=""></span>
+                </div>
+                <div class="home-account" role="button" tabindex="0" data-product-page="account-usd"><span class="home-account__avatar home-account__avatar--export"><img src="./assets/home/usd.png" alt=""></span><div class="home-account__copy"><strong>1 749 $</strong><p>Долларовый счет <span>· 4211</span></p></div></div>
+                <div class="home-account" role="button" tabindex="0" data-product-page="account-digital"><span class="home-account__avatar home-account__avatar--export"><img src="./assets/home/digital.png" alt=""></span><div class="home-account__copy"><strong>893 431 ₽</strong><p>Цифровой рубль <span>· 9735</span></p></div></div>
+                <div class="home-account" role="button" tabindex="0" data-product-page="account-reserve"><span class="home-account__avatar"><img src="./assets/account/avatar-rub.svg" alt=""></span><div class="home-account__copy"><strong>2 500 000 ₽</strong><p>Резервный счет <span>· 2086</span></p></div></div>
+                <div class="home-account" role="button" tabindex="0" data-product-page="account-business"><span class="home-account__avatar"><img src="./assets/account/avatar-yen.svg" alt=""></span><div class="home-account__copy"><strong>2 101 998 ¥</strong><p>Счёт в йенах <span>· 3819</span></p></div></div>
+                <div class="home-account" role="button" tabindex="0" data-product-page="account-project" hidden><span class="home-account__avatar"><img src="./assets/account/avatar-rub.svg" alt=""></span><div class="home-account__copy"><strong>350 000 ₽</strong><p>Проектный счет <span>· 4949</span></p></div></div>
+                <div class="home-account" role="button" tabindex="0" data-product-page="account-savings" hidden><span class="home-account__avatar"><img src="./assets/account/avatar-rub.svg" alt=""></span><div class="home-account__copy"><strong>650 000 ₽</strong><p>Накопительный счет <span>· 5728</span></p></div></div>
+                <button class="home-all-accounts" type="button" aria-expanded="false">Все 7</button>
+              </article>
+              <article class="home-card home-finance">
+                <button type="button" class="home-credit-summary" data-product-page="financing" aria-label="Кредиты: перейти в финансирование">
+                  <h2>Кредиты</h2>
+                  <p class="home-credit-amount">14 582 731 ₽</p>
+                  <p class="home-credit-limit"><span>Взяли 5,4 млн ₽</span> из 20 млн ₽</p>
+                  <span class="home-credit-progress" aria-hidden="true">
+                    <img class="home-credit-cash" src="./assets/home/finance-cash.svg" alt="">
+                    <img class="home-credit-ring" src="./assets/home/finance-ring.svg" alt="">
+                    <img class="home-credit-arc" src="./assets/home/finance-progress.svg" alt="">
+                  </span>
+                </button>
+                <img class="home-credit-divider" src="./assets/home/finance-divider.svg" alt="">
+                <button type="button" class="home-credit-offer" data-product-page="financing">
+                  <span class="home-credit-offer-icon"><img src="./assets/home/finance-percent.svg" alt=""></span>
+                  <span>1 500 000 ₽<br>на развитие вашего дела</span>
+                  <span class="home-credit-chevron" aria-hidden="true"></span>
+                </button>
+              </article>
+              <article class="home-card home-investments">
+                <div class="home-product-heading"><h2>Накопления и инвестиции</h2><p class="home-balance">150 000 000 ₽</p><span class="home-badge home-badge--positive">+155 500,05 ₽</span></div>
+                <button type="button" class="home-product-callout">Подпишите заявление на открытие накопительного инвестсчета<span class="home-callout-arrow"><img src="./assets/home/arrow.png" width="24" height="24" alt=""></span></button>
+              </article>
+            </div>
+            <section class="home-card home-operations" data-operation-feed-layout="future" aria-label="Платежи и операции">
+              <link rel="stylesheet" href="../operations-dialog/launcher.css">
+              <script type="module" src="../operations-dialog/launcher.js"></script>
+              <link rel="stylesheet" href="../operations-feed/styles.css">
+              <script type="module" src="../operations-feed/main.js"></script>
+              <header class="home-card__header"><h2>Платежи и операции</h2></header>
+              <div class="home-status-tabs" role="group" aria-label="Статус операций">
+                <button type="button" aria-pressed="true" data-operation-status="all">Все <span data-operation-count></span></button>
+                <button type="button" aria-pressed="false" data-operation-status="completed">Исполненные <span data-operation-count></span></button>
+                <button type="button" aria-pressed="false" data-operation-status="signature">На подпись <span data-operation-count data-alert-count></span></button>
+                <button type="button" aria-pressed="false" data-operation-status="queued">В очереди <span data-operation-count data-alert-count></span></button>
+                <button type="button" aria-pressed="false" data-operation-status="rejected">Отклоненные <span data-operation-count data-alert-count></span></button>
+                <button type="button" aria-pressed="false" data-operation-status="draft">Черновики <span data-operation-count></span></button>
+              </div>
+              <div class="home-operation-search"><input type="search" placeholder="Контрагент, назначение, счет или сумма" aria-label="Поиск операций"></div>
+              <div class="home-operation-filters">
+                <div class="home-segmented" role="group" aria-label="Тип операций"><button type="button" data-operation-filter="all" aria-pressed="true">Все</button><button type="button" data-operation-filter="expense" aria-pressed="false">Списания</button><button type="button" data-operation-filter="income" aria-pressed="false">Поступления</button></div>
+                <div class="home-segmented" role="group" aria-label="Статус платежей в работе" data-operation-work-filters hidden>
+                  <button type="button" aria-pressed="true" data-operation-work-status="signature">На подпись</button>
+                  <button type="button" aria-pressed="false" data-operation-work-status="queued">В очереди</button>
+                </div>
+                <div class="operations-extra-filters"></div>
+                <button class="home-filter home-favorite" type="button" aria-label="Избранные операции" aria-pressed="false"><img class="home-icon " src="./assets/home/imgColor5.svg" alt=""></button>
+              </div>
+
+              <section class="home-day" data-operation-date="2026-10-06"><h3>6 октября</h3><article class="home-operation" data-operation-kind="expense" data-operation-account-number="40702.810.7.10006472918" data-operation-counterparty="ИП Иванов Иван Иванович">
+  <span class="home-operation__avatar home-operation__avatar--0"><img class="home-icon " src="./assets/home/imgIcon.svg" alt=""></span>
+  <div class="home-operation__copy"><p>ИП Иванов Иван Иванович</p><small>Переводы · Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00 Без налога (НДС) НДС не облагается</small></div>
+  <div class="home-operation__amount "><p>−20<span>,00 €</span></p><small>Долларовый</small></div>
+</article>
+<article class="home-operation" data-operation-kind="income" data-operation-account-number="40702.810.4.10002061345" data-operation-counterparty="ИП Иванов Иван Иванович">
+  <span class="home-operation__avatar home-operation__avatar--1"><img class="home-icon " src="./assets/home/imgIcon.svg" alt=""></span>
+  <div class="home-operation__copy"><p>ИП Иванов Иван Иванович</p><small>Переводы · Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00 Без налога (НДС) НДС не облагается</small></div>
+  <div class="home-operation__amount home-positive"><p>+40 000<span>,00 ₽</span></p><small>Основной рублевый</small></div>
+</article>
+<article class="home-operation" data-operation-kind="expense" data-operation-account-number="40702.810.7.10006472918" data-operation-counterparty="ООО «Маяк Снаб»">
+  <span class="home-operation__avatar home-operation__avatar--2"><img class="home-icon " src="./assets/home/imgIcon1.svg" alt=""></span>
+  <div class="home-operation__copy"><p>Покупка по карте</p><small>Оплата картой</small></div>
+  <div class="home-operation__amount "><p>−20<span>,00 $</span></p><small>Долларовый</small></div>
+</article></section>
+<section class="home-day" data-operation-date="2026-10-05"><h3>5 октября</h3><article class="home-operation" data-operation-kind="expense" data-operation-account-number="40702.810.7.10006472918" data-operation-counterparty="ИП Иванов Иван Иванович">
+  <span class="home-operation__avatar home-operation__avatar--0"><img class="home-icon " src="./assets/home/imgIcon.svg" alt=""></span>
+  <div class="home-operation__copy"><p>ИП Иванов Иван Иванович</p><small>Переводы · Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00 Без налога (НДС) НДС не облагается</small></div>
+  <div class="home-operation__amount "><p>−20<span>,00 €</span></p><small>Долларовый</small></div>
+</article>
+<article class="home-operation" data-operation-kind="income" data-operation-account-number="40702.810.4.10002061345" data-operation-counterparty="ИП Иванов Иван Иванович">
+  <span class="home-operation__avatar home-operation__avatar--1"><img class="home-icon " src="./assets/home/imgIcon.svg" alt=""></span>
+  <div class="home-operation__copy"><p>ИП Иванов Иван Иванович</p><small>Переводы · Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00 Без налога (НДС) НДС не облагается</small></div>
+  <div class="home-operation__amount home-positive"><p>+40 000<span>,00 ₽</span></p><small>Основной рублевый</small></div>
+</article>
+<article class="home-operation" data-operation-kind="expense" data-operation-account-number="40702.810.7.10006472918" data-operation-counterparty="ООО «Маяк Снаб»">
+  <span class="home-operation__avatar home-operation__avatar--2"><img class="home-icon " src="./assets/home/imgIcon1.svg" alt=""></span>
+  <div class="home-operation__copy"><p>Покупка по карте</p><small>Оплата картой</small></div>
+  <div class="home-operation__amount "><p>−20<span>,00 $</span></p><small>Долларовый</small></div>
+</article></section>
+              <div class="home-card operations-card-surface" aria-hidden="true"></div>
+              <div class="home-empty" role="status" hidden>Операции не найдены</div>
+            </section>
+          </section>
+          <section class="content-skeleton" aria-label="Имитация контента" data-other-content hidden>
+            <div class="bento-layout">
+              <article class="bento-card bento-card--hero">
+                <div class="bento-card__skeleton-stack" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--pill bento-card__skeleton--w-20"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-56"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-72"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-48"></span>
+                </div>
+                <div class="bento-card__skeleton-grid" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                </div>
+              </article>
+
+              <article class="bento-card bento-card--analytics">
+                <div class="bento-card__skeleton-stack" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--pill bento-card__skeleton--w-18"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-168"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-60"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-34"></span>
+                </div>
+              </article>
+
+              <article class="bento-card bento-card--sidebar">
+                <div class="bento-card__skeleton-stack" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-52"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-80"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-68"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-42"></span>
+                </div>
+                <div class="bento-card__skeleton-grid bento-card__skeleton-grid--compact" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-88"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-88"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-88"></span>
+                </div>
+              </article>
+
+              <article class="bento-card bento-card--wide">
+                <div class="bento-card__skeleton-stack" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--pill bento-card__skeleton--w-28"></span>
+                </div>
+                <div class="bento-card__skeleton-mosaic" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-176 bento-card__skeleton--span-6"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-120 bento-card__skeleton--span-3"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-120 bento-card__skeleton--span-3"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-120 bento-card__skeleton--span-6"></span>
+                </div>
+              </article>
+
+              <article class="bento-card bento-card--feed">
+                <div class="bento-card__skeleton-list" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--row"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--row bento-card__skeleton--w-76"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--row"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--row bento-card__skeleton--w-88"></span>
+                </div>
+              </article>
+
+              <article class="bento-card bento-card--stats">
+                <div class="bento-card__skeleton-stats" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                </div>
+                <div class="bento-card__skeleton-stack" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-34"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-58"></span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="rail rail--right" aria-label="Right sidebar">
+        <div class="rail-panel">
+          <div class="rail-panel__expanded">
+            <section class="rail-summary" aria-label="Документы и письма">
+              <article class="rail-summary-card rail-glass-card">
+                <div class="rail-summary-card__avatar" aria-hidden="true">
+                  <span class="rail-glyph rail-glyph--doc"></span>
+                </div>
+                <div class="rail-summary-card__content">
+                  <p class="rail-summary-card__title">3 документа</p>
+                  <p class="rail-summary-card__subtitle">На подпись</p>
+                </div>
+              </article>
+
+              <article class="rail-summary-card rail-glass-card">
+                <div class="rail-summary-card__avatar" aria-hidden="true">
+                  <span class="rail-glyph rail-glyph--letter"></span>
+                </div>
+                <div class="rail-summary-card__content">
+                  <p class="rail-summary-card__title">9 писем</p>
+                  <p class="rail-summary-card__subtitle">Непрочитано</p>
+                </div>
+              </article>
+            </section>
+
+            <section class="rail-notifications" aria-labelledby="rail-notifications-title">
+              <div class="rail-notifications__heading">
+                <h2 class="rail-notifications__title" id="rail-notifications-title">Уведомления</h2>
+              </div>
+
+              <article class="rail-notice rail-glass-card" data-notice-group="tax">
+                <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                  &times;
+                </button>
+                <div class="rail-notice__cell">
+                  <div class="rail-notice__avatar rail-notice__avatar--tax" aria-hidden="true">
+                    <span class="rail-glyph rail-glyph--russia"></span>
+                  </div>
+
+                  <div class="rail-notice__content">
+                    <p class="rail-notice__eyebrow">Налоги за I квартал</p>
+                    <p class="rail-notice__description">13 674 ₽ до 31 мая</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="rail-notice rail-glass-card rail-notice--legacy-secondary">
+                <div class="rail-notice__cell">
+                  <div class="rail-notice__avatar rail-notice__avatar--letters" aria-hidden="true">
+                    <span class="rail-glyph rail-glyph--doc-multiple"></span>
+                    <span class="rail-notice__badge">1</span>
+                  </div>
+
+                  <div class="rail-notice__content">
+                    <p class="rail-notice__eyebrow">Налоги за I квартал</p>
+                    <p class="rail-notice__description">13 674 ₽ до 31 мая</p>
+                  </div>
+                </div>
+              </article>
+
+              <div class="rail-notice-stack rail-notice-stack--legacy">
+                <div class="rail-notice rail-notice--back rail-glass-card" aria-hidden="true"></div>
+                <article class="rail-notice rail-notice--front rail-glass-card" aria-label="Финансирование">
+                  <div class="rail-notice__cell">
+                    <div class="rail-notice__avatar rail-notice__avatar--funding" aria-hidden="true">
+                      <span class="rail-glyph rail-glyph--two-coins"></span>
+                    </div>
+
+                    <div class="rail-notice__content">
+                      <p class="rail-notice__eyebrow">Финансирование</p>
+                      <p class="rail-notice__description">Завтра 2 платежа — не забудьте пополнить счет</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="notice-stack rail-notice-stack--normal" data-notice-stack data-notice-group="financing">
+                <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                  &times;
+                </button>
+                <button
+                  class="notice-stack__preview"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="rail-financing-notice-stack"
+                  data-notice-stack-toggle
+                >
+                  <span class="notice-stack__card notice-stack__card--top rail-glass-card">
+                    <span class="notice-stack__card-cell">
+                      <span class="rail-notice__avatar rail-notice__avatar--funding" aria-hidden="true">
+                        <span class="rail-glyph rail-glyph--two-coins"></span>
+                      </span>
+                      <span class="notice-stack__card-copy">
+                        <span class="notice-stack__eyebrow">Финансирование</span>
+                        <span class="notice-stack__description">Сегодня 3 уведомления</span>
+                      </span>
+                    </span>
+                  </span>
+
+                  <span class="notice-stack__card notice-stack__card--middle rail-glass-card" aria-hidden="true">
+                    <span class="notice-stack__card-cell">
+                      <span class="rail-notice__avatar rail-notice__avatar--funding">
+                        <span class="rail-glyph rail-glyph--two-coins"></span>
+                      </span>
+                      <span class="notice-stack__card-copy">
+                        <span class="notice-stack__eyebrow">Финансирование</span>
+                        <span class="notice-stack__description">Пополнить счет до 14:00</span>
+                      </span>
+                    </span>
+                  </span>
+
+                  <span class="notice-stack__card notice-stack__card--back rail-glass-card" aria-hidden="true">
+                    <span class="notice-stack__card-cell">
+                      <span class="rail-notice__avatar rail-notice__avatar--funding">
+                        <span class="rail-glyph rail-glyph--two-coins"></span>
+                      </span>
+                      <span class="notice-stack__card-copy">
+                        <span class="notice-stack__eyebrow">Финансирование</span>
+                        <span class="notice-stack__description">Завтра списание комиссии</span>
+                      </span>
+                    </span>
+                  </span>
+                </button>
+
+                <div
+                  class="notice-stack__expanded"
+                  id="rail-financing-notice-stack"
+                  aria-hidden="true"
+                >
+                  <div class="notice-stack__header">
+                    <h3 class="notice-stack__title">Финансирование</h3>
+                    <button
+                      class="notice-stack__collapse"
+                      type="button"
+                      data-notice-stack-collapse
+                    >
+                      Показать меньше
+                    </button>
+                  </div>
+
+                  <div class="notice-stack__list">
+                    <article class="rail-notice rail-glass-card" data-notice-item="financing-1">
+                      <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                        &times;
+                      </button>
+                      <div class="rail-notice__cell">
+                        <div class="rail-notice__avatar rail-notice__avatar--funding" aria-hidden="true">
+                          <span class="rail-glyph rail-glyph--two-coins"></span>
+                        </div>
+
+                        <div class="rail-notice__content">
+                          <p class="rail-notice__eyebrow">Сегодня</p>
+                          <p class="rail-notice__description">3 платежа по финансированию ждут оплаты</p>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="rail-notice rail-glass-card" data-notice-item="financing-2">
+                      <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                        &times;
+                      </button>
+                      <div class="rail-notice__cell">
+                        <div class="rail-notice__avatar rail-notice__avatar--funding" aria-hidden="true">
+                          <span class="rail-glyph rail-glyph--two-coins"></span>
+                        </div>
+
+                        <div class="rail-notice__content">
+                          <p class="rail-notice__eyebrow">Через 2 часа</p>
+                          <p class="rail-notice__description">Не забудьте пополнить счет до 14:00</p>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="rail-notice rail-glass-card" data-notice-item="financing-3">
+                      <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                        &times;
+                      </button>
+                      <div class="rail-notice__cell">
+                        <div class="rail-notice__avatar rail-notice__avatar--funding" aria-hidden="true">
+                          <span class="rail-glyph rail-glyph--two-coins"></span>
+                        </div>
+
+                        <div class="rail-notice__content">
+                          <p class="rail-notice__eyebrow">Завтра</p>
+                          <p class="rail-notice__description">Будет списана комиссия по продукту</p>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+
+              <article class="rail-notice rail-glass-card" data-notice-group="deposits">
+                <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                  &times;
+                </button>
+                <div class="rail-notice__cell">
+                  <div class="rail-notice__avatar rail-notice__avatar--deposits" aria-hidden="true">
+                    <span class="rail-glyph rail-glyph--gold"></span>
+                  </div>
+
+                  <div class="rail-notice__content">
+                    <p class="rail-notice__eyebrow">Депозиты</p>
+                    <p class="rail-notice__description">Завтра выплатим 49 924 ₽</p>
+                  </div>
+                </div>
+              </article>
+
+              <div class="rail-notifications__footer">
+                <button class="rail-notifications__button" type="button">Все уведомления</button>
+              </div>
+            </section>
+          </div>
+
+          <section class="rail-panel__collapsed" aria-label="Быстрые действия правого сайдбара">
+            <button class="rail-collapsed-action rail-collapsed-action--docs" type="button" aria-label="Документы">
+              <span class="rail-glyph rail-glyph--doc" aria-hidden="true"></span>
+            </button>
+            <button class="rail-collapsed-action rail-collapsed-action--mail" type="button" aria-label="Письма">
+              <span class="rail-glyph rail-glyph--letter" aria-hidden="true"></span>
+            </button>
+            <button class="rail-collapsed-action rail-collapsed-action--bell" type="button" aria-label="Уведомления">
+              <span class="rail-glyph rail-glyph--bell-filled" aria-hidden="true"></span>
+            </button>
+          </section>
+        </div>
+      </aside>
+      </div>
+
+      <section class="compact-rail-panel" aria-label="Уведомления" data-compact-rail-panel>
+        <div class="rail-panel__expanded compact-rail-panel__content">
+          <section class="rail-notifications" aria-labelledby="compact-rail-notifications-title">
+            <div class="rail-notifications__heading">
+              <h2 class="rail-notifications__title" id="compact-rail-notifications-title">Уведомления</h2>
+            </div>
+
+            <article class="rail-notice rail-glass-card" data-notice-group="tax">
+              <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                &times;
+              </button>
+              <div class="rail-notice__cell">
+                <div class="rail-notice__avatar rail-notice__avatar--tax" aria-hidden="true">
+                  <span class="rail-glyph rail-glyph--russia"></span>
+                </div>
+
+                <div class="rail-notice__content">
+                  <p class="rail-notice__eyebrow">Налоги за I квартал</p>
+                  <p class="rail-notice__description">13 674 ₽ до 31 мая</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="rail-notice rail-glass-card compact-rail-legacy-item">
+              <div class="rail-notice__cell">
+                <div class="rail-notice__avatar rail-notice__avatar--letters" aria-hidden="true">
+                  <span class="rail-glyph rail-glyph--doc-multiple"></span>
+                  <span class="rail-notice__badge">1</span>
+                </div>
+
+                <div class="rail-notice__content">
+                  <p class="rail-notice__eyebrow">Налоги за I квартал</p>
+                  <p class="rail-notice__description">13 674 ₽ до 31 мая</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="rail-notice-stack compact-rail-legacy-stack">
+              <div class="rail-notice rail-notice--back rail-glass-card" aria-hidden="true"></div>
+              <article class="rail-notice rail-notice--front rail-glass-card" aria-label="Финансирование">
+                <div class="rail-notice__cell">
+                  <div class="rail-notice__avatar rail-notice__avatar--funding" aria-hidden="true">
+                    <span class="rail-glyph rail-glyph--two-coins"></span>
+                  </div>
+
+                  <div class="rail-notice__content">
+                    <p class="rail-notice__eyebrow">Финансирование</p>
+                    <p class="rail-notice__description">Завтра 2 платежа — не забудьте пополнить счет</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="notice-stack compact-rail-normal-stack" data-notice-stack data-notice-group="financing">
+              <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                &times;
+              </button>
+              <button
+                class="notice-stack__preview"
+                type="button"
+                aria-expanded="false"
+                aria-controls="financing-notice-stack"
+                data-notice-stack-toggle
+              >
+                <span class="notice-stack__card notice-stack__card--top rail-glass-card">
+                  <span class="notice-stack__card-cell">
+                    <span class="rail-notice__avatar rail-notice__avatar--funding" aria-hidden="true">
+                      <span class="rail-glyph rail-glyph--two-coins"></span>
+                    </span>
+                    <span class="notice-stack__card-copy">
+                      <span class="notice-stack__eyebrow">Финансирование</span>
+                      <span class="notice-stack__description">Сегодня 3 уведомления</span>
+                    </span>
+                  </span>
+                </span>
+
+                <span class="notice-stack__card notice-stack__card--middle rail-glass-card" aria-hidden="true">
+                  <span class="notice-stack__card-cell">
+                    <span class="rail-notice__avatar rail-notice__avatar--funding">
+                      <span class="rail-glyph rail-glyph--two-coins"></span>
+                    </span>
+                    <span class="notice-stack__card-copy">
+                      <span class="notice-stack__eyebrow">Финансирование</span>
+                      <span class="notice-stack__description">Пополнить счет до 14:00</span>
+                    </span>
+                  </span>
+                </span>
+
+                <span class="notice-stack__card notice-stack__card--back rail-glass-card" aria-hidden="true">
+                  <span class="notice-stack__card-cell">
+                    <span class="rail-notice__avatar rail-notice__avatar--funding">
+                      <span class="rail-glyph rail-glyph--two-coins"></span>
+                    </span>
+                    <span class="notice-stack__card-copy">
+                      <span class="notice-stack__eyebrow">Финансирование</span>
+                      <span class="notice-stack__description">Завтра списание комиссии</span>
+                    </span>
+                  </span>
+                </span>
+              </button>
+
+              <div
+                class="notice-stack__expanded"
+                id="financing-notice-stack"
+                aria-hidden="true"
+              >
+                <div class="notice-stack__header">
+                  <h3 class="notice-stack__title">Финансирование</h3>
+                  <button
+                    class="notice-stack__collapse"
+                    type="button"
+                    data-notice-stack-collapse
+                  >
+                    Показать меньше
+                  </button>
+                </div>
+
+                <div class="notice-stack__list">
+                  <article class="rail-notice rail-glass-card" data-notice-item="financing-1">
+                    <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                      &times;
+                    </button>
+                    <div class="rail-notice__cell">
+                      <div class="rail-notice__avatar rail-notice__avatar--funding" aria-hidden="true">
+                        <span class="rail-glyph rail-glyph--two-coins"></span>
+                      </div>
+
+                      <div class="rail-notice__content">
+                        <p class="rail-notice__eyebrow">Сегодня</p>
+                        <p class="rail-notice__description">3 платежа по финансированию ждут оплаты</p>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="rail-notice rail-glass-card" data-notice-item="financing-2">
+                    <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                      &times;
+                    </button>
+                    <div class="rail-notice__cell">
+                      <div class="rail-notice__avatar rail-notice__avatar--funding" aria-hidden="true">
+                        <span class="rail-glyph rail-glyph--two-coins"></span>
+                      </div>
+
+                      <div class="rail-notice__content">
+                        <p class="rail-notice__eyebrow">Через 2 часа</p>
+                        <p class="rail-notice__description">Не забудьте пополнить счет до 14:00</p>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="rail-notice rail-glass-card" data-notice-item="financing-3">
+                    <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                      &times;
+                    </button>
+                    <div class="rail-notice__cell">
+                      <div class="rail-notice__avatar rail-notice__avatar--funding" aria-hidden="true">
+                        <span class="rail-glyph rail-glyph--two-coins"></span>
+                      </div>
+
+                      <div class="rail-notice__content">
+                        <p class="rail-notice__eyebrow">Завтра</p>
+                        <p class="rail-notice__description">Будет списана комиссия по продукту</p>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <article class="rail-notice rail-glass-card" data-notice-group="deposits">
+              <button class="rail-notice__dismiss" type="button" aria-label="Скрыть уведомление" data-notice-dismiss>
+                &times;
+              </button>
+              <div class="rail-notice__cell">
+                <div class="rail-notice__avatar rail-notice__avatar--deposits" aria-hidden="true">
+                  <span class="rail-glyph rail-glyph--gold"></span>
+                </div>
+
+                <div class="rail-notice__content">
+                  <p class="rail-notice__eyebrow">Депозиты</p>
+                  <p class="rail-notice__description">Завтра выплатим 49 924 ₽</p>
+                </div>
+              </div>
+            </article>
+
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <aside class="display-settings-bar" aria-label="Настройки отображения">
+      <div class="prototype-settings">
+        <div class="prototype-mode-switch" role="group" aria-label="Вариант главной">
+          <button class="prototype-mode-pill" type="button" data-prototype-layout="old" aria-pressed="false">old</button>
+          <button class="prototype-mode-pill" type="button" data-prototype-layout="new" aria-pressed="false">new</button>
+          <button class="prototype-mode-pill is-active" type="button" data-prototype-layout="future" aria-pressed="true">Future</button>
+        </div>
+        <div class="prototype-mode-switch" role="group" aria-label="Структура меню">
+          <button class="prototype-mode-pill is-active" type="button" data-nav-structure-mode="current" aria-pressed="true">Как сейчас</button>
+          <button class="prototype-mode-pill" type="button" data-nav-structure-mode="desired" aria-pressed="false">Как хотим</button>
+        </div>
+        <div class="prototype-mode-switch" role="group" aria-label="Формат номера счета">
+          <button class="prototype-mode-pill" type="button" data-account-size="s" aria-pressed="false">S</button>
+          <button class="prototype-mode-pill is-active" type="button" data-account-size="ml" aria-pressed="true">ML</button>
+        </div>
+        <div class="prototype-mode-switch" role="group" aria-label="Расположение заголовка">
+          <button class="prototype-mode-pill is-active" type="button" data-header-alignment="left" aria-pressed="true">Слева</button>
+          <button class="prototype-mode-pill" type="button" data-header-alignment="center" aria-pressed="false">По центру</button>
+        </div>
+        <button class="prototype-checkbox" type="button" role="checkbox" data-normal-collapse-toggle aria-checked="false" aria-pressed="false"><span class="prototype-checkbox__box" aria-hidden="true"></span><span>Схлоп</span></button>
+        <button class="prototype-checkbox" type="button" role="checkbox" data-normal-notifications-toggle aria-checked="false" aria-pressed="false"><span class="prototype-checkbox__box" aria-hidden="true"></span><span>Уведы</span></button>
+      </div>
+    </aside>
+
+    <script>
+      document.querySelectorAll('[data-prototype-layout]').forEach(button => {
+        button.addEventListener('click', () => {
+          const layout = button.dataset.prototypeLayout;
+          if (layout !== 'future') location.assign('../desktop-20260521d.html?layout=' + layout);
+        });
+      });
+    </script>
+    <script src="./scripts/home-rework.js?v=20261027-icons"></script>
+    <script src="./scripts/home-customize.js?v=20261102-widget-ui"></script>
+    <script src="./scripts/account-dashboard.js?v=20260917-0137"></script>
+    <script src="../scripts/desired-menu.js?v=20261009-instant-icons"></script>
+    <script src="../scripts/acquiring-page.js?v=20261009-control-threshold"></script>
+    <script src="./scripts/desktop-nav-20260521d.js?v=20261009-acquiring"></script>
+    <script src="./scripts/home-dashboard.js?v=20260924-0161"></script>
+    <script src="./scripts/account-menu.js?v=home-rework-8"></script>
+    <script src="./scripts/content-scroll.js?v=home-rework-24"></script>
+    <script src="../scripts/content-corners.js?v=20261028-untransformed-corners"></script>
+    <link rel="stylesheet" href="../styles/money-action.css?v=20261009-money-action" />
+    <link rel="stylesheet" href="./styles/new-widget-options.css?v=20261028-equal-heights" />
+    <script src="./scripts/new-widget-options.js?v=20261102-widget-ui"></script>
+    <link rel="stylesheet" href="./styles/widget-ui.css?v=20261102-widget-ui" />
+    <link rel="stylesheet" href="../styles/settings-bar.css?v=20261027-icons" />
+    <script src="../scripts/settings-bar.js?v=20261027-icons"></script>
+  </body>
+</html>

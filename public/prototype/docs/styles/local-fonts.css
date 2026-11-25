@@ -1,0 +1,18 @@
+@font-face {
+  font-family: 'Neue Haas Unica W1G';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../assets/fonts/neue-haas-unica-regular.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Neue Haas Unica W1G';
+  font-style: normal;
+  font-weight: 500;
+  src: url('../assets/fonts/neue-haas-unica-medium.otf') format('opentype');
+}
+@font-face {
+  font-family: 'T-Sans';
+  font-style: normal;
+  font-weight: 500;
+  src: url('../assets/fonts/studio-t-sans-medium.otf') format('opentype');
+}

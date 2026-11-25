@@ -1,0 +1,89 @@
+.home-dashboard .home-accounts { padding-top: 20px; }
+.home-dashboard .home-accounts > .home-card__header { margin: 0; padding: 0 24px 8px; align-items: baseline; }
+.home-dashboard .home-accounts > .home-card__header h2,
+.home-right-products .home-credit-summary h2,
+.home-right-products .home-product-heading h2 { margin: 0 0 8px; color: rgba(0,0,0,.8); font: 500 20px/24px 'T-Sans', sans-serif; font-synthesis: none; }
+.home-dashboard .home-accounts > .home-card__header h2 { margin: 0; }
+.home-accounts .home-account-summary .home-balance,
+.home-right-products .home-credit-amount,
+.home-right-products .home-product-heading .home-balance { margin: 0; font: 500 28px/32px 'T-Sans', sans-serif; }
+.home-dashboard .home-account-summary__caption,
+.home-right-products .home-credit-limit,
+.rework-investment-return { font: 400 13px/16px 'Accounts Unica', sans-serif; color: rgba(0,0,0,.54); }
+.home-right-products .home-credit-summary,
+.home-right-products .home-product-heading { height: auto; flex-basis: auto; padding: 20px 24px 16px; }
+.home-right-products .home-finance,
+.home-right-products .home-investments { height: var(--home-widget-height, 194px); min-height: var(--home-widget-height, 194px); }
+.home-right-products .home-credit-progress { top: 52px; }
+.home-accounts .home-account__copy strong { font: 500 17px/24px 'Accounts Unica', sans-serif; }
+.home-accounts .home-account__copy p { color: rgba(0,0,0,.8); }
+.home-accounts .home-account-masked-number { color: rgba(0,0,0,.54); }
+.future-account-thumbnail { display: none; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account { min-height: 56px; margin: 10px 12px 0; padding: 0 12px; gap: 16px; align-items: flex-start; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account__avatar { margin-top: 8px; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account__copy { padding: 4px 0 8px; gap: 4px; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account-amount { min-height: 24px; height: auto; margin: 0; }
+.home-accounts[data-account-ui="custom"] :is(.home-account-cards, .home-badge) { display: none; }
+.home-accounts[data-account-ui="custom"] .future-account-thumbnail { position: relative; display: block; flex: 0 0 48px; width: 48px; height: 32px; margin-top: 10px; border-radius: 5px; overflow: hidden; }
+.future-account-thumbnail img { display: block; width: 48px; height: 32px; }
+.future-account-thumbnail > span { position: absolute; bottom: 2px; left: 3px; color: #fff; font: 500 9px/11px 'Accounts Unica', sans-serif; }
+.home-accounts[data-account-ui="custom"] .home-account-kebab { top: 8px; }
+.home-accounts[data-account-ui="custom"] .home-account-timestamp { align-self: flex-start; margin-top: 4px; padding: 4px 8px; border-radius: 100px; background: rgba(36,74,127,.06); color: rgba(0,0,0,.8); }
+.future-total-balance { text-align: center; padding: 0 0 24px; color: rgba(0,0,0,.8); }
+.future-total-balance > p { margin: 0 0 4px; font: 400 15px/24px 'Accounts Unica', sans-serif; color: rgba(0,0,0,.54); }
+.future-total-balance > strong { font: 500 46px/58px 'T-Sans', sans-serif; }
+.future-preapproved { position: relative; padding: 24px; border-radius: 32px; }
+.future-preapproved-offer { display: flex; align-items: center; gap: 16px; width: 100%; padding: 0 24px 0 0; background: transparent; text-align: left; color: rgba(0,0,0,.8); }
+.future-preapproved-offer > img { width: 56px; height: 56px; margin: -8px; }
+.future-preapproved-offer > span { display: flex; flex-direction: column; gap: 2px; }
+.future-preapproved-offer strong { font: 500 17px/24px 'Accounts Unica', sans-serif; }
+.future-preapproved-offer small { font: 400 13px/16px 'Accounts Unica', sans-serif; color: rgba(0,0,0,.54); }
+.future-preapproved-close { position: absolute; right: 16px; top: 16px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; background: #f6f7f8; }
+.future-preapproved-close img { filter: brightness(0); opacity: .42; }
+.future-preapproved-close:hover img { opacity: .8; }
+.future-total-balance[hidden], .future-preapproved[hidden], .workspace-stack:has(.home-dashboard[hidden]) .future-total-balance { display: none; }
+@media (max-width: 767px) { .future-total-balance > strong { font-size: 32px; line-height: 40px; } }
+.home-quick-actions img[src$="/bbd-invoice.svg"] { filter: brightness(0) saturate(100%) invert(49%) sepia(77%) saturate(2602%) hue-rotate(197deg) brightness(101%) contrast(95%); }
+.home-dashboard .home-external-accounts { padding: 20px 0 12px; }
+.home-external-accounts > .home-card__header { padding: 0 24px 8px; margin: 0; }
+.home-dashboard .home-external-accounts h2 { margin: 0; color: rgba(0,0,0,.8); font: 500 20px/24px 'T-Sans', sans-serif; font-synthesis: none; }
+.home-external-accounts .external-account { align-items: flex-start; gap: 16px; margin: 4px 12px 0; padding: 12px; min-height: 64px; }
+.external-account > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.home-external-accounts .external-account strong { color: rgba(0,0,0,.8); font: 500 17px/24px 'Accounts Unica', sans-serif; }
+.home-external-accounts .external-account p { margin: 0; color: rgba(0,0,0,.8); font: 400 13px/16px 'Accounts Unica', sans-serif; }
+.external-account p > span { color: rgba(0,0,0,.54); }
+.home-external-accounts[data-account-ui="custom"] { padding-bottom: 8px; }
+.home-external-accounts[data-account-ui="custom"] .external-account { margin-top: 10px; min-height: 56px; padding: 0 12px; }
+.home-external-accounts[data-account-ui="custom"] .external-bank { margin-top: 8px; }
+.home-external-accounts[data-account-ui="custom"] .external-account > div { padding: 4px 0 8px; gap: 4px; }
+.rework-search-button > img { display: block; width: 24px; height: 24px; }
+.future-cross-sell-slot { min-width: 0; align-self: start; }
+.future-cross-sell-slot[hidden] { display: none; }
+.future-savings-cross-sell { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; height: var(--cross-sell-height, 192px); }
+.future-savings-cross-sell[hidden] { display: none; }
+.future-cross-sell-item { min-width: 0; height: 100%; filter: drop-shadow(0 8px 16px transparent); transition: filter 200ms ease; }
+.future-cross-sell-item[hidden] { display: none; }
+.future-cross-sell-item > button { position: relative; width: 100%; min-width: 0; height: 100%; padding: 20px 24px 0 20px; border: 0; border-radius: 32px; overflow: hidden; background: #f6f7f8; color: rgba(0,0,0,.8); text-align: left; align-content: start; transition: background-color 200ms ease; }
+.future-cross-sell-item > button > span { position: relative; z-index: 1; display: block; font: 500 15px/20px 'Accounts Unica', sans-serif; }
+.future-cross-sell-item > button > img { position: absolute; max-width: none; object-fit: cover; pointer-events: none; transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+.future-savings-cross-sell, .future-savings-cross-sell img { -webkit-user-drag: none; user-select: none; }
+@media (hover: hover) {
+  .future-cross-sell-item:hover { filter: drop-shadow(0 8px 16px rgba(0,0,0,.16)); }
+  .future-cross-sell-item:hover > button { background: #fff; }
+  .future-cross-sell-item:hover > button > img { transform: translate(-4px, -4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .future-cross-sell-item, .future-cross-sell-item > button, .future-cross-sell-item > button > img { transition: none; }
+  .future-cross-sell-item:hover > button > img { transform: none; }
+}
+.future-cross-sell-payroll > img { left: -5px; top: 82px; width: 238px; height: 99px; }
+.future-cross-sell-payments > img { left: 32px; top: 66px; width: 153px; height: 134px; }
+.future-savings-cross-sell--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); height: 80px; }
+.future-savings-cross-sell--compact .future-cross-sell-payroll > img { left: 92px; top: 8px; width: 175px; height: 73px; }
+.future-savings-cross-sell--compact .future-cross-sell-payments > img { left: 126px; top: 1px; width: 99px; height: 87px; }
+.future-savings-cross-sell--compact .future-cross-sell-currency > img { left: calc(50% + 17px); top: 12px; width: 94px; height: 89px; }
+.desktop-app .app-topbar .brand-pill--brand { width: 122px; min-width: 122px; background: #fff; border-radius: 100px; }
+.desktop-app .brand-pill__logo--full { box-sizing: border-box; width: 122px; height: 56px; padding: 16px; }
+.desktop-app .brand-pill__logo--mark { box-sizing: border-box; padding: 16px; }
+.desktop-app[data-sidebar-collapsed="true"] .app-topbar .brand-pill--brand,
+.desktop-app[data-normal-collapse-active="true"] .app-topbar .brand-pill--brand { width: 56px; min-width: 56px; }

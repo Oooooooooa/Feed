@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tui-ic-medium / cash-percent">
+<mask id="mask0_0_219" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="6" width="30" height="20">
+<g id="Mask">
+<path id="Mask_2" opacity="0.35" d="M0.625 22.5H25C25 24.2259 23.6009 25.625 21.875 25.625H0.625V22.5Z" fill="black"/>
+<path id="Mask_3" opacity="0.75" fill-rule="evenodd" clip-rule="evenodd" d="M6.25 6.25H23.75V22.5H6.25V6.25ZM11.875 9.0625C10.8395 9.0625 10 9.90197 10 10.9375C10 11.973 10.8395 12.8125 11.875 12.8125C12.9105 12.8125 13.75 11.973 13.75 10.9375C13.75 9.90197 12.9105 9.0625 11.875 9.0625ZM16.25 17.1875C16.25 16.152 17.0895 15.3125 18.125 15.3125C19.1605 15.3125 20 16.152 20 17.1875C20 18.223 19.1605 19.0625 18.125 19.0625C17.0895 19.0625 16.25 18.223 16.25 17.1875ZM11.4188 15.5019C10.4965 16.2334 10.4177 17.6052 11.25 18.4375L18.5812 12.6231C19.5035 11.8917 19.5823 10.5198 18.75 9.6875L11.4188 15.5019Z" fill="black"/>
+<path id="Mask_4" fill-rule="evenodd" clip-rule="evenodd" d="M5.625 6.25C2.86358 6.25 0.625 8.48858 0.625 11.25V22.5H6.25V6.25H5.625ZM29.375 6.25H23.75V22.5H25.625C27.6961 22.5 29.375 20.8211 29.375 18.75V6.25Z" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_219)">
+<path id="Color" d="M0 0H30V30H0V0Z" fill="#428BF9"/>
+</g>
+</g>
+</svg>

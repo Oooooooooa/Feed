@@ -1,0 +1,8 @@
+.workspace-stack :is(.home-card, .product-content__card, .bento-card) {
+  border-radius: 32px;
+}
+
+/* The smoothed contour replaces the circular clip, avoiding clipped corners. */
+.workspace-stack :is(.home-card, .product-content__card, .bento-card).has-smooth-corners {
+  border-radius: 0;
+}

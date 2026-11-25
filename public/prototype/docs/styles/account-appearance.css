@@ -1,0 +1,104 @@
+.account-tui-cards { display: none; }
+.home-preapproved[hidden], .new-credit-accounts .new-credit-account[hidden] { display: none !important; }
+.home-dashboard[data-top-balance="false"] .home-total-balance-trigger,
+.home-dashboard[data-account-layout="new"][data-top-balance="false"] > .home-total { display: none; }
+.desktop-app[data-home-search="true"]:has(.home-dashboard:not([hidden])) .topbar-search { display: flex; }
+.desktop-app[data-home-search="true"]:has(.home-dashboard:not([hidden])) .app-topbar__search { visibility: visible; pointer-events: auto; }
+.desktop-app[data-home-search="true"]:has(.home-dashboard:not([hidden]):not(.is-operations-expanded)) .workspace-stack { margin-top: 0; }
+@container (min-width: 961px) {
+  .home-dashboard[data-account-layout="new"][data-bbd-position="bottom"]:not(.is-operations-expanded) { --bbd-row: 2; grid-template-rows: auto auto auto; }
+  .home-dashboard[data-account-layout="new"][data-bbd-position="bottom"][data-top-balance="false"]:not(.is-operations-expanded) { --bbd-row: 1; grid-template-rows: auto auto; }
+  .home-dashboard[data-account-layout="new"][data-bbd-position="bottom"]:not(.is-operations-expanded) > .home-primary-actions { grid-column: 2; grid-row: var(--bbd-row); justify-content: flex-start; }
+  .home-dashboard[data-account-layout="new"][data-bbd-position="bottom"]:not(.is-operations-expanded) > .home-products { grid-column: 1; grid-row: var(--bbd-row) / span 2; }
+  .home-dashboard[data-account-layout="new"][data-bbd-position="bottom"]:not(.is-operations-expanded) > .home-operations { grid-column: 2; grid-row: calc(var(--bbd-row) + 1); }
+}
+.home-preapproved { position: relative; padding: 24px; border-radius: 32px; transition: box-shadow 180ms ease; }
+.home-preapproved:hover { box-shadow: 0 8px 24px rgba(0,16,36,.12); }
+.home-preapproved .new-credit-account { width: 100%; margin: 0; padding: 0 24px 0 0; }
+.home-preapproved .new-credit-account:hover { background: transparent; }
+.home-preapproved .new-credit-copy strong { font: 500 17px/24px 'Accounts Unica', sans-serif; }
+.home-preapproved-close { display: grid; place-items: center; border-radius: 50%; background: #f6f7f8; color: #9299a2; }
+.home-preapproved-close > span { display: block; width: 24px; height: 24px; background: currentColor; mask: url('../assets/home/preapproved-close-icon.svg') center / 24px 24px no-repeat; }
+.home-preapproved-close:hover { color: rgba(0,0,0,.8); }
+.accounts-dashboard > .home-preapproved { margin-bottom: 12px; }
+.home-dashboard .home-accounts [hidden] { display: none !important; }
+.home-dashboard .home-accounts > .accounts-header-balance[hidden] + .home-account { margin-top: 0; }
+.home-accounts[data-account-ui="tui"] .home-account__copy p { color: rgba(0,0,0,.8); }
+.home-accounts[data-account-ui="tui"] .home-account-masked-number { color: rgba(0,0,0,.54); }
+.home-accounts [data-account-blocked="true"] .home-account__avatar { position: relative; overflow: visible; }
+.home-account-lock { position: absolute; right: -2px; bottom: -2px; display: grid; place-items: center; box-sizing: content-box; width: 16px; height: 16px; border: 1px solid #fff; border-radius: 50%; background: #f52222; }
+.home-accounts .home-account__avatar .home-account-lock > img { position: static; display: block; width: 6.25px; height: 7.49878px; max-width: none; transform: none; filter: brightness(0) invert(1); }
+.home-account-blocked-tag { align-self: flex-start; margin-top: 4px; padding: 1.5px 6px 2.5px; border-radius: 100px; background: rgba(245,34,34,.14); color: #f52222; font: 400 13px/16px 'Accounts Unica', sans-serif; }
+.home-dashboard .home-accounts[data-account-ui="custom"] { padding-bottom: 8px; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account {
+  min-height: 56px;
+  margin: 10px 12px 0;
+  padding: 0 12px;
+  gap: 16px;
+  align-items: flex-start;
+}
+.home-dashboard .home-accounts[data-account-ui="custom"] > .home-card__header + .accounts-header-balance + .home-account { margin-top: 1px; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account__avatar { margin-top: 8px; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account__copy { padding: 4px 0 8px; gap: 4px; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account-amount { min-height: 24px; height: auto; margin: 0; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account__copy strong { font: 500 17px/24px 'Accounts Unica', sans-serif; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account__copy p { color: rgba(0, 0, 0, .8); font: 400 13px/16px 'Accounts Unica', sans-serif; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account-masked-number { color: rgba(0, 0, 0, .54); }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account-cards,
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-badge { display: none; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .account-tui-cards { position: relative; display: block; flex: 0 0 48px; width: 48px; height: 32px; margin-top: 10px; border-radius: 5px; overflow: hidden; }
+.account-tui-cards img { display: block; width: 48px; height: 32px; object-fit: cover; }
+.account-tui-cards > span { position: absolute; bottom: 2px; left: 3px; color: white; font: 500 9px/11px 'Accounts Unica', sans-serif; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account-timestamp { align-self: flex-start; margin-top: 4px; padding: 4px 8px; border-radius: 100px; background: rgba(36,74,127,.06); color: rgba(0,0,0,.8); }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-account-kebab { top: 8px; }
+.home-dashboard .home-accounts[data-account-ui="custom"] .home-all-accounts { min-height: 56px; width: calc(100% - 16px); margin: 16px 8px 0; border-radius: 24px; }
+.home-dashboard .home-accounts[data-accounts-balance="true"] > .home-card__header { padding-bottom: 4px; margin-bottom: 0; }
+.home-dashboard .home-accounts[data-accounts-balance="true"] { padding-bottom: 16px; }
+.home-dashboard .home-accounts[data-accounts-balance="true"][data-account-ui="tui"][data-accounts-page="true"] { padding-bottom: 12px; }
+.accounts-header-balance { display: flex; flex-direction: column; padding: 0 24px 16px; margin-bottom: 0; }
+.accounts-header-balance__amount { color: rgba(0,0,0,.8); font: 500 28px/32px 'T-Sans', sans-serif; font-feature-settings: 'liga' 0; white-space: nowrap; }
+.accounts-header-balance__updated,
+.accounts-header-balance__currencies { color: rgba(0,0,0,.54); font: 400 13px/16px 'Accounts Unica', sans-serif; }
+.accounts-header-balance__currencies { display: none; }
+.home-dashboard .home-accounts[data-accounts-balance="true"] .accounts-header-balance + .home-account { margin-top: 0; }
+.home-dashboard .home-accounts[data-accounts-page="true"] :is(.home-all-accounts, .home-hidden-accounts) { display: none !important; }
+.home-dashboard .home-accounts[data-accounts-page="true"] > :is(.home-card__header, .accounts-header-balance) { cursor: pointer; }
+.accounts-dashboard[hidden] { display: none; }
+.accounts-dashboard { width: min(720px, 100%); margin-inline: auto; padding-top: 24px; }
+.desktop-app[data-accounts-overview="true"] .product-header__title { display: none; }
+.desktop-app[data-accounts-overview="true"] .app-shell .workspace-stack { padding-top: 0; margin-top: -80px; }
+.accounts-overview-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.accounts-overview-actions > button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 100px; background: #fff; font: 400 15px/24px 'Accounts Unica', sans-serif; white-space: nowrap; }
+.accounts-overview-actions > button > img { width: 24px; height: 24px; }
+@media (max-width: 760px) { .desktop-app[data-accounts-overview="true"] .app-shell .workspace-stack { margin-top: 0; } }
+.accounts-dashboard .accounts-page-card { padding: 16px 24px; cursor: pointer; transition: box-shadow 180ms ease; }
+.accounts-page-overdraft { display: block; width: fit-content; margin-top: 12px; margin-left: 56px; padding: 4px 8px; border-radius: 8px; background: rgba(0,16,36,.06); color: rgba(0,0,0,.8); font: 400 13px/16px 'Accounts Unica', sans-serif; }
+.accounts-dashboard .accounts-page-card:hover,
+.accounts-dashboard .accounts-page-card:focus-within,
+.accounts-dashboard .accounts-page-card:has(.is-menu-open) { box-shadow: 0 8px 24px rgba(0,16,36,.12); }
+.accounts-dashboard .accounts-page-card > .home-card__header { padding: 0 24px 16px; margin: 0; }
+.accounts-dashboard .accounts-page-card h2 { font: 500 20px/24px 'T-Sans', sans-serif; }
+.accounts-page-list { display: flex; flex-direction: column; gap: 12px; }
+.accounts-page-list .home-account { min-width: 0; min-height: 40px; margin: 0; padding: 0; }
+.accounts-page-list .home-account:hover,
+.accounts-page-list .home-account:focus-within,
+.accounts-page-list .home-account.is-menu-open { background: transparent; }
+.accounts-page-list .home-account__copy strong { font: 500 17px/24px 'Accounts Unica', sans-serif; }
+.accounts-page-card .home-account-kebab { left: 0; top: 0; appearance: none; border: 0; box-shadow: none; }
+.accounts-page-card .home-account-kebab:hover { box-shadow: none; }
+.accounts-page-card .home-account-kebab:not(:focus-visible) { outline: none; }
+.accounts-page-card:is(:hover, :focus-within, :has(.is-menu-open)) .home-account-kebab { background: #f6f7f8; }
+.accounts-page-card:hover .home-account-kebab { opacity: 1; pointer-events: auto; }
+.accounts-page-card:hover .home-account__avatar { visibility: hidden; }
+.accounts-page-card .home-account-number button { appearance: none; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.accounts-page-hidden-toggle { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 16px auto; padding: 8px 16px; border: 0; border-radius: 24px; background: rgba(36,74,127,.06); color: rgba(0,0,0,.8); font: 400 15px/20px 'Accounts Unica', sans-serif; cursor: pointer; }
+.accounts-page-hidden-toggle[hidden], .accounts-page-hidden-list[hidden] { display: none; }
+.accounts-page-card[data-account-ui="custom"] .home-account { min-height: 40px; padding: 0; }
+.accounts-page-card[data-account-ui="custom"] .home-account__avatar { margin-top: 0; }
+.accounts-page-card[data-account-ui="custom"] .home-account__copy { gap: 4px; padding: 0; }
+.accounts-page-card[data-account-ui="custom"] .home-account-amount { height: 24px; margin: 0; }
+.accounts-page-card[data-account-ui="custom"] .home-account__copy p { color: rgba(0,0,0,.8); }
+.accounts-page-card[data-account-ui="custom"] :is(.home-account-cards, .home-badge) { display: none; }
+.accounts-page-card[data-account-ui="custom"] .account-tui-cards { position: relative; display: block; flex: 0 0 48px; width: 48px; height: 32px; margin-top: 10px; border-radius: 5px; overflow: hidden; }
+.accounts-page-card[data-account-ui="custom"] .home-account-timestamp { align-self: flex-start; margin-top: 4px; padding: 4px 8px; border-radius: 100px; background: rgba(36,74,127,.06); color: rgba(0,0,0,.8); }
+@media (max-width: 1100px) { .accounts-page-list { grid-template-columns: minmax(0, 1fr); } }

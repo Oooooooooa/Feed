@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tui-ic-small / clock-circle">
+<mask id="mask0_0_105" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="1" width="14" height="14">
+<g id="Mask">
+<path id="Mask_2" opacity="0.85" d="M8 15C11.866 15 15 11.866 15 8C15 4.13401 11.866 1 8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15ZM7.5 3.9737H7L7.00072 9L10.6588 10.7544L10.8699 10.3017C11.22 9.55089 10.8952 8.65841 10.1444 8.30831L9 7.72602V5.4737C9 4.64527 8.32843 3.9737 7.5 3.9737Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_105)">
+<path id="Color" d="M0 0H16V16H0V0Z" fill="black" fill-opacity="0.4"/>
+</g>
+</g>
+</svg>

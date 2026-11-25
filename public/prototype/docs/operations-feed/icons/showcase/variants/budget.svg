@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="AvatarIcon">
+<mask id="mask0_0_914" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="3" width="22" height="20">
+<g id="Mask">
+<path id="Mask_2" d="M10 9.11257V9L9.22792 6.68377C9.09181 6.27543 8.70967 6 8.27924 6H6.5V5.5C6.5 4.39543 7.39543 3.5 8.5 3.5H10.5L12 8L13.5 3.5H15.5C16.6046 3.5 17.5 4.39543 17.5 5.5V6H15.7208C15.2903 6 14.9082 6.27543 14.7721 6.68377L14 9V9.11257C14 9.79513 14.6687 10.2771 15.3162 10.0613L15.5 10L15.6325 9.95585C16.4491 9.68362 17 8.91934 17 8.05848V8L23 4V11.0318C23 12.8616 22.0006 14.5451 20.3943 15.4213L17.5 17C17.5 17 17 15 15.5 15C13.5 15 13.5 16.5 13.5 16.5L18 21C18 21 15.5 23 12 23C8.5 23 6 21 6 21L10.5 16.5C10.5 16.5 10.5 15 8.5 15C7 15 6.5 17 6.5 17L3.60574 15.4213C1.99944 14.5451 1 12.8616 1 11.0318V4L7 8V8.05848C7 8.91934 7.55086 9.68362 8.36754 9.95585L8.5 10L8.68377 10.0613C9.3313 10.2771 10 9.79513 10 9.11257Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_914)"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_914)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_914" x1="5.5" y1="5.5" x2="16.44" y2="16.5593" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.7"/>
+</linearGradient>
+</defs>
+</svg>

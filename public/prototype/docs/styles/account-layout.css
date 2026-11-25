@@ -1,0 +1,257 @@
+.prototype-iteration-label { white-space: nowrap; color: rgba(0,0,0,.54); font: 400 13px/20px 'Accounts Unica', sans-serif; }
+.home-primary-actions { display: none; }
+.new-home-submenu { display: none !important; }
+.desktop-app[data-nav-structure-mode="current"]:has(.home-dashboard[data-account-layout="new"]):not([data-sidebar-collapsed="true"]) .new-home-branch:has(.is-active) > .new-home-submenu,
+.desktop-app[data-nav-structure-mode="current"][data-barbie-open="true"]:has(.home-dashboard[data-account-layout="new"]) .new-home-branch:has(.is-active) > .new-home-submenu {
+  display: grid !important;
+  max-height: 420px;
+  opacity: 1;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+.desktop-app:has(.home-dashboard:not([hidden])) .topbar-search { display: none; }
+.desktop-app:has(.home-dashboard:not([hidden])) .app-topbar__search { visibility: hidden; pointer-events: none; }
+.home-corner-search { display: none; }
+.desktop-app:has(.home-dashboard:not([hidden])) .home-corner-search { display: block; visibility: visible; pointer-events: none; position: absolute; inset: 0; }
+.desktop-app:has(.home-dashboard[data-account-layout="new"]:not([hidden])) .home-corner-search { display: none; }
+.home-corner-search__button { position: absolute; right: 0; top: 0; border: 0; cursor: pointer; pointer-events: auto; transition: box-shadow 220ms ease; }
+.desktop-app:has(.home-dashboard[data-account-layout="new"]) .home-corner-search__button { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; padding: 0; background: white; }
+.home-corner-search__button:hover,
+.desktop-app[data-content-scrolled="true"] .home-corner-search__button { background: white; box-shadow: 0 5px 20px rgba(0,0,0,.1); }
+.home-corner-search .product-search-panel { pointer-events: auto; }
+.home-corner-search .product-search-panel[hidden] { display: none; }
+.desktop-app:has(.home-dashboard:not([hidden])) .home-primary-actions { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-width: 0; overflow-x: auto; }
+.home-primary-actions button { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; height: 44px; padding: 10px; border: 0; border-radius: 100px; background: white; color: rgba(0,0,0,.8); cursor: pointer; font: 400 15px/20px 'Accounts Unica', sans-serif; transition: box-shadow .2s; }
+.home-primary-actions button span { padding: 2px 6px; white-space: nowrap; }
+.home-primary-actions button:hover { box-shadow: 0 4px 16px #00000012; }
+.home-total .home-primary-actions { margin-top: 16px; }
+.desktop-app:has(.home-dashboard:not([hidden]):not(.is-operations-expanded)) .workspace-stack { margin-top: -80px; }
+.home-dashboard > .home-total { grid-column: 1 / -1; padding: 0; text-align: center; background: transparent; border-radius: 0; }
+.home-dashboard > .home-total .home-card__header { justify-content: center; align-items: center; min-height: 30px; }
+.home-total .home-primary-actions button { height: 40px; padding: 8px 16px; }
+.home-total .home-primary-actions button:last-child { padding: 8px; }
+.home-dashboard > .home-total h2 { font: 400 15px/24px 'Accounts Unica', sans-serif; color: rgba(0,0,0,.54); }
+.home-dashboard > .home-total .home-link { display: none; }
+.home-dashboard > .home-total .home-balance { margin-top: 4px; font: 500 50px/58px 'T-Sans', var(--nav-shell-ui-font); font-feature-settings: 'liga' 0; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.home-dashboard > .home-total .home-balance { line-height: 0; }
+.home-dashboard > .home-total .home-balance > span:first-child { line-height: 58px; }
+.home-dashboard[data-account-layout="new"] > .home-total .home-balance { font-size: 46px; }
+.home-total-currency-row { display: inline-flex; align-items: center; gap: 12px; }
+.home-dashboard[data-account-layout="new"] .home-total-currency-row { position: relative; }
+.home-total-currency-toggle { display: none; }
+.home-dashboard[data-account-layout="new"] .home-total-currency-toggle { position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 16px; background: rgba(0,16,36,.03); cursor: pointer; }
+.home-total-currency-toggle img { display: block; width: 20px; height: 20px; }
+@media (max-width: 700px) {
+  .home-dashboard > .home-total .home-balance { font-size: clamp(28px, 7vw, 50px); line-height: 1.16; }
+  .desktop-app:has(.home-dashboard:not([hidden]):not(.is-operations-expanded)) .workspace-stack { margin-top: 0; }
+  .desktop-app:has(.home-dashboard:not([hidden])) .home-primary-actions { justify-content: flex-start; }
+}
+.home-single-product { display: none; }
+.new-only-widget { display: none; }
+.new-future-credit { display: none; }
+.new-credit-compact { display: none; }
+.home-dashboard[data-account-layout="new"][data-preapproved="off"] :is(.new-credit-accounts, .new-future-credit) { display: none !important; }
+.home-dashboard[data-account-layout="new"][data-preapproved="off"] .new-credit-compact { display: block; padding: 20px 0 8px; background: white; border-radius: 24px; }
+.home-dashboard .new-credit-compact > .home-card__header { margin: 0; padding: 0 24px 8px; min-height: 24px; cursor: pointer; }
+.home-dashboard .new-credit-compact h2 { margin: 0; color: rgba(0,0,0,.8); font: 500 20px/24px 'Accounts T-Sans', sans-serif; }
+.new-credit-compact .home-link { padding: 0; font: 400 15px/24px 'Accounts Unica', sans-serif; }
+.new-credit-compact__balance { display: flex; flex-direction: column; padding: 0 24px 16px; }
+.new-credit-compact__balance strong { color: rgba(0,0,0,.8); font: 500 28px/32px 'Accounts T-Sans', sans-serif; }
+.new-credit-compact__balance > span { color: rgba(0,0,0,.54); font: 400 13px/16px 'Accounts Unica', sans-serif; }
+.new-credit-compact__actions { display: grid; gap: 8px; padding: 0 8px; }
+.new-credit-compact__actions > button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 52px; padding: 14px 16px; border: 0; border-radius: 16px; background: rgba(66,139,249,.16); color: rgba(0,0,0,.8); text-align: left; font: 400 15px/20px 'Accounts Unica', sans-serif; cursor: pointer; }
+.new-credit-compact__actions > button + button { background: rgba(255,221,45,.24); }
+.new-credit-compact__icon { display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; background: white; }
+.new-credit-compact__icon > img { display: block; width: 14px; height: 14px; opacity: 1; visibility: visible; filter: none; }
+.home-dashboard[data-account-layout="new"][data-credit-layout="new"] .new-credit-accounts { display: none; }
+.home-dashboard[data-account-layout="new"][data-credit-layout="new"] .new-future-credit { display: flex; }
+.new-future-credit { flex-direction: column; height: 186px; min-height: 186px; padding: 0; background: white; border-radius: 32px; }
+.home-dashboard .new-future-credit .home-credit-summary { box-sizing: border-box; height: 110px; flex: 0 0 110px; padding: 16px 24px; }
+.home-dashboard .new-future-credit h2 { margin: 0 0 2px; font: 500 17px/28px 'Accounts Unica', sans-serif; }
+.new-future-credit .home-credit-amount { margin: 0; padding: 0; font: 500 24px/28px 'T-Sans', sans-serif; letter-spacing: 0; }
+.new-future-credit .home-credit-limit { margin: 0; font: 400 13px/20px 'Accounts Unica', sans-serif; }
+.new-future-credit .home-credit-progress { top: 20px; right: 12px; }
+.new-future-credit .home-credit-divider { display: none; }
+.new-future-credit .home-credit-summary:hover { background: white; }
+.home-dashboard .new-future-credit .home-credit-offer { box-sizing: border-box; margin: 0 12px 12px; width: calc(100% - 24px); height: 64px; min-height: 64px; flex: 0 0 64px; padding: 12px; border-radius: 20px; gap: 12px; background: rgba(0,16,36,.03); letter-spacing: 0; }
+.new-credit-offer-icon { display: grid; place-items: center; flex: 0 0 40px; height: 40px; }
+.new-credit-offer-copy { display: flex; flex-direction: column; gap: 4px; }
+.new-credit-offer-copy strong { font: 500 17px/18px 'Accounts Unica', sans-serif; }
+.new-credit-offer-copy > span { font: 400 13px/16px 'Accounts Unica', sans-serif; }
+.home-dashboard[data-account-layout="new"] .home-finance,
+.home-dashboard[data-account-layout="new"] .home-investments { display: none; }
+.home-dashboard[data-account-layout="new"] .new-only-widget { display: block; background: white; border-radius: 32px; }
+.new-credit-accounts { padding: 20px 0 12px; }
+.new-credit-accounts > .home-card__header { padding: 0 24px 16px; }
+.home-dashboard .new-credit-accounts h2 { font: 500 24px/28px 'Accounts T-Sans', sans-serif; color: rgba(0,0,0,.8); }
+.new-credit-account { display: flex; align-items: flex-start; gap: 16px; width: calc(100% - 24px); margin: 4px 12px 0; padding: 12px; border: 0; border-radius: 24px; background: transparent; color: rgba(0,0,0,.8); text-align: left; cursor: pointer; }
+.new-credit-account:first-of-type { margin-top: 0; }
+.new-credit-account:hover { background: rgba(36,74,127,.06); }
+.new-future-credit { position: relative; }
+.new-future-credit .new-credit-view-all { position: absolute; top: 24px; right: 24px; padding: 0; color: #126df7; font: 400 15px/24px 'Accounts Unica', sans-serif; }
+.new-credit-avatar { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border-radius: 50%; background: rgba(36,74,127,.06); }
+.new-credit-copy { display: flex; flex-direction: column; gap: 2px; }
+.new-credit-copy strong { font: 500 20px/24px 'Credit Tinkoff Sans', sans-serif; }
+.new-credit-copy > span, .new-credit-copy small { font: 400 13px/16px 'Accounts Unica', sans-serif; color: rgba(0,0,0,.54); }
+.new-savings { height: 186px; padding: 0; }
+.new-savings-heading { box-sizing: border-box; height: 110px; padding: 16px 24px; }
+.home-dashboard .new-savings h2 { margin: 0 0 2px; font: 500 17px/28px 'Accounts Unica', sans-serif; color: rgba(0,0,0,.8); }
+.new-savings-heading > p { margin: 0; font: 500 24px/28px 'T-Sans', sans-serif; letter-spacing: 0; color: rgba(0, 0, 0, 0.8); }
+.new-savings-return { display: flex; align-items: center; gap: 4px; margin-top: 2px; font: 400 13px/20px 'Accounts Unica', sans-serif; }
+.new-positive-badge { flex-shrink: 0; padding: 0 4px; border-radius: 100px; background: rgba(0,185,45,.16); color: #00b92d; font: 700 11px/16px 'SF Pro Text', sans-serif; letter-spacing: -.1px; white-space: nowrap; }
+.new-savings-callout { display: flex; align-items: center; margin: 0 12px 12px; width: calc(100% - 24px); height: 64px; padding: 12px; border: 0; border-radius: 20px; gap: 12px; background: #eef7ff; text-align: left; color: rgba(0, 0, 0, 0.8); cursor: pointer; }
+.new-savings-date { flex: 0 0 40px; height: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: white; border-radius: 12px; font: 400 12px/15px 'Accounts Unica', sans-serif; }
+.new-savings-date strong { font-size: 13px; font-weight: 500; }
+.new-savings-details { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; }
+.new-savings-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.new-savings-title strong { font: 500 17px/18px 'Accounts Unica', sans-serif; }
+.new-savings-description { font: 400 13px/16px 'Accounts Unica', sans-serif; white-space: nowrap; }
+.home-dashboard[data-account-layout="old"] .home-accounts {
+  display: flex; flex-direction: column; gap: 24px; padding: 0;
+  background: transparent; border-radius: 0; overflow: visible;
+  clip-path: none !important; corner-shape: round;
+}
+.home-dashboard[data-account-layout="old"] .home-accounts > .home-card__header,
+.home-dashboard[data-account-layout="old"] .home-all-accounts,
+.home-dashboard[data-account-layout="old"] .home-finance,
+.home-dashboard[data-account-layout="old"] .home-investments { display: none; }
+.home-dashboard[data-account-layout="old"] .home-accounts .home-account {
+  margin: 0; padding: 20px 24px; background: white; border-radius: 32px;
+  min-width: 0; width: 100%; box-sizing: border-box;
+}
+.home-dashboard[data-account-layout="old"] .home-account-kebab { left: 24px; top: 20px; }
+.home-dashboard[data-account-layout="old"] .home-hidden-accounts { margin: 0 auto; }
+.home-dashboard[data-account-layout="old"] .home-single-product {
+  display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px;
+  border-radius: 32px; background: white; text-align: left; color: rgba(0,0,0,.8);
+}
+.home-single-product__avatar { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border-radius: 50%; background: rgba(36,74,127,.06); }
+.home-single-product__copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.home-single-product__copy strong { font: 500 20px/24px 'Credit Tinkoff Sans', sans-serif; }
+.home-single-product__copy small { font: 400 13px/16px 'Accounts Unica', sans-serif; color: rgba(0,0,0,.54); }
+.home-dashboard[data-account-layout="old"] .home-products { display: flex; flex-direction: column; }
+
+/* Card heading typography from the Studio overview; New only. */
+.desktop-app:has(.home-dashboard[data-account-layout="new"]:not([hidden])) .home-primary-actions {
+  overflow: visible;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: auto;
+  align-self: start;
+  margin: 0;
+}
+.home-dashboard[data-account-layout="new"] > .home-total .home-balance__foreign { display: none; }
+.desktop-app[data-content-scrolled="true"] .home-dashboard[data-account-layout="new"] .home-primary-actions button { box-shadow: 0 4px 16px #00000012; }
+.home-dashboard[data-account-layout="new"] > .home-total {
+  overflow: visible;
+  clip-path: none;
+}
+.home-dashboard[data-account-layout="new"] .home-primary-actions button,
+.home-dashboard[data-account-layout="new"] .home-primary-actions button:last-child {
+  height: 44px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+.home-dashboard[data-account-layout="new"] .home-primary-actions img { flex: 0 0 24px; }
+.home-primary-actions img[src$="/bbd-invoice.svg"], .accounts-overview-actions img[src$="/bbd-invoice.svg"] { filter: brightness(0) saturate(100%) invert(49%) sepia(77%) saturate(2602%) hue-rotate(197deg) brightness(101%) contrast(95%); }
+.desktop-app:has(.home-dashboard[data-account-layout="new"]) .app-topbar .brand-pill--brand {
+  background: #fff;
+  border-radius: 100px;
+}
+.home-dashboard[data-account-layout="new"] .home-accounts .home-account__copy strong,
+.home-dashboard[data-account-layout="new"] .new-credit-copy strong,
+.home-dashboard[data-account-layout="new"] .new-savings-title strong {
+  font: 500 17px/24px 'Accounts Unica', sans-serif;
+  color: rgba(0, 0, 0, 0.8);
+  letter-spacing: 0;
+}
+.new-credit-avatar--approved { position: relative; width: 40px; min-width: 0; background: transparent; }
+.new-credit-avatar--approved img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; max-width: none; }
+.new-credit-avatar--account { background: #428bf9; }
+.new-credit-avatar--account img { filter: brightness(0) invert(1); }
+.new-credit-plus { position: relative; width: 24px; height: 24px; }
+.new-credit-plus::before, .new-credit-plus::after { content: ''; position: absolute; background: white; }
+.new-credit-plus::before { width: 20px; height: 4px; top: 10px; left: 2px; }
+.new-credit-plus::after { width: 4px; height: 20px; top: 2px; left: 10px; }
+.home-dashboard[data-account-layout="new"] .new-credit-banner { position: relative; overflow: hidden; min-height: 102px; padding: 16px 20px 20px; border-radius: 32px; background: linear-gradient(79.633deg, #453829, #67533d); color: white; }
+.new-credit-banner__copy { position: relative; z-index: 1; }
+.new-credit-banner__copy strong { display: block; padding-right: 28px; font: 500 17px/20px 'Accounts Unica', sans-serif; letter-spacing: normal; }
+.new-credit-banner__copy p { margin: 8px 0 0; opacity: .8; font: 400 15px/18px 'Accounts Unica', sans-serif; letter-spacing: normal; }
+.new-credit-banner__image { position: absolute; left: calc(50% + 5.5px); top: calc(50% - 57px); width: 192px; height: 145px; object-fit: cover; pointer-events: none; }
+.new-credit-banner__close { position: absolute; top: 16px; right: 16px; z-index: 2; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.home-dashboard .new-credit-banner[hidden] { display: none; }
+.desktop-app:has(.home-dashboard[data-account-layout="new"]) .brand-pill--brand {
+  width: 122px;
+  min-width: 122px;
+}
+.desktop-app:has(.home-dashboard[data-account-layout="new"]) .brand-pill__logo--full {
+  width: 122px;
+  height: 56px;
+  padding: 16px;
+}
+.desktop-app:has(.home-dashboard[data-account-layout="new"])[data-sidebar-collapsed="true"] .brand-pill--brand,
+.desktop-app:has(.home-dashboard[data-account-layout="new"])[data-normal-collapse-active="true"] .brand-pill--brand {
+  width: 56px;
+  min-width: 56px;
+}
+.desktop-app:has(.home-dashboard[data-account-layout="new"]) .brand-pill__logo--mark {
+  padding: 16px;
+  box-sizing: border-box;
+}
+.home-dashboard[data-account-layout="new"] :is(.home-accounts, .new-credit-accounts) { padding-top: 20px; }
+.home-dashboard[data-account-layout="new"] :is(.home-accounts, .new-credit-accounts) > .home-card__header {
+  padding: 0 24px 8px;
+  margin: 0;
+}
+.home-dashboard[data-account-layout="new"] .home-card > .home-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 24px;
+}
+.home-dashboard[data-account-layout="new"] .home-card > .home-card__header h2 { margin: 0; }
+.home-dashboard[data-account-layout="new"] .home-card__header .home-link {
+  padding: 0;
+  background: transparent;
+  font: 400 15px/24px 'Accounts Unica', sans-serif;
+  line-height: 24px !important;
+}
+.home-dashboard[data-account-layout="new"]:not(.is-operations-expanded) .home-operations { padding: 24px; gap: 16px; }
+.home-dashboard[data-account-layout="new"]:not(.is-operations-expanded) .home-operations > .home-card__header {
+  position: static;
+  width: 100%;
+  margin: 0;
+}
+.home-dashboard[data-account-layout="new"] .new-savings-heading,
+.home-dashboard[data-account-layout="new"] .new-future-credit .home-credit-summary { padding: 24px; height: auto; flex-basis: auto; }
+.home-dashboard[data-account-layout="new"] .new-savings-heading { padding-bottom: 12px; }
+.home-dashboard[data-account-layout="new"] .new-future-credit .home-credit-summary { padding-bottom: 12px; }
+.home-dashboard[data-account-layout="new"] :is(.new-savings, .new-future-credit) { height: auto; }
+.home-dashboard[data-account-layout="new"] :is(.new-savings-heading, .new-future-credit .home-credit-summary) h2 { margin: 0 0 2px; }
+.home-dashboard[data-account-layout="new"] .new-savings .new-savings-heading h2 { margin-bottom: 2px; }
+.home-dashboard[data-account-layout="new"] .home-card h2 {
+  font: 500 20px/24px 'T-Sans', sans-serif;
+  color: rgba(0, 0, 0, .8);
+  letter-spacing: normal;
+  font-synthesis: none;
+}
+
+.home-dashboard[data-account-layout="new"] .new-savings .new-savings-heading { padding: 20px 24px 16px; }
+.home-dashboard[data-account-layout="new"] .new-savings .new-savings-heading h2 { margin-bottom: 8px; }
+.home-dashboard[data-account-layout="new"] .new-savings-heading > p { font: 500 28px/32px 'T-Sans', sans-serif; }
+.home-dashboard[data-account-layout="new"] .new-savings-return { margin-top: 0; color: rgba(0,0,0,.54); font: 400 13px/16px 'Accounts Unica', sans-serif; }
+.home-dashboard[data-account-layout="new"] .new-future-credit .home-credit-summary { padding: 20px 24px 16px; }
+.home-dashboard[data-account-layout="new"] .new-future-credit .home-credit-summary h2 { margin-bottom: 8px; }
+.home-dashboard[data-account-layout="new"] .new-future-credit .home-credit-amount { font: 500 28px/32px 'T-Sans', sans-serif; }
+.home-dashboard[data-account-layout="new"] .new-future-credit .home-credit-limit { font: 400 13px/16px 'Accounts Unica', sans-serif; color: rgba(0,0,0,.54); }
+.home-dashboard[data-account-layout="new"] .new-future-credit .new-credit-view-all { top: 20px; }
+.home-dashboard[data-account-layout="new"] .new-future-credit .home-credit-progress { top: 52px; }
+.home-dashboard[data-account-layout="new"] .new-savings-callout { margin: 0 8px 8px; width: calc(100% - 16px); min-height: 64px; height: auto; padding: 4px 12px 4px 16px; gap: 16px; border-radius: 24px; background: #f6f7f8; }
+.home-dashboard[data-account-layout="new"] .new-savings-date { font: 400 13px/16px 'Accounts Unica', sans-serif; color: #f52222; }
+.home-dashboard[data-account-layout="new"] .new-savings-date strong { font: 500 17px/20px 'Accounts Unica', sans-serif; color: rgba(0,0,0,.8); }
+.home-dashboard[data-account-layout="new"] .new-savings-details { gap: 2px; padding: 6px 0 8px; }
+.home-dashboard[data-account-layout="new"] .new-savings-description { color: rgba(0,0,0,.54); }
+.home-dashboard[data-account-layout="new"] .new-savings-title { gap: 4px; flex-wrap: wrap; }
+.home-dashboard[data-account-layout="new"] .new-savings-title .new-positive-badge { min-height: 16px; padding: 1px 4px 2px; border-radius: 100px; background: rgba(0,185,45,.16); color: #00a328; backdrop-filter: blur(5px); font: 400 11px/13px 'Accounts Unica', sans-serif; white-space: nowrap; }

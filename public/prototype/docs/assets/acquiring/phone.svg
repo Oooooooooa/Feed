@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tui-ic-medium / device-phone">
+<mask id="mask0_0_6475" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+<g id="Mask">
+<path id="Mask_2" fill-rule="evenodd" clip-rule="evenodd" d="M15 22H17.5001C18.6046 22 19.5001 21.1046 19.5001 20V3C19.5001 1.89543 18.6046 1 17.5001 1H15C16.1046 1 17 1.89543 17 3V20C17 21.1046 16.1046 22 15 22Z" fill="black"/>
+<path id="Mask_3" d="M7 1H14L13.4558 2.63246C13.1836 3.44914 12.4193 4 11.5585 4H9.44152C8.58066 4 7.81638 3.44914 7.54415 2.63246L7 1Z" fill="black"/>
+<path id="Mask_4" opacity="0.8" d="M8.4 18.5C7.90294 18.5 7.5 18.9029 7.5 19.4C7.5 19.8971 7.90294 20.3 8.4 20.3H12.6C13.0971 20.3 13.5 19.8971 13.5 19.4C13.5 18.9029 13.0971 18.5 12.6 18.5H8.4Z" fill="black"/>
+<path id="Mask_5" fill-rule="evenodd" clip-rule="evenodd" d="M4.5 3C4.5 1.89543 5.39543 1 6.5 1H7L7.54415 2.63246C7.81638 3.44914 8.58066 4 9.44152 4H11.5585C12.4193 4 13.1836 3.44914 13.4558 2.63246L14 1H15C16.1046 1 17 1.89543 17 3V20C17 21.1046 16.1046 22 15 22H4.5V3ZM8.4 18.5C7.90294 18.5 7.5 18.9029 7.5 19.4C7.5 19.8971 7.90294 20.3 8.4 20.3H12.6C13.0971 20.3 13.5 19.8971 13.5 19.4C13.5 18.9029 13.0971 18.5 12.6 18.5H8.4Z" fill="url(#paint0_linear_0_6475)"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_6475)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="black"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_6475" x1="5.39279" y1="1" x2="16.9125" y2="22.0479" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.5"/>
+<stop offset="1" stop-opacity="0.3"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>T-Bank Desktop Prototype</title>
+    <link rel="stylesheet" href="./styles/tokens.css?v=20260519-0001" />
+    <link rel="stylesheet" href="./styles/desktop.css?v=20260519-0001" />
+    <link rel="stylesheet" href="./styles/navigation-shell-20260521c.css" />
+  </head>
+  <body>
+    <div
+      class="desktop-app"
+      data-sidebar-mode="classic"
+      data-service-nav-mode="default"
+      data-nav-structure-mode="current"
+      data-barbie-mode="button"
+      data-barbie-preview-open="false"
+      data-sidebar-collapsed="false"
+      data-sidebar-open="false"
+      data-section-open="false"
+      data-content-scrolled="false"
+      data-sidebar-hover-ready="true"
+    >
+      <button
+        class="desktop-app__scrim"
+        type="button"
+        aria-label="Закрыть меню"
+        data-sidebar-close
+      ></button>
+
+      <aside id="mobile-sidebar" class="nav-sidebar" aria-label="Навигация по сайту">
+        <div class="nav-sidebar__frame">
+          <div class="nav-sidebar__header">
+            <button
+              class="brand-pill brand-pill--utility"
+              type="button"
+              aria-label="Навигация"
+            >
+              <span class="brand-pill__utility-icon brand-pill__utility-icon--collapse" aria-hidden="true">
+                <svg viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M2 2H16C17.1046 2 18 2.89543 18 4V5H2V2ZM2 7V13C2 14.1046 2.89543 15 4 15H6V7H2ZM8 15H18V7H8V15ZM0 0H16C18.2091 0 20 1.79086 20 4V17H4C1.79086 17 0 15.2091 0 13V0Z"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </span>
+              <span class="brand-pill__utility-icon brand-pill__utility-icon--burger" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="6.25" width="14" height="1.5" rx="0.75" fill="currentColor" />
+                  <rect x="5" y="11.25" width="14" height="1.5" rx="0.75" fill="currentColor" />
+                  <rect x="5" y="16.25" width="14" height="1.5" rx="0.75" fill="currentColor" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="brand-pill brand-pill--brand" aria-label="Т-Бизнес">
+              <img class="brand-pill__logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTM0IiBoZWlnaHQ9IjU2IiB2aWV3Qm94PSIwIDAgMTM0IDU2IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMCAyOEMwIDEyLjUzNiAxMi41MzYgMCAyOCAwSDEwNkMxMjEuNDY0IDAgMTM0IDEyLjUzNiAxMzQgMjhWMjhDMTM0IDQzLjQ2NCAxMjEuNDY0IDU2IDEwNiA1NkgyOEMxMi41MzYgNTYgMCA0My40NjQgMCAyOFYyOFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNiAxN0gzOS45NjIzVjI5LjA3MDNDMzkuOTYyMyAzMi4xNjQ2IDM4LjMxNDIgMzUuMDIzOSAzNS42Mzg4IDM2LjU3MTJMMjcuOTgxMiA0MUwyMC4zMjM1IDM2LjU3MTJDMTcuNjQ4MSAzNS4wMjM5IDE2IDMyLjE2NDYgMTYgMjkuMDcwM1YxN1oiIGZpbGw9IiNGRkREMkQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMi41NzIzIDIzLjM1NDVWMjcuMTA4NkMyMy4wODQ4IDI2LjUyODkgMjQuMDE2NyAyNi4xMzY2IDI1LjA4MjIgMjYuMTM2NkgyNi4yNDAyVjMwLjUwMDdDMjYuMjQwMiAzMS42NjE3IDI1LjkyNTIgMzIuNjc4IDI1LjQ1NzkgMzMuMjM3SDMwLjQ5NDZDMzAuMDI4MiAzMi42Nzc0IDI5LjcxNCAzMS42NjI0IDI5LjcxNCAzMC41MDI5VjI2LjEzNjZIMzAuODcxOUMzMS45Mzc1IDI2LjEzNjYgMzIuODY5MyAyNi41Mjg5IDMzLjM4MTkgMjcuMTA4NlYyMy4zNTQ1SDIyLjU3MjNaIiBmaWxsPSIjMzMzMzMzIi8+CjxwYXRoIGQ9Ik00NS4zNzcgMzMuOTUxNlYyNC4wNTQ3SDU1LjQxMzRWMjYuMzE2OEg0OC4zNjk2VjI3LjczMDlINTEuODU2QzU0LjMyNjUgMjcuNzMwOSA1Ni4xNjEzIDI4LjI5NjUgNTYuMTYxMyAzMC44NDFDNTYuMTYxMyAzMy4zODU5IDU0LjMyNjUgMzMuOTUxNiA1MS44NTYgMzMuOTUxNkg0NS4zNzdaTTQ4LjM2OTYgMjkuOTkzVjMxLjY4OTVINTEuODcwMkM1Mi44ODY3IDMxLjY4OTUgNTMuMTI2NSAzMS40OTE0IDUzLjEyNjUgMzAuODQxQzUzLjEyNjUgMzAuMTkxIDUyLjg4NjcgMjkuOTkzIDUxLjg3MDIgMjkuOTkzSDQ4LjM2OTZaIiBmaWxsPSIjMzMzMzMzIi8+CjxwYXRoIGQ9Ik02MC41MjU4IDI0LjA1NDdWMjkuNzk1SDYwLjY2NjhMNjUuODQ3NSAyNC4wNTQ3SDY4LjQxNjRWMzMuOTUxNkg2NS40MjM3VjI4LjIyNTVINjUuMjgyOEw2MC4xMDIxIDMzLjk1MTZINTcuNTMzMlYyNC4wNTQ3SDYwLjUyNThaIiBmaWxsPSIjMzMzMzMzIi8+CjxwYXRoIGQ9Ik03NS4yMDI3IDM0LjIzMTFDNzEuOTU1NyAzNC4yMzExIDY5LjU3MDMgMzMuMjI3MiA2OS41NzAzIDMxLjEyMDVINzIuNzQ2NUM3Mi43NDY1IDMxLjc4NTEgNzMuNzQ4NyAzMS45Njg5IDc1LjIxNjUgMzEuOTY4OUM3Ni45NTI4IDMxLjk2ODkgNzcuODI3OSAzMS44MTM1IDc3LjgyNzkgMzEuMDA3N0M3Ny44Mjc5IDMwLjM0MzEgNzcuMTkzMSAzMC4xMzA5IDc1LjY0MDIgMzAuMTMwOUg3My4wMjg4VjI3Ljg2ODhINzUuNjQwMkM3Ny4wNTE3IDI3Ljg2ODggNzcuNjg2OSAyNy42Mjg1IDc3LjY4NjkgMjcuMDIwN0M3Ny42ODY5IDI2LjI4NTUgNzcuMDk0MiAyNi4wMzA3IDc1LjM0MzcgMjYuMDMwN0M3My4yOTcgMjYuMDMwNyA3Mi44NzMzIDI2LjIyODcgNzIuNzg4NiAyNy4wMDY1SDY5LjY1NUM2OS42NTUgMjUuMDU1MiA3MS41ODkgMjMuNzY4NiA3NS4zNDM3IDIzLjc2ODZDNzguNDc3MyAyMy43Njg2IDgwLjY1MTIgMjQuOTE0IDgwLjY1MTIgMjYuODc5MUM4MC42NTEyIDI4LjEzNzQgNzkuODQ2NiAyOC42MDQgNzguODMwMiAyOC44NDQyVjI5LjAxNDJDNzkuOTczOCAyOS4yMjYgODAuODYzMSAyOS43OTE2IDgwLjg2MzEgMzEuMTIwNUM4MC44NjMxIDMzLjI1NTYgNzguODcyNyAzNC4yMzExIDc1LjIwMjcgMzQuMjMxMVoiIGZpbGw9IiMzMzMzMzMiLz4KPHBhdGggZD0iTTg1LjA1NzEgMzAuMjc1OFYzMy45NTE2SDgyLjA2NDVWMjQuMDU0N0g4NS4wNTcxVjI3LjY2MDNIODkuOTU1NFYyNC4wNTQ3SDkyLjk0NzZWMzMuOTUxNkg4OS45NTU0VjMwLjI3NThIODUuMDU3MVoiIGZpbGw9IiMzMzMzMzMiLz4KPHBhdGggZD0iTTk3Ljc0NDYgMzAuMTM0MlYzMS41NDgzSDEwNC43ODhWMzMuOTUxNkg5NC43NTJWMjQuMDU0N0gxMDQuNzg4VjI2LjQ1ODRIOTcuNzQ0NlYyNy44NzIxSDEwNC4yMjRWMzAuMTM0Mkg5Ny43NDQ2WiIgZmlsbD0iIzMzMzMzMyIvPgo8cGF0aCBkPSJNMTExLjg4OCAyNi4zMTM1QzEwOS44OTcgMjYuMzEzNSAxMDguNzU0IDI3LjM3NDEgMTA4Ljc1NCAyOUMxMDguNzU0IDMwLjYyNTkgMTA5Ljg5NyAzMS42ODYxIDExMS44ODggMzEuNjg2MUMxMTMuNDgzIDMxLjY4NjEgMTE0LjU0MiAzMS4wNjQxIDExNC44MjQgMzAuMDMxOUgxMThDMTE3LjYwNSAzMi40Nzc4IDExNS41NTggMzQuMjMxMSAxMTEuODg4IDM0LjIzMTFDMTA3Ljc5NCAzNC4yMzExIDEwNS42NDggMzEuOTY4OSAxMDUuNjQ4IDI5QzEwNS42NDggMjYuMDMwNyAxMDcuNzk0IDIzLjc2ODYgMTExLjg4OCAyMy43Njg2QzExNS41NzIgMjMuNzY4NiAxMTcuNTM0IDI1LjUzNiAxMTcuOTI5IDI3Ljk4MkgxMTQuODI0QzExNC41NDIgMjYuOTQ5NyAxMTMuNDk3IDI2LjMxMzUgMTExLjg4OCAyNi4zMTM1WiIgZmlsbD0iIzMzMzMzMyIvPgo8L3N2Zz4K" alt="" />
+            </div>
+          </div>
+
+          <div class="nav-sidebar__surface">
+            <div class="nav-sidebar__clip">
+              <div class="nav-sidebar__scroll" data-nav-scroll>
+                <nav class="site-nav" aria-label="Разделы сайта">
+                  <div class="site-nav__cluster">
+                    <button
+                      class="nav-item nav-item--tone-home"
+                      type="button"
+                      data-page="home"
+                    >
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--home"></span>
+                      </span>
+                      <span class="nav-item__label">Главная</span>
+                    </button>
+
+                    <button class="nav-item nav-item--tone-payments" type="button" data-page="payments">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--payments"></span>
+                      </span>
+                      <span class="nav-item__label">Платежи</span>
+                    </button>
+
+                    <button class="nav-item nav-item--tone-services nav-item--all-services-main" type="button" data-page="all-services">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--all-services"></span>
+                      </span>
+                      <span class="nav-item__label">Все сервисы</span>
+                    </button>
+                  </div>
+
+                  <div class="site-nav__section">
+                    <div class="nav-branch" data-branch-group="finance">
+                      <button
+                        class="nav-item nav-item--tone-finance"
+                        type="button"
+                        data-page="financing"
+                      >
+                        <span class="nav-item__icon" aria-hidden="true">
+                          <span class="nav-item__glyph nav-item__glyph--financing"></span>
+                        </span>
+                        <span class="nav-item__label">Финансирование</span>
+                        <span class="nav-item__chevron" data-branch-toggle="finance" aria-hidden="true">
+                          <span class="nav-item__chevron-glyph"></span>
+                        </span>
+                      </button>
+
+                    <div class="nav-submenu">
+                      <button class="nav-item nav-item--sub" type="button" data-page="financing-overview">
+                        <span class="nav-item__label">Обзор</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="financing-operations">
+                        <span class="nav-item__label">Операции</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="financing-documents">
+                        <span class="nav-item__label">Документы</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button class="nav-item nav-item--tone-deposits" type="button" data-page="deposits">
+                    <span class="nav-item__icon" aria-hidden="true">
+                      <span class="nav-item__glyph nav-item__glyph--deposits"></span>
+                    </span>
+                    <span class="nav-item__label">Депозиты</span>
+                  </button>
+
+                  <div class="nav-branch" data-branch-group="acceptance">
+                    <button class="nav-item nav-item--tone-acceptance" type="button" data-page="acceptance">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--acceptance"></span>
+                      </span>
+                      <span class="nav-item__label">Прием платежей</span>
+                      <span class="nav-item__chevron" data-branch-toggle="acceptance" aria-hidden="true">
+                        <span class="nav-item__chevron-glyph"></span>
+                      </span>
+                    </button>
+
+                    <div class="nav-submenu">
+                      <button class="nav-item nav-item--sub" type="button" data-page="acceptance-overview">
+                        <span class="nav-item__label">Обзор</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="acceptance-terminals">
+                        <span class="nav-item__label">Терминалы</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="acceptance-reports">
+                        <span class="nav-item__label">Отчеты</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="nav-branch" data-branch-group="accounting">
+                    <button class="nav-item nav-item--tone-accounting" type="button" data-page="accounting">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--accounting"></span>
+                      </span>
+                      <span class="nav-item__label">Бухгалтерия</span>
+                      <span class="nav-item__chevron" data-branch-toggle="accounting" aria-hidden="true">
+                        <span class="nav-item__chevron-glyph"></span>
+                      </span>
+                    </button>
+
+                    <div class="nav-submenu">
+                      <button class="nav-item nav-item--sub" type="button" data-page="accounting-overview">
+                        <span class="nav-item__label">Обзор</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="accounting-acts">
+                        <span class="nav-item__label">Акты</span>
+                      </button>
+
+                      <button class="nav-item nav-item--sub" type="button" data-page="accounting-reports">
+                        <span class="nav-item__label">Отчеты</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button class="nav-item nav-item--extra" type="button" data-page="promotion">
+                    <span class="nav-item__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.5 4L6 13.1H11L9.8 20L18 10.4H13.1L13.5 4Z" />
+                      </svg>
+                    </span>
+                    <span class="nav-item__label">Продвижение бизнеса</span>
+                  </button>
+
+                  <button class="nav-item nav-item--extra" type="button" data-page="seller">
+                    <span class="nav-item__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="9" opacity="0.18" />
+                        <path
+                          d="M13.1 6.7C11.1 6.7 9.7 7.8 9.7 9.3C9.7 10.8 10.9 11.5 12.8 11.9C14.1 12.2 14.7 12.5 14.7 13.2C14.7 14.1 13.9 14.6 12.6 14.6C11.4 14.6 10.1 14.1 9.1 13.3L8 15.1C9 15.9 10.3 16.5 11.6 16.7V18H13.3V16.8C15.4 16.6 16.8 15.5 16.8 13.6C16.8 11.8 15.6 11 13.5 10.6C12.1 10.3 11.7 10 11.7 9.3C11.7 8.7 12.3 8.1 13.3 8.1C14.2 8.1 15.1 8.4 16 9L17.1 7.2C16.2 6.6 15.2 6.2 14 6.1V5H12.3V6.1C12.1 6.1 12 6.1 11.8 6.1"
+                        />
+                      </svg>
+                    </span>
+                    <span class="nav-item__label">Селлер</span>
+                  </button>
+
+                  <button class="nav-item nav-item--extra" type="button" data-page="payroll">
+                    <span class="nav-item__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M4.5 8.5C4.5 7.4 5.4 6.5 6.5 6.5H17.5C18.6 6.5 19.5 7.4 19.5 8.5V15.5C19.5 16.6 18.6 17.5 17.5 17.5H6.5C5.4 17.5 4.5 16.6 4.5 15.5V8.5Z"
+                        />
+                        <path d="M4.5 11H19.5" stroke="#EFEFEF" stroke-width="1.8" stroke-linecap="round" />
+                        <circle cx="8" cy="14.2" r="1.2" fill="#EFEFEF" />
+                      </svg>
+                    </span>
+                    <span class="nav-item__label">Зарплатный проект</span>
+                  </button>
+
+                  <button class="nav-item nav-item--extra" type="button" data-page="fuel">
+                    <span class="nav-item__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9 5.5C9 4.67 9.67 4 10.5 4H15.5C16.33 4 17 4.67 17 5.5V18.5C17 19.33 16.33 20 15.5 20H10.5C9.67 20 9 19.33 9 18.5V5.5Z"
+                        />
+                        <path d="M10.5 8H15.5" stroke="#EFEFEF" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M15.8 8.5H18L19.5 10V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="nav-item__label">Топливо</span>
+                  </button>
+
+                    <button class="nav-item nav-item--tone-services nav-item--all-services-tail" type="button" data-page="all-services">
+                      <span class="nav-item__icon" aria-hidden="true">
+                        <span class="nav-item__glyph nav-item__glyph--all-services"></span>
+                      </span>
+                      <span class="nav-item__label">Все сервисы</span>
+                    </button>
+                  </div>
+                </nav>
+              </div>
+
+              <div class="nav-sidebar__fade" aria-hidden="true"></div>
+
+              <div class="nav-sidebar__footer">
+                <button class="nav-sidebar__cta" type="button">
+                  <span class="nav-sidebar__cta-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 5V19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="nav-sidebar__cta-label">Новый продукт</span>
+                </button>
+              </div>
+
+              <div class="nav-sidebar__scrollbar" aria-hidden="true">
+                <span class="nav-sidebar__scrollbar-thumb"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace" aria-label="Central column">
+        <div class="workspace-stack">
+          <section class="content-sticky-bar" aria-label="Поиск">
+            <div class="content-sticky-bar__skeleton" aria-hidden="true"></div>
+          </section>
+
+          <section class="prototype-shell" aria-label="Управление прототипом">
+            <div class="prototype-toolbar">
+              <div class="prototype-toolbar__copy">
+                <p class="prototype-toolbar__eyebrow">Кулич</p>
+                <h1 class="prototype-toolbar__title" data-route-title>Главная</h1>
+                <p class="prototype-toolbar__description" data-route-description>
+                  Базовый сценарий
+                </p>
+              </div>
+
+              <button
+                class="workspace-menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-sidebar"
+                data-sidebar-toggle
+              >
+                <span class="workspace-menu-toggle__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 7H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M5 17H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <span>Навигация</span>
+              </button>
+            </div>
+
+            <div class="prototype-meta">
+              <div class="prototype-settings" aria-label="Фильтры">
+                <div class="prototype-mode-switch" role="tablist" aria-label="Фильтры структуры меню">
+                  <button
+                    class="prototype-mode-pill is-active"
+                    type="button"
+                    data-nav-structure-mode="current"
+                    aria-pressed="true"
+                  >
+                    Как сейчас
+                  </button>
+                  <button
+                    class="prototype-mode-pill"
+                    type="button"
+                    data-nav-structure-mode="desired"
+                    aria-pressed="false"
+                  >
+                    Как хотим
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="content-skeleton" aria-label="Имитация контента">
+            <div class="bento-layout">
+              <article class="bento-card bento-card--hero">
+                <div class="bento-card__skeleton-stack" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--pill bento-card__skeleton--w-20"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-56"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-72"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-48"></span>
+                </div>
+                <div class="bento-card__skeleton-grid" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                </div>
+              </article>
+
+              <article class="bento-card bento-card--analytics">
+                <div class="bento-card__skeleton-stack" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--pill bento-card__skeleton--w-18"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-168"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-60"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-34"></span>
+                </div>
+              </article>
+
+              <article class="bento-card bento-card--sidebar">
+                <div class="bento-card__skeleton-stack" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-52"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-80"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-68"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-42"></span>
+                </div>
+                <div class="bento-card__skeleton-grid bento-card__skeleton-grid--compact" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-88"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-88"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-88"></span>
+                </div>
+              </article>
+
+              <article class="bento-card bento-card--wide">
+                <div class="bento-card__skeleton-stack" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--pill bento-card__skeleton--w-28"></span>
+                </div>
+                <div class="bento-card__skeleton-mosaic" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-176 bento-card__skeleton--span-6"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-120 bento-card__skeleton--span-3"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-120 bento-card__skeleton--span-3"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-120 bento-card__skeleton--span-6"></span>
+                </div>
+              </article>
+
+              <article class="bento-card bento-card--feed">
+                <div class="bento-card__skeleton-list" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--row"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--row bento-card__skeleton--w-76"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--row"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--row bento-card__skeleton--w-88"></span>
+                </div>
+              </article>
+
+              <article class="bento-card bento-card--stats">
+                <div class="bento-card__skeleton-stats" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--block bento-card__skeleton--h-96"></span>
+                </div>
+                <div class="bento-card__skeleton-stack" aria-hidden="true">
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-34"></span>
+                  <span class="bento-card__skeleton bento-card__skeleton--line bento-card__skeleton--w-58"></span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="rail rail--right" aria-label="Right sidebar">
+        <div class="rail-panel">
+          <div class="rail-card rail-card--short"></div>
+          <div class="rail-card rail-card--medium"></div>
+          <div class="rail-card rail-card--short"></div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="./scripts/desktop-nav-20260521c.js"></script>
+  </body>
+</html>

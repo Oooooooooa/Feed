@@ -1,0 +1,59 @@
+@font-face { font-family: 'Accounts Unica'; font-style: normal; font-weight: 400; src: url('../assets/fonts/neue-haas-unica-regular.otf') format('opentype'); }
+@font-face { font-family: 'Accounts Unica'; font-style: normal; font-weight: 500; src: url('../assets/fonts/neue-haas-unica-medium.otf') format('opentype'); }
+@font-face { font-family: 'Accounts T-Sans'; font-style: normal; font-weight: 500; src: url('../assets/fonts/studio-t-sans-medium.otf') format('opentype'); }
+.home-accounts { --nav-shell-ui-font: 'Accounts Unica', sans-serif; padding: 20px 0 12px; font-synthesis: none; }
+.home-accounts > .home-card__header { padding: 0 24px 16px; }
+.home-dashboard .home-accounts h2 { font: 500 24px/28px 'Accounts T-Sans', sans-serif; color: rgba(0,0,0,.8); }
+.home-accounts .home-link { padding-top: 3px; font: 400 15px/24px var(--nav-shell-ui-font); }
+.home-accounts .home-account { position: relative; gap: 16px; padding: 12px; margin: 4px 12px 0; border-radius: 24px; }
+.home-accounts > .home-card__header + .home-account { margin-top: 0; }
+.home-account__copy { display: flex; flex-direction: column; gap: 2px; padding-right: 0; }
+.home-accounts .home-account__copy p { margin: 0; font: 400 13px/16px var(--nav-shell-ui-font); color: rgba(0,0,0,.54); }
+.home-accounts .home-account__copy strong { font: 500 17px/24px 'Accounts Unica', sans-serif; letter-spacing: 0; color: rgba(0, 0, 0, 0.8); }
+.home-account-amount { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 20px; margin-bottom: 2px; }
+.home-accounts .home-account__avatar { margin-top: 0; }
+.home-accounts .home-account[data-product-page="account-business"] .home-account__avatar img { width: 24px; height: 24px; transform: scale(1.6666667); }
+.home-accounts .home-badge { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 20px; margin: 0; padding: 0 4px; font: 400 13px/16px var(--nav-shell-ui-font); color: white; background: #9299a2; backdrop-filter: blur(5px); }
+.home-accounts .home-badge img { display: block; flex-shrink: 0; }
+.home-accounts .home-badge > span { padding: 1.5px 2px 2.5px; }
+.home-account-number { display: flex; align-items: center; gap: 2px; min-width: 0; color: rgba(0,0,0,.54); font: 400 13px/16px var(--nav-shell-ui-font); }
+.home-account-number > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-account-number button { display: grid; place-items: center; padding: 0; width: 16px; height: 16px; flex: 0 0 16px; background: transparent; opacity: 0; }
+.home-account:hover .home-account-number button, .home-account:focus-within .home-account-number button { opacity: 1; }
+.home-account-number img { display: block; }
+.home-account-masked-number { display: none; }
+.home-accounts[data-account-size="s"] .home-account-masked-number { display: inline; }
+.home-accounts[data-account-size="s"] .home-account-number { display: none; }
+.home-accounts[data-account-size="s"] .home-account__copy p { white-space: nowrap; }
+.home-account-timestamp { font: 400 13px/16px var(--nav-shell-ui-font); color: rgba(0,0,0,.54); }
+.home-account-cards { display: flex; gap: 8px; padding-top: 8px; }
+.home-accounts .home-bank-card { flex: 0 0 48px; margin: 0; }
+.home-accounts .home-bank-card > .home-icon { width: auto; height: auto; max-width: none; }
+.home-hidden-accounts { display: flex; align-items: center; gap: 4px; width: fit-content; margin: 16px auto; padding: 8px; min-height: 32px; border-radius: 16px; background: rgba(36,74,127,.06); color: rgba(0,0,0,.8); }
+.home-dashboard .home-hidden-accounts { font: 400 13px/16px var(--nav-shell-ui-font); }
+.home-hidden-accounts img { display: block; }
+.home-hidden-accounts[hidden], .home-accounts .home-account[hidden] { display: none; }
+.home-accounts .home-all-accounts { width: calc(100% - 24px); margin: 12px 12px 0; border-radius: 16px; }
+.home-dashboard .home-accounts .home-all-accounts { font: 400 15px/20px 'Accounts Unica', sans-serif; }
+.home-account-kebab { position: absolute; left: 12px; top: 12px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: none; transition: box-shadow 180ms ease; opacity: 0; pointer-events: none; }
+.home-account-kebab:hover { box-shadow: 0 5px 20px rgba(0,0,0,.1); }
+.home-account-kebab img { width: 24px; height: 24px; }
+.home-account-kebab:hover img { opacity: .54; }
+.home-account:hover .home-account-kebab, .home-account:has(:focus-visible) .home-account-kebab, .home-account:focus-visible .home-account-kebab, .home-account.is-menu-open .home-account-kebab { opacity: 1; pointer-events: auto; }
+.home-account:hover .home-account__avatar, .home-account:has(:focus-visible) .home-account__avatar, .home-account:focus-visible .home-account__avatar, .home-account.is-menu-open .home-account__avatar { visibility: hidden; }
+.home-account.is-menu-open { background: rgba(36,74,127,.06); }
+.account-menu { position: fixed; inset: auto; margin: 0; padding: 8px; box-sizing: border-box; border: 1px solid rgba(0,16,36,.12); border-radius: 12px; background: #fff; box-shadow: 0 5px 20px rgba(0,0,0,.1); color: rgba(0, 0, 0, 0.8); font: 400 15px/20px var(--nav-shell-ui-font); }
+.account-menu:popover-open { display: grid; gap: 2px; }
+.account-menu button { display: flex; align-items: center; gap: 16px; min-height: 40px; padding: 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.account-menu button:hover, .account-menu button:focus-visible { background: rgba(36,74,127,.06); outline: none; }
+.account-menu img { width: 24px; height: 24px; object-fit: contain; }
+.account-options-dialog { width: min(420px,calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 24px; color: rgba(0, 0, 0, 0.8); font: 400 15px/24px var(--nav-shell-ui-font); }
+.account-options-dialog::backdrop { background: rgba(0,16,36,.24); }
+.account-options-dialog h2 { margin: 0 0 20px; font: 500 24px/28px 'T-Sans',sans-serif; }
+.account-options-dialog input { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 12px; font: inherit; }
+.account-options-dialog footer { display: flex; justify-content: end; gap: 12px; margin-top: 24px; }
+.account-options-dialog button { padding: 10px 16px; border: 0; border-radius: 20px; background: #f1f3f6; font: inherit; cursor: pointer; }
+.account-options-dialog button[value="save"] { background: #ffdd2d; }
+@media (hover: none) { .home-account-kebab { opacity: 1; pointer-events: auto; } }
+.desktop-app :is(button,input,a,[tabindex]):focus-visible { outline: 2px solid rgba(0,16,36,.35); outline-offset: 3px; }
+.desktop-app :is(button,input,a,[tabindex]):focus:not(:focus-visible) { outline: none; }

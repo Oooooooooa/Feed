@@ -1,0 +1,15 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_850_15295" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+<path d="M7.5 7.5L11 7.5L11 17L11.5 17C12.3284 17 13 16.3284 13 15.5L13 7.5L16.5 7.5L12 2.5L7.5 7.5Z" fill="url(#paint0_linear_850_15295)"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M3 13.5H3.5C4.32843 13.5 5 14.1716 5 15V17.5C5 18.0523 5.44772 18.5 6 18.5H18C18.5523 18.5 19 18.0523 19 17.5V13.5H19.5C20.3284 13.5 21 14.1716 21 15V18C21 19.3807 19.8807 20.5 18.5 20.5H5.5C4.11929 20.5 3 19.3807 3 18V13.5Z" fill="black"/>
+</mask>
+<g mask="url(#mask0_850_15295)">
+<rect width="24" height="24" fill="#126DF7"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_850_15295" x1="12" y1="11" x2="12" y2="15.5" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

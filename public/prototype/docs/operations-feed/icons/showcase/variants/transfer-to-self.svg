@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask">
+<path id="Mask_2" opacity="0.95" d="M15 5V0L24 8.5L15 17V12H9V7L4.87069 10.8999C3.73008 9.98349 3 8.57701 3 7V5H15Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+<path id="Mask_3" d="M9 19V24L0 15.5L9 7V12H15V17L19.1293 13.1001C20.2699 14.0165 21 15.423 21 17V19H9Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_935)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_935" x1="21" y1="15.5" x2="6.26316" y2="15.5" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.5"/>
+<stop offset="1" stop-opacity="0.4"/>
+</linearGradient>
+</defs>
+</svg>

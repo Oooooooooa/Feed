@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="AvatarIcon">
+<mask id="mask0_0_2411" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="2" y="4" width="20" height="18">
+<g id="Mask">
+<path id="Mask_2" opacity="0.9" d="M18 6H16C14.8954 6 14 5.10457 14 4H21.5V4.5C21.5 5.44427 21.0554 6.33344 20.3 6.9L17.5 9H19.5C20.6046 9 21.5 9.89543 21.5 11H14V10.5C14 9.55573 14.4446 8.66656 15.2 8.1L18 6Z" fill="black"/>
+<path id="Mask_3" d="M19.9131 14.256C18.7213 15.6306 16.9622 16.5 15 16.5C11.4101 16.5 8.5 13.5899 8.5 10C8.5 7.37841 10.052 5.11931 12.2873 4.09137C11.8669 4.03116 11.4371 4 11 4C6.02944 4 2 8.02944 2 13C2 17.9706 6.02944 22 11 22C15.5443 22 19.302 18.632 19.9131 14.256Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_2411)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="#428BF9"/>
+</g>
+</g>
+</svg>

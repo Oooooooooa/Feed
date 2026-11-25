@@ -1,0 +1,42 @@
+.home-operations .home-operation {
+  cursor: pointer;
+}
+
+.home-operations .home-operation:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+dialog.maratone-operation-modal {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+dialog.maratone-operation-modal::backdrop {
+  background: transparent;
+  /* Blur the Maratone page. Taiga UI handles dimming inside the dialog frame. */
+  -webkit-backdrop-filter: blur(.25rem);
+  backdrop-filter: blur(.25rem);
+}
+
+.maratone-operation-modal.maratone-operation-modal_closing::backdrop {
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition: backdrop-filter .2s ease-out;
+}
+
+.maratone-operation-modal iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

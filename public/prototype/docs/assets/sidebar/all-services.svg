@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask">
+<path id="Mask_2" opacity="0.95" d="M2.5 7.65789C2.5 5.91384 3.91777 4.5 5.66667 4.5H10.8125V7.65789C10.8125 9.40195 9.39474 10.8158 7.64583 10.8158H2.5V7.65789Z" fill="var(--fill-0, black)"/>
+<path id="Mask_3" opacity="0.6" d="M2.5 16.3421C2.5 14.598 3.91777 13.1842 5.66667 13.1842H10.8125V16.3421C10.8125 18.0862 9.39474 19.5 7.64583 19.5H2.5V16.3421Z" fill="var(--fill-0, black)"/>
+<path id="Mask_4" opacity="0.6" d="M13.1875 7.65789C13.1875 5.91384 14.6053 4.5 16.3542 4.5H21.5V7.65789C21.5 9.40195 20.0822 10.8158 18.3333 10.8158H13.1875V7.65789Z" fill="var(--fill-0, black)"/>
+<path id="Mask_5" opacity="0.6" d="M13.1875 16.3421C13.1875 14.598 14.6053 13.1842 16.3542 13.1842H21.5V16.3421C21.5 18.0862 20.0822 19.5 18.3333 19.5H13.1875V16.3421Z" fill="var(--fill-0, black)"/>
+</g>
+</svg>

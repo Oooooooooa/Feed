@@ -1,0 +1,100 @@
+:root { --text-primary: rgba(0, 0, 0, 0.8); }
+body { color: var(--text-primary); }
+:where(button, input, select, textarea) { color: var(--text-primary); }
+.desktop-app {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+.desired-menu { display: none; }
+.desktop-app[data-nav-structure-mode="current"] .nav-item--all-services-main { display: none; }
+.desktop-app[data-nav-structure-mode="current"] .nav-item--all-services-tail { display: flex; }
+.desktop-app[data-nav-structure-mode="current"] .site-nav__section { margin-top: 4px; }
+.desktop-app .nav-item { border-radius: 999px !important; }
+.desktop-app[data-sidebar-collapsed="true"] .app-topbar .brand-pill--brand {
+  width: 56px !important;
+  min-width: 56px !important;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff !important;
+}
+/* Compact navigation uses primary icons without recoloring selected avatars. */
+.desktop-app[data-sidebar-collapsed="true"]:not([data-barbie-open="true"]) .nav-item:not(.is-active):not(.is-parent-active) .nav-item__glyph {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+}
+.desktop-app[data-sidebar-collapsed="true"]:not([data-barbie-open="true"]) .nav-item:not(.is-active):not(.is-parent-active) .nav-item__icon > img {
+  filter: brightness(0) !important;
+  opacity: .8;
+}
+/* Clip the growing width, without trimming the first and last item corners. */
+.desktop-app[data-sidebar-collapsed="true"] .nav-sidebar__clip {
+  border-radius: 0 !important;
+}
+
+/* Item and avatar hover surfaces share a fade; only the outer panel grows. */
+.desktop-app[data-sidebar-collapsed="true"][data-barbie-mode="button"] .nav-item::before {
+  transform: none !important;
+  transition: opacity 240ms cubic-bezier(.4, 0, .2, 1) !important;
+  transition-delay: 0ms !important;
+}
+.desktop-app[data-sidebar-collapsed="true"][data-barbie-mode="button"] .nav-item:not(.is-active):not(.is-parent-active):hover .nav-item__icon {
+  background: transparent !important;
+}
+.desktop-app[data-sidebar-collapsed="true"][data-barbie-mode="button"] .nav-item__icon {
+  position: relative;
+  isolation: isolate;
+}
+.desktop-app[data-sidebar-collapsed="true"][data-barbie-mode="button"] .nav-item__icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(36, 74, 127, .06);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms cubic-bezier(.4, 0, .2, 1) !important;
+}
+.desktop-app[data-sidebar-collapsed="true"][data-barbie-mode="button"] .nav-item__icon > * {
+  position: relative;
+  z-index: 1;
+}
+.desktop-app[data-sidebar-collapsed="true"][data-barbie-mode="button"][data-barbie-open="true"]:not([data-barbie-hover-suppressed="true"]) .nav-item:not(.is-active):not(.is-parent-active):hover .nav-item__icon::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop-app[data-sidebar-collapsed="true"][data-barbie-mode="button"] .nav-item::before,
+  .desktop-app[data-sidebar-collapsed="true"][data-barbie-mode="button"] .nav-item__icon::before { transition: none !important; }
+}
+.desktop-app[data-nav-structure-mode="desired"] .site-nav > :not(.desired-menu) { display: none; }
+.desktop-app[data-nav-structure-mode="desired"] .desired-menu { display: flex; flex-direction: column; gap: 4px; }
+.desktop-app[data-nav-structure-mode="desired"] .desired-menu .nav-item {
+  min-height: 56px;
+  border-radius: 24px;
+  font: 400 15px/24px 'Accounts Unica', 'Neue Haas Unica W1G', sans-serif;
+}
+.desktop-app[data-nav-structure-mode="desired"]:not([data-sidebar-collapsed="true"]) .desired-menu .nav-item {
+  width: 288px;
+  max-width: none;
+  gap: 16px;
+  padding: 8px;
+}
+.desktop-app[data-nav-structure-mode="desired"]:not([data-sidebar-collapsed="true"]) .site-nav,
+.desktop-app[data-nav-structure-mode="desired"]:not([data-sidebar-collapsed="true"]) .nav-sidebar__scroll { width: 288px; }
+.desktop-app[data-nav-structure-mode="desired"]:not([data-sidebar-collapsed="true"]) .nav-sidebar__clip { width: 304px; }
+.desired-menu .nav-item__icon > img { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
+.desired-menu .nav-item.is-active .nav-item__icon > img { filter: none; }
+.desktop-app .nav-item__icon,
+.desktop-app .nav-item__glyph,
+.desktop-app .nav-item__icon > img { transition: none !important; }
+.desired-menu .nav-item__icon > .nav-icon--primary { display: none; }
+.desired-menu .nav-item.is-active .nav-item__icon > .nav-icon--default { display: none; }
+.desired-menu .nav-item.is-active .nav-item__icon > .nav-icon--primary { display: block; }
+.desktop-app[data-sidebar-collapsed="true"]:not([data-barbie-open="true"]) .desired-menu .nav-item__icon > .nav-icon--default { display: none; }
+.desktop-app[data-sidebar-collapsed="true"]:not([data-barbie-open="true"]) .desired-menu .nav-item__icon > .nav-icon--primary { display: block; }
+.desktop-app[data-nav-structure-mode="desired"] .nav-sidebar__scroll {
+  max-height: calc(100dvh - 112px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.desktop-app[data-nav-structure-mode="desired"] .nav-sidebar__scroll::-webkit-scrollbar { display: none; }

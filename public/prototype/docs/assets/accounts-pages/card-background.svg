@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="34" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Background" clip-path="url(#clip0_0_983)">
+<path id="Shadow" d="M0 29V30C0 32.2091 1.79086 34 4 34H44C46.2091 34 48 32.2091 48 30V29C48 31.2091 46.2091 33 44 33H4C1.79086 33 0 31.2091 0 29Z" fill-rule="evenodd" clip-rule="evenodd" fill="#EAECEE"/>
+<g id="Rectangle">
+<path d="M0 4C0 1.79086 1.79086 0 4 0H44C46.2091 0 48 1.79086 48 4V29C48 31.2091 46.2091 33 44 33H4C1.79086 33 0 31.2091 0 29V4Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<mask id="stroke0_0_983" fill="white">
+<path d="M0 4C0 1.79086 1.79086 0 4 0H44C46.2091 0 48 1.79086 48 4V29C48 31.2091 46.2091 33 44 33H4C1.79086 33 0 31.2091 0 29V4Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path d="M4 33H44C46.2091 33 48 31.2091 48 29V4C48 1.79086 46.2091 0 44 0H4C1.79086 0 0 1.79086 0 4V29C0 31.2091 1.79086 33 4 33Z" stroke-width="2" stroke="#EAECEE" mask="url(#stroke0_0_983)"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_983">
+<rect width="48" height="34" fill="white"/>
+</clipPath>
+</defs>
+</svg>

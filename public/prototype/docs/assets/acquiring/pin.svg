@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18.8718" height="23" viewBox="0 0 18.8718 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask">
+<path id="Mask_2" fill-rule="evenodd" clip-rule="evenodd" d="M9.4359 23L3.35509 17.2992C1.21449 15.2924 0 12.4501 0 9.51592C0 4.30462 4.2246 -2.24969e-06 9.4359 0C14.6472 0 18.8718 4.30462 18.8718 9.51592C18.8718 12.4501 17.6573 15.2924 15.5167 17.2992L9.4359 23ZM9.4359 4.71795C6.83025 4.71795 4.71795 6.83024 4.71795 9.4359C4.71795 12.0415 6.83025 14.1538 9.4359 14.1538C12.0415 14.1538 14.1538 12.0415 14.1538 9.4359C14.1538 6.83024 12.0415 4.71795 9.4359 4.71795Z" fill="url(#paint0_linear_0_4)"/>
+<path id="Mask_3" opacity="0.2" d="M4.71796 9.43584C4.71796 6.83019 6.83025 4.7179 9.43591 4.7179C12.0416 4.7179 14.1539 6.83019 14.1539 9.43584C14.1539 12.0415 12.0416 14.1538 9.43591 14.1538C6.83025 14.1538 4.71796 12.0415 4.71796 9.43584Z" fill="black"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="16.5128" y1="10.12" x2="-3.00956" y2="15.2688" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.8"/>
+</linearGradient>
+</defs>
+</svg>

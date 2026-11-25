@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tui-ic-medium / roller">
+<mask id="mask0_0_13" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="2" y="3" width="20" height="21">
+<g id="Mask">
+<path id="Mask_2" fill-rule="evenodd" clip-rule="evenodd" d="M5.00001 11C4.84573 11 4.69552 10.9825 4.55127 10.9495C5.94482 10.6906 7.00001 9.46854 7.00001 8V6C7.00001 4.53146 5.94482 3.30936 4.55127 3.05054C4.69552 3.01747 4.84573 3 5.00001 3H19C20.6569 3 22 4.34315 22 6V8C22 9.65685 20.6569 11 19 11H5.00001ZM13 16H9V24H10C11.6569 24 13 22.6569 13 21V16Z" fill="black"/>
+<path id="Mask_3" opacity="0.5" fill-rule="evenodd" clip-rule="evenodd" d="M5 3C3.34315 3 2 4.34315 2 6V8C2 9.65685 3.34315 11 5 11C6.65685 11 8 9.65685 8 8V6C8 4.34315 6.65685 3 5 3ZM9 16C9 14.3431 10.3431 13 12 13H16V11H19V13C19 14.6569 17.6569 16 16 16H12V18H9V16Z" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_13)">
+<path id="Color" d="M0 0H24V24H0V0Z" fill="#428BF9"/>
+</g>
+</g>
+</svg>

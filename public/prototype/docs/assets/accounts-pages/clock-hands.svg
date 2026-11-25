@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<mask id="mask0_0_36" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="4" y="0" width="5" height="8">
+<g id="Mask">
+<path id="Mask_2" d="M4.68758 0.937431H4.06258V5.93743L7.75682 7.81462L8.03995 7.25743C8.35269 6.64197 8.1073 5.88952 7.49184 5.57678L5.93758 4.78698V2.18743C5.93758 1.49708 5.37793 0.937431 4.68758 0.937431Z" fill="black"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_36)">
+<path id="Color" d="M0 0H10V10H0V0Z" fill="white"/>
+</g>
+</g>
+</svg>

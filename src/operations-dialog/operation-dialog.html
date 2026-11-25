@@ -1,0 +1,202 @@
+<tui-root>
+  <ng-template [tuiDialog]="isOpen()" [tuiDialogOptions]="options" (tuiDialogChange)="!$event && close()">
+    @if (operation(); as item) {
+      @let details = item.details;
+      @if (canNavigate()) {
+        <operation-details-navigation (step)="navigate($event)" />
+      }
+      <article class="operation-details" [class.operation-details_showcase]="details" aria-label="Детали операции">
+        <header class="operation-details__header">
+          {{ details?.dateTime ?? item.date }}
+        </header>
+
+        <div class="operation-details__summary">
+          @if (item.details?.avatar; as avatar) {
+            <span [tuiAvatar]="avatar.icon ?? ''" size="xl" [round]="true" aria-hidden="true"
+              [style.color]="avatar.iconColor" [style.--tui-stroke-width]="avatar.iconColor ? '0px' : null"
+              [style.background-color]="avatar.background" [style.background-image]="avatar.backgroundImage ? 'url(' + avatar.backgroundImage + ')' : null"
+              [style.background-size]="avatar.backgroundImage ? 'cover' : null">
+              @if (avatar.image) {
+                <img [src]="avatar.image" alt="">
+              }
+            </span>
+          } @else {
+            <picture tuiAvatar size="xxl" class="operation-details__avatar">
+              <source media="(max-width: 480px)" srcset="icons/star-mobile.svg">
+              <img src="icons/star.svg" alt="">
+            </picture>
+          }
+          <h1>{{ item.title }}</h1>
+          <p>{{ item.category }}</p>
+          <strong class="operation-details__amount" [class.operation-details__amount_positive]="item.incoming && item.details?.state !== 'error'"
+            [class.operation-details__amount_negative]="item.details?.state === 'error'">{{ item.amount }}</strong>
+          @if (details) {
+            <span tuiBadge tuiStatus size="m" [appearance]="statusAppearance[details.state]">{{ details.status }}</span>
+          } @else if (item.incoming) {
+            <p class="operation-details__mobile-status">Исполнено</p>
+          }
+        </div>
+
+        <div class="operation-details__actions">
+          @if (item.details) {
+            @for (action of showcaseActions; track action.icon) {
+              <button tuiButton tuiButtonVertical type="button" size="m" appearance="secondary"
+                class="operation-details__showcase-action" [iconStart]="action.icon">
+                {{ action.label }}
+              </button>
+            }
+          } @else {
+            @for (action of actions; track action.key; let index = $index) {
+              <div class="operation-details__action">
+                <button tuiButton type="button" size="m" appearance="secondary"
+                  [attr.aria-label]="'Ещё действия. ' + action.label"
+                  [attr.aria-expanded]="activeAction() === index" (click)="toggleAction(index)">
+                  <picture>
+                    <source media="(max-width: 480px)" srcset="icons/more-mobile.svg">
+                    <img src="icons/more.svg" alt="">
+                  </picture>
+                  <span>Ещё<br>действия</span>
+                </button>
+                @if (activeAction() === index) {
+                  <button tuiButton type="button" size="s" appearance="secondary" class="operation-details__action-option"
+                    (click)="copyOperationValue(item[action.key])">{{ action.label }}</button>
+                }
+              </div>
+            }
+            <span class="operation-details__announcement" role="status">{{ copyStatus() }}</span>
+          }
+        </div>
+
+        <div class="operation-details__cards">
+          @if (details) {
+            <section tuiCardLarge appearance="floating">
+              <h2>Детали</h2>
+              <div tuiCell="l">
+                <span tuiTitle>
+                  <span tuiSubtitle>Назначение</span>
+                  <span>{{ item.purpose }}</span>
+                </span>
+              </div>
+              <div tuiCell="l">
+                <span tuiTitle>
+                  <span tuiSubtitle>Номер документа</span>
+                  <span>{{ details.document }}</span>
+                </span>
+              </div>
+            </section>
+          } @else {
+            <section tuiCardLarge class="operation-details__card" appearance="floating">
+              <h2>Детали</h2>
+              <dl>
+                <div><dt>Назначение</dt><dd>{{ item.purpose }}</dd></div>
+                <div><dt>Номер документа</dt><dd>—</dd></div>
+              </dl>
+            </section>
+          }
+
+          @if (details?.receipt; as receipt) {
+            <section tuiCardLarge appearance="floating">
+              <h2>Чек</h2>
+              @for (field of receipt; track field.label) {
+                <div tuiCell="l">
+                  <span tuiTitle>
+                    <span tuiSubtitle>{{ field.label }}</span>
+                    <span>{{ field.value }}</span>
+                  </span>
+                </div>
+              }
+            </section>
+          }
+
+          @if (details?.breakdown; as breakdown) {
+            <section tuiCardLarge appearance="floating">
+              <h2>Детализация</h2>
+              <div tuiCell="l">
+                <span tuiTitle>
+                  <span tuiSubtitle>{{ breakdown.label }}</span>
+                  <span>{{ breakdown.value }}</span>
+                </span>
+              </div>
+            </section>
+          }
+
+          @if (details) {
+            <section tuiCardLarge appearance="floating">
+              <h2>История</h2>
+              <div tuiCell="l">
+                <span class="operation-details__history-avatar" aria-hidden="true">
+                  <span [tuiAvatar]="historyIcon[details.state]" size="xs" [round]="true"
+                    [style.--t-size]="'var(--tui-height-xs)'"
+                    [style.background]="'var(--tui-status-' + statusAppearance[details.state] + ', var(--tui-text-secondary))'"
+                    [style.color]="'var(--tui-text-primary-on-dark)'"></span>
+                </span>
+                <span tuiTitle>
+                  {{ details.status }}
+                  <span tuiSubtitle>{{ details.historyDate }}</span>
+                </span>
+              </div>
+            </section>
+          } @else {
+            <section tuiCardLarge class="operation-details__card" appearance="floating">
+              <h2>История</h2>
+              <details>
+                <summary>
+                  <span tuiAvatar size="xs" class="operation-details__status-icon" aria-hidden="true"><span></span></span>
+                  <span>Исполнено <small>{{ item.date }}</small></span>
+                  <img class="operation-details__chevron" src="icons/chevron.svg" alt="">
+                </summary>
+                <p>Операция исполнена {{ item.date }}.</p>
+              </details>
+            </section>
+          }
+
+          <section tuiCardLarge class="operation-details__card" appearance="floating">
+            <h2>{{ item.incoming ? 'Счет зачисления' : 'Счет списания' }}</h2>
+            <div class="operation-details__account">
+              <span tuiAvatar size="s" class="operation-details__account-icon" aria-hidden="true">
+                <span [class.operation-details__account-icon_usd]="item.details?.currency === 'USD' || item.account === 'Долларовый'"></span>
+              </span>
+              <span>{{ item.account }}<small>{{ item.details?.accountNumber ?? '—' }}</small></span>
+            </div>
+          </section>
+
+          @if (details?.party; as party) {
+            <section tuiCardLarge appearance="floating">
+              <header tuiHeader="h5">
+                <h2 tuiTitle>{{ party.heading }}</h2>
+                <span tuiAccessories>
+                  <button tuiLink type="button" [attr.aria-expanded]="allRequisites()"
+                    (click)="allRequisites.set(!allRequisites())">{{ allRequisites() ? 'Свернуть' : 'Все' }}</button>
+                </span>
+              </header>
+              @for (field of allRequisites() ? party.fields.concat(party.extra) : party.fields; track field.label) {
+                <div tuiCell="l">
+                  <span tuiTitle>
+                    <span tuiSubtitle>{{ field.label }}</span>
+                    <span>{{ field.value }}</span>
+                  </span>
+                </div>
+              }
+            </section>
+          } @else if (!details) {
+            <section tuiCardLarge class="operation-details__card" appearance="floating">
+              <div class="operation-details__requisites-heading">
+                <h2>{{ item.incoming ? 'Реквизиты отправителя' : 'Реквизиты получателя' }}</h2>
+                <button tuiButton type="button" appearance="flat" size="xs" [attr.aria-expanded]="allRequisites()"
+                  (click)="allRequisites.set(!allRequisites())">{{ allRequisites() ? 'Свернуть' : 'Все' }}</button>
+              </div>
+              <dl>
+                <div><dt>ИНН</dt><dd>—</dd></div>
+                <div><dt>Счет</dt><dd>—</dd></div>
+                <div><dt>Банк</dt><dd>—</dd></div>
+                @if (allRequisites()) {
+                  <div><dt>Контрагент</dt><dd>{{ item.title }}</dd></div>
+                }
+              </dl>
+            </section>
+          }
+        </div>
+      </article>
+    }
+  </ng-template>
+</tui-root>

@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="AvatarIcon">
+<mask id="mask0_0_9819" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="14" height="13">
+<g id="Mask">
+<path id="Mask_2" d="M7.45518 1.04694C7.27428 0.662168 6.73156 0.662168 6.54482 1.04694L5.05089 4.83055L1.03012 4.95881C0.598286 5.00545 0.429052 5.5418 0.750013 5.83329L3.84291 8.31683L2.83918 12.1121C2.75164 12.5319 3.19515 12.8583 3.57447 12.6543L7 10.4739L10.4255 12.6543C10.799 12.8583 11.2425 12.5319 11.1608 12.1121L10.1571 8.31683L13.25 5.83329C13.5709 5.5418 13.4017 5.01128 12.9699 4.95881L8.94911 4.83055L7.45518 1.04694Z" fill="url(#paint0_linear_0_9819)"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_9819)">
+<path id="Color" d="M0 0H14V14H0V0Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_9819" x1="3.27685" y1="4.60318" x2="10.2737" y2="10.7256" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.65"/>
+</linearGradient>
+</defs>
+</svg>

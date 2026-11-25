@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tui-ic-medium / star">
+<mask id="mask0_0_4270" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="2" y="2" width="44" height="42">
+<g id="Mask">
+<path id="Mask_2" d="M25.5606 3.58952C24.9404 2.27029 23.0796 2.27029 22.4394 3.58952L17.3173 16.5619L3.53186 17.0016C2.05127 17.1615 1.47104 19.0005 2.57147 19.9999L13.1757 28.5149L9.73432 41.5272C9.4342 42.9664 10.9548 44.0857 12.2553 43.3861L24 35.9105L35.7447 43.3861C37.0252 44.0857 38.5458 42.9664 38.2657 41.5272L34.8243 28.5149L45.4285 19.9999C46.529 19.0005 45.9487 17.1815 44.4681 17.0016L30.6827 16.5619L25.5606 3.58952Z" fill="url(#paint0_linear_0_4270)"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_4270)">
+<path id="Color" d="M0 0H48V48H0V0Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4270" x1="11.2349" y1="15.7823" x2="35.224" y2="36.7735" gradientUnits="userSpaceOnUse">
+<stop/>
+<stop offset="1" stop-opacity="0.65"/>
+</linearGradient>
+</defs>
+</svg>

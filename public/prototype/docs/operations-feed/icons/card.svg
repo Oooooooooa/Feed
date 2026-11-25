@@ -1,0 +1,18 @@
+<svg
+  viewBox="0 0 16 16"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  preserveAspectRatio="xMidYMid meet"
+  style="max-height: 16px"
+  height="16px"
+  width="16px"
+>
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M15 10.5014C15 11.8821 13.8807 13.0004 12.5 13.0004H1V7.5004H15V10.5014ZM4.33301 9.66641C3.59678 9.66659 3 10.2641 3 11.0004H5.66699C6.40322 11.0002 7 10.4027 7 9.66641H4.33301Z"
+    fill="black"
+  ></path>
+  <path d="M15 5.5004H1C1 4.1198 2.11651 3.00058 3.49707 3.0004H15V5.5004Z" fill="black"></path>
+  <path d="M1 5.5H15V7.5H1V5.5Z" fill="black" fill-opacity="0.3"></path>
+</svg>
