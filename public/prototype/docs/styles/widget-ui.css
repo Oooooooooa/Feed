@@ -34,7 +34,269 @@
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-operations { padding: 20px 16px 24px; }
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-operations > .home-card__header { width: auto; margin: 0 8px -8px; }
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) :is(.home-operation-tabs, .home-operation-search, .home-operation-filters, .home-analytics) { margin-inline: 8px; }
-.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-day > h3 { margin-inline: 8px; }
+.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded)
+.home-operations:not(.is-widget-minimized) {
+  /* Clip the card edges without creating a separate sticky scroll container. */
+  overflow: clip;
+
+  > :is(.home-day, .operations-month-summary):has(~ .home-day:not([hidden]))::after {
+    /* Extend the sticky boundary through the gap between day headings. */
+    content: "";
+    display: block;
+    block-size: 32px;
+  }
+
+  > :is(.home-day, .operations-month-summary):not([hidden]) ~ .home-day {
+    margin-block-start: -32px;
+  }
+
+  > :is(.home-day, .operations-month-summary) > h3 {
+    margin-inline: var(--operations-content-inset, 24px);
+  }
+
+  > .home-day > h3 {
+    position: sticky;
+    inset-block-start: calc(var(--operations-sticky-top, 80px) + 16px);
+    z-index: 9;
+  }
+
+  > .home-day {
+    padding-block-end: 8px;
+  }
+
+  > .operations-month-summary {
+    padding-block-start: 8px;
+  }
+
+  > .operations-month-summary:has(~ .home-day:not([hidden]))::after {
+    block-size: 4px;
+  }
+
+  @media (hover: hover) {
+    .operations-month-heading::before {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--operations-hover-extension, 6px)) -16px;
+      z-index: -1;
+      border-radius: 16px;
+    }
+
+    .operations-month-heading:hover::before {
+      background: var(--tui-const-dark-blue-alpha-6, rgba(36, 74, 127, .06));
+    }
+  }
+
+  > .operations-month-summary > h3 {
+    position: relative;
+    z-index: 0;
+    margin-block-end: 24px;
+    font: var(--tui-typography-body-m);
+  }
+
+  & > :is(.home-day, .operations-month-summary) > h3,
+  & .operations-pinned-day-content > h3 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 12px;
+    padding-block-end: 12px;
+    background: var(--tui-background-base, #fff);
+  }
+
+  .operations-month-heading > .operations-medium-text {
+    position: relative;
+    padding-inline-end: 24px;
+  }
+
+  .operations-month-heading > .operations-medium-text::before,
+  .operations-month-heading > .operations-medium-text::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    inline-size: 16px;
+    block-size: 16px;
+    background: var(--tui-text-tertiary);
+    mask: var(--operations-month-icon) center / contain no-repeat;
+    transition: opacity 180ms ease;
+  }
+
+  .operations-month-heading > .operations-medium-text::before {
+    --operations-month-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M12.5%205.99968H11.3916L15%202.34789L14.3195%201.64516C13.9292%201.24222%2013.284%201.23896%2012.8898%201.63796L9.99996%204.56256V3.48796C9.99996%202.65954%209.32838%201.98796%208.49996%201.98796H7.99996V7.99968H2.00018V8.49968C2.00018%209.32811%202.67176%209.99968%203.50018%209.99968H4.60851L1.08887%2013.5626L1.76929%2014.2652C2.15952%2014.6682%202.80484%2014.6714%203.19907%2014.2723L6.00018%2011.4368V12.5114C6.00018%2013.3398%206.67176%2014.0114%207.50018%2014.0114H8.00018V7.99968H14V7.49968C14%206.67126%2013.3284%205.99968%2012.5%205.99968Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+    opacity: 1;
+  }
+
+  .operations-month-heading > .operations-medium-text::after {
+    --operations-month-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M10.5739%203.99805H9.57618C8.73934%203.99805%208.06094%203.32713%208.06094%202.49951V2H14V8.00585H13.4949C12.6581%208.00585%2011.9797%207.33494%2011.9797%206.50732V5.43377L5.42612%2012.002H6.54571C7.38255%2012.002%208.06094%2012.6729%208.06094%2013.5005V14H2V8.00585H2.50508C3.34192%208.00585%204.02031%208.67677%204.02031%209.50439V10.5662L10.5739%203.99805Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+    opacity: 0;
+  }
+
+  &.operations-days-only .operations-month-heading > .operations-medium-text::before {
+    opacity: 0;
+  }
+
+  &.operations-days-only .operations-month-heading > .operations-medium-text::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .operations-month-heading > .operations-medium-text::before,
+    .operations-month-heading > .operations-medium-text::after {
+      transition: none;
+    }
+  }
+
+  .operations-month-heading.operations-month-heading {
+    padding-block: 4px;
+  }
+
+  .operations-month-heading > .operations-month-toggle {
+    position: absolute;
+    inset: 0 -16px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    pointer-events: auto;
+  }
+
+  & > .home-day > h3 > [tuiTitle],
+  & .operations-pinned-day-content > h3 > [tuiTitle] {
+    position: relative;
+  }
+
+  .operations-day-count {
+    position: absolute;
+    inset-inline-start: calc(100% + 8px);
+    inset-block-start: 50%;
+    z-index: 1;
+    padding-inline: 6px;
+    border-radius: 12px;
+    background: var(--tui-background-neutral-1, #eee);
+    color: var(--tui-text-primary);
+    font: 400 12px/16px var(--nav-shell-ui-font);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-12px, -50%);
+    transition: opacity 260ms, transform 260ms, visibility 260ms;
+  }
+
+  &.operations-days-only {
+    > .operations-month-summary {
+      /* Keep the first date aligned after the day and heading padding changes. */
+      margin-block-end: -28px;
+    }
+
+    > .home-day.home-day:not([hidden]) {
+      padding-block: 0;
+      margin-block: 0 -12px;
+    }
+
+    > .home-day:has(~ .home-day:not([hidden]))::after {
+      display: none;
+    }
+
+    > .home-day.home-day:not([hidden]):not(:has(~ .home-day:not([hidden]))) {
+      margin-block-end: 0;
+    }
+
+    > .home-day:not([hidden]):not(:has(~ .home-day:not([hidden]))) > h3 {
+      margin-block-end: 16px;
+    }
+
+    .operations-day-count {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(0, -50%);
+    }
+
+    > .home-day > h3 {
+      padding-block: 4px;
+    }
+
+    .home-day > h3 .operations-medium-text,
+    .operations-pinned-day-content > h3 > [tuiTitle] .operations-medium-text {
+      font-weight: 400;
+    }
+
+    > .home-day:not([hidden]):has(~ .home-day:not([hidden])) > h3::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: -6px;
+      border-block-end: 1px solid var(--tui-border-normal);
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .operations-day-count { transition: none; }
+  }
+
+  &.operations-days-only > .home-day > .home-operation[showcaseOperationCell] {
+    display: none;
+  }
+
+  .operations-pinned-day {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: clip;
+    pointer-events: none;
+    color: inherit;
+    background: transparent;
+  }
+
+  .operations-pinned-day::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-block-end: 1px solid rgb(255 255 255 / 90%);
+    background: rgb(255 255 255 / 50%);
+    backdrop-filter: blur(16px);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+
+  .operations-pinned-day-content {
+    position: absolute;
+    overflow: clip;
+  }
+
+  > :is(.home-day, .operations-month-summary) > h3.operations-day-covered {
+    opacity: 0;
+  }
+
+  .operations-pinned-day-content > h3 {
+    position: absolute;
+    inset-inline: 0;
+    font: var(--tui-typography-body-m);
+    background: transparent;
+  }
+
+  .operations-day-totals {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 12px;
+    margin-inline-start: auto;
+    font: var(--tui-typography-body-m);
+    color: var(--tui-text-primary);
+  }
+
+  .operations-day-totals > span {
+    white-space: nowrap;
+  }
+
+  .operations-day-totals > [data-amount-tone="positive"] {
+    inline-size: calc(15ch - 8px);
+    text-align: end;
+    color: var(--tui-text-positive);
+  }
+}
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-operation { margin-top: 4px; padding: 8px; border-radius: 8px; }
 @media (hover: hover) {
   .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-card:not(.home-accounts, .new-credit-accounts, .new-future-credit, .home-operations):hover { filter: drop-shadow(0 6px 17px rgba(0,0,0,.12)); }

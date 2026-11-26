@@ -46,7 +46,7 @@ export function createHomeFeed(layout: FeedLayout, today = new Date()): FeedDay[
     statusCounts[statuses[random(statuses.length)]]++;
   }
 
-  const days = Array.from({length: dayCount}, (_, index): FeedDay => {
+  function createDay(index: number): FeedDay {
     const date = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate() - index));
     const dateLabel = dateFormatter.format(date);
     return {
@@ -55,10 +55,11 @@ export function createHomeFeed(layout: FeedLayout, today = new Date()): FeedDay[
       dateLabel,
       entries: [],
     };
-  });
+  }
 
+  const days = Array.from({length: dayCount}, (_, index) => createDay(index));
   let offset = 0;
-  function add(status: FeedStatus, count: number): void {
+  function add(status: FeedStatus, count: number, extraDay?: FeedDay): void {
     const counterpartyCount = Math.round((offset + count) / 2) - Math.round(offset / 2);
     const cellStatus = status === 'rejected' ? 'error'
       : status === 'signature' || status === 'queued' ? 'pending' : null;
@@ -80,14 +81,14 @@ export function createHomeFeed(layout: FeedLayout, today = new Date()): FeedDay[
       const start = useCounterparty ? paymentStart : otherStart;
       const index = useCounterparty && status === 'completed' ? Math.floor(i / 2) : i;
       const item = pool[(start + index) % pool.length];
-      const key = `${layout}-${status}-${i}-${item.node}`;
+      const key = `${layout}-${status}-${i}-${item.node}${extraDay ? `-${extraDay.date}` : ''}`;
       const cell: OperationCellData = {
         ...item,
         amount: randomRubleAmount(key, item.amount!),
         status: cellStatus ? [...(item.status ?? []), cellStatus] : item.status,
       };
-      const dayIndex = i < dayCount ? i : random(dayCount);
-      days[dayIndex].entries.push({key, cell, status, favorite: random(5) === 0});
+      const day = extraDay ?? days[i < dayCount ? i : random(dayCount)];
+      day.entries.push({key, cell, status, favorite: random(5) === 0});
     }
     offset += count;
   }
@@ -95,6 +96,24 @@ export function createHomeFeed(layout: FeedLayout, today = new Date()): FeedDay[
   add('completed', completed);
   for (const status of statuses) {
     add(status, statusCounts[status]);
+  }
+  if (layout === 'new') {
+    // Keep this sample of operation counts stable across page reloads.
+    const novemberCounts: Record<string, number> = {'11-24': 6, '11-23': 0, '11-22': 2, '11-21': 7, '11-20': 3};
+    for (const day of days) {
+      const count = novemberCounts[day.date.slice(5)];
+      if (count === undefined) continue;
+      const completedEntries = day.entries.filter(entry => entry.status === 'completed');
+      for (const entry of completedEntries.slice(count)) {
+        day.entries.splice(day.entries.indexOf(entry), 1);
+      }
+    }
+    for (let index = dayCount; index < dayCount + 7; index++) {
+      const day = createDay(index);
+      const count = novemberCounts[day.date.slice(5)] ?? (3 + random(5));
+      if (count) add('completed', count, day);
+      days.push(day);
+    }
   }
   return days;
 }

@@ -59,6 +59,74 @@
     operationsWidget.style.setProperty('--operations-surface-height', `${end + padding}px`);
   }
 
+  const dayAmountFormatter = new Intl.NumberFormat('ru-RU', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  const monthSummary = document.createElement('section');
+  monthSummary.className = 'operations-month-summary';
+  monthSummary.hidden = true;
+  const monthHeading = document.createElement('h3');
+  const monthTitle = document.createElement('span');
+  monthTitle.className = 'operations-medium-text';
+  monthHeading.className = 'operations-month-heading';
+  const monthToggle = document.createElement('button');
+  monthToggle.type = 'button';
+  monthToggle.className = 'operations-month-toggle';
+  monthToggle.setAttribute('aria-expanded', 'true');
+  monthHeading.append(monthTitle, monthToggle);
+  monthSummary.append(monthHeading);
+  (groups[0] ?? empty).before(monthSummary);
+
+  const monthNames = [
+    'январе', 'феврале', 'марте', 'апреле', 'мае', 'июне',
+    'июле', 'августе', 'сентябре', 'октябре', 'ноябре', 'декабре',
+  ];
+
+  function updateTotals(heading, visibleRows, period) {
+    let totals = heading.querySelector('.operations-day-totals');
+    if (!totals) {
+      totals = document.createElement('span');
+      totals.className = 'operations-day-totals';
+      heading.append(totals);
+    }
+
+    const kopecks = {expense: 0, income: 0};
+    for (const row of visibleRows) {
+      const kind = row.dataset.operationKind;
+      const amount = Number(row.dataset.operationAmountValue);
+      if ((kind === 'expense' || kind === 'income') && Number.isFinite(amount)) {
+        kopecks[kind] += Math.round(amount * 100);
+      }
+    }
+
+    const expenses = document.createElement('span');
+    const income = document.createElement('span');
+    expenses.textContent = `−${dayAmountFormatter.format(kopecks.expense / 100)} ₽`;
+    income.textContent = `+${dayAmountFormatter.format(kopecks.income / 100)} ₽`;
+    expenses.setAttribute('aria-label', `Списания за ${period}: ${expenses.textContent}`);
+    income.setAttribute('aria-label', `Поступления за ${period}: ${income.textContent}`);
+    income.dataset.amountTone = 'positive';
+    totals.replaceChildren(expenses, income);
+  }
+
+  function holdOperationsLayout(hold) {
+    if (hold && !reservedHeight) {
+      // Keep the dashboard's sticky and grid measurements stable as results disappear.
+      reservedHeight = operationsWidget.offsetHeight;
+      if (reservedHeight) {
+        operationsWidget.style.setProperty('--operations-layout-height', `${reservedHeight}px`);
+        operationsWidget.classList.add('operations-layout-held');
+      }
+    } else if (!hold && reservedHeight) {
+      reservedHeight = 0;
+      operationsWidget.classList.remove('operations-layout-held');
+      operationsWidget.style.removeProperty('--operations-layout-height');
+      operationsWidget.style.removeProperty('--operations-surface-height');
+    }
+  }
+
   function filterOperations() {
     const isOldDrafts = isOld && section === 'draft';
     const isOldWork = isOld && section === 'work';
@@ -73,19 +141,7 @@
       || section !== 'operations' || kind !== 'all'
       || !!facets.from || accounts.length > 0 || facets.counterparties.length > 0
       || categories.length > 0 || minAmount !== null || maxAmount !== null;
-    if (filtered && !reservedHeight) {
-      // Keep the dashboard's sticky and grid measurements stable as results disappear.
-      reservedHeight = operationsWidget.offsetHeight;
-      if (reservedHeight) {
-        operationsWidget.style.setProperty('--operations-layout-height', `${reservedHeight}px`);
-        operationsWidget.classList.add('operations-layout-held');
-      }
-    } else if (!filtered && reservedHeight) {
-      reservedHeight = 0;
-      operationsWidget.classList.remove('operations-layout-held');
-      operationsWidget.style.removeProperty('--operations-layout-height');
-      operationsWidget.style.removeProperty('--operations-surface-height');
-    }
+    holdOperationsLayout(filtered || (!isOld && operationsWidget.classList.contains('operations-days-only')));
 
     statusTabs.hidden = isOld;
     favorite.hidden = isOld;
@@ -131,10 +187,35 @@
       const key = button.dataset.operationStatus;
       updateCount(button, key === 'all' ? totalForKind : (byStatus.get(key) ?? 0));
     }
+    const today = new Date();
+    const month = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+    const monthRows = [];
     for (const group of groups) {
-      group.hidden = !group.querySelector('.home-operation:not([hidden])');
+      const visibleRows = group.querySelectorAll('.home-operation:not([hidden])');
+      const emptyDemoDay = !isOld && !filtered && !group.querySelector('.home-operation');
+      group.hidden = !visibleRows.length && !emptyDemoDay;
+      if (!isOld && !group.hidden) {
+        const heading = group.querySelector(':scope > h3');
+        updateTotals(heading, visibleRows, 'день');
+        const title = heading.firstElementChild;
+        let badge = title.querySelector('.operations-day-count');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'operations-day-count';
+          title.append(badge);
+        }
+        badge.textContent = visibleRows.length;
+        badge.setAttribute('aria-label', `Число операций: ${visibleRows.length}`);
+        if (group.dataset.operationDate?.slice(0, 7) === month) monthRows.push(...visibleRows);
+      }
     }
     empty.hidden = rows.some(row => !row.hidden);
+    monthSummary.hidden = isOld || !empty.hidden;
+    if (!monthSummary.hidden) {
+      monthTitle.textContent = `В ${monthNames[today.getMonth()]}`;
+      updateTotals(monthHeading, monthRows, 'месяц');
+      updateMonthToggle();
+    }
     if (!empty.hidden) {
       let message = 'Операции не найдены';
       if (isOldDrafts) {
@@ -150,6 +231,7 @@
       }
     }
     updateCardSurface();
+    schedulePinnedDay();
   }
 
   function bindSelection(buttons, select) {
@@ -229,7 +311,124 @@
     event.stopPropagation();
   }, true);
 
-  const surfaceObserver = new ResizeObserver(() => requestAnimationFrame(updateCardSurface));
+  const pinnedDay = document.createElement('div');
+  pinnedDay.className = 'operations-pinned-day';
+  pinnedDay.setAttribute('popover', 'manual');
+  pinnedDay.setAttribute('aria-hidden', 'true');
+  const pinnedDayContent = document.createElement('div');
+  pinnedDayContent.className = 'operations-pinned-day-content';
+  pinnedDay.append(pinnedDayContent);
+  operationsWidget.append(pinnedDay);
+  let frame = 0;
+  let pinnedContent = '';
+  let coveredHeadings = [];
+
+  function updateMonthToggle() {
+    const collapsed = operationsWidget.classList.contains('operations-days-only');
+    monthToggle.setAttribute('aria-expanded', String(!collapsed));
+    monthToggle.setAttribute('aria-label', `${monthTitle.textContent}. ${collapsed ? 'Показать' : 'Свернуть'} операции`);
+  }
+
+  function toggleMonth() {
+    const headings = groups.filter(group => !group.hidden).map(group => group.firstElementChild);
+    const previousTops = headings.map(heading => heading.getBoundingClientRect().top);
+    if (!operationsWidget.classList.contains('operations-days-only')) holdOperationsLayout(true);
+    operationsWidget.classList.toggle('operations-days-only');
+    filterOperations();
+    const nextTops = headings.map(heading => {
+      heading.getAnimations().forEach(animation => animation.cancel());
+      return heading.getBoundingClientRect().top;
+    });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      headings.forEach((heading, index) => {
+        const offset = previousTops[index] - nextTops[index];
+        if (index > 0 && offset) heading.animate([{translate: `0 ${offset}px`}, {translate: '0 0'}], {
+          duration: 260,
+          easing: 'cubic-bezier(.2, .75, .25, 1)',
+        });
+      });
+    }
+  }
+
+  monthToggle.addEventListener('click', toggleMonth);
+
+  function updatePinnedDay() {
+    frame = 0;
+    const headings = groups.filter(group => !group.hidden)
+      .map(group => group.querySelector(':scope > h3'));
+    const first = headings[0];
+    const inset = first ? parseFloat(getComputedStyle(first).insetBlockStart) : NaN;
+    const heading = headings.find(item => {
+      const bounds = item.getBoundingClientRect();
+      return bounds.top <= inset + 0.5 && bounds.bottom > inset;
+    });
+
+    if (isOld || !heading || !pinnedDay.showPopover) {
+      if (pinnedDay.matches(':popover-open')) pinnedDay.hidePopover();
+      coveredHeadings.forEach(item => item.classList.remove('operations-day-covered'));
+      coveredHeadings = [];
+      return;
+    }
+
+    const bounds = heading.getBoundingClientRect();
+    const next = headings[headings.indexOf(heading) + 1];
+    const nextBounds = next?.getBoundingClientRect();
+    const showNext = nextBounds?.top < inset + bounds.height;
+    const visibleHeadings = showNext ? [heading, next] : [heading];
+    const content = visibleHeadings.map(item => item.innerHTML).join('');
+    if (content !== pinnedContent || visibleHeadings.length !== coveredHeadings.length
+      || visibleHeadings.some((item, index) => item !== coveredHeadings[index])) {
+      pinnedContent = content;
+      coveredHeadings.forEach(item => item.classList.remove('operations-day-covered'));
+      pinnedDayContent.replaceChildren(...visibleHeadings.map(item => item.cloneNode(true)));
+      coveredHeadings = visibleHeadings;
+      coveredHeadings.forEach(item => item.classList.add('operations-day-covered'));
+    }
+
+    const card = operationsWidget.getBoundingClientRect();
+    const topbarBottom = parseFloat(operationsWidget.style.getPropertyValue('--operations-sticky-top')) || 80;
+    const bottomPadding = 4;
+    const topGap = inset - topbarBottom;
+    const height = showNext ? Math.max(bounds.height, nextBounds.bottom - inset) : bounds.height;
+    Object.assign(pinnedDay.style, {
+      top: `${topbarBottom}px`,
+      left: `${card.left}px`,
+      width: `${card.width}px`,
+      height: `${topGap + height + bottomPadding}px`,
+    });
+    Object.assign(pinnedDayContent.style, {
+      top: `${topGap}px`,
+      left: `${bounds.left - card.left}px`,
+      width: `${bounds.width}px`,
+      height: `${height}px`,
+    });
+    pinnedDayContent.children[0].style.top = `${bounds.top - inset}px`;
+    if (showNext) pinnedDayContent.children[1].style.top = `${nextBounds.top - inset}px`;
+    if (!pinnedDay.matches(':popover-open')) pinnedDay.showPopover();
+  }
+
+  function schedulePinnedDay() {
+    if (!frame) frame = requestAnimationFrame(updatePinnedDay);
+  }
+
+  window.addEventListener('scroll', schedulePinnedDay, {capture: true, passive: true});
+  window.addEventListener('resize', schedulePinnedDay);
+
+  const topbar = document.querySelector('.app-topbar');
+  if (topbar) {
+    const topbarObserver = new ResizeObserver(() => {
+      const inset = parseFloat(getComputedStyle(topbar).top) || 0;
+      const height = topbar.getBoundingClientRect().height;
+      operationsWidget.style.setProperty('--operations-sticky-top', `${inset + height}px`);
+      schedulePinnedDay();
+    });
+    topbarObserver.observe(topbar);
+  }
+
+  const surfaceObserver = new ResizeObserver(() => {
+    requestAnimationFrame(updateCardSurface);
+    schedulePinnedDay();
+  });
   for (const element of [operationsWidget, filters, ...groups, empty]) surfaceObserver.observe(element);
   operationsWidget.addEventListener('operations-feed-change', () => {
     groups.forEach(group => surfaceObserver.unobserve(group));
