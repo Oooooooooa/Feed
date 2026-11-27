@@ -35,9 +35,11 @@
   const workStatusButtons = [...workFilters.querySelectorAll('[data-operation-work-status]')];
   let kind = 'all';
   let status = defaultStatus.dataset.operationStatus;
+  const defaultStatusId = status;
   let workStatus = 'signature';
   let section = 'operations';
   let isOld = dashboard.dataset.accountLayout === 'old';
+  const isNew = () => !isOld && operationsWidget.dataset.operationFeedLayout !== 'future';
   let query = '';
   let facets = {
     from: '', to: '', accounts: [], counterparties: [], categories: [],
@@ -136,9 +138,14 @@
     const categories = isOld ? facets.categories : [];
     const minAmount = isOld ? facets.minAmount : null;
     const maxAmount = isOld ? facets.maxAmount : null;
-    const statusChanged = !isOld && status !== defaultStatus.dataset.operationStatus;
+    const newStatuses = facets.statuses ?? [];
+    const statusChanged = isNew()
+      ? newStatuses.length > 0
+      : !isOld && status !== defaultStatusId;
+    const newDirections = facets.directions ?? ['expense', 'income'];
+    const kindChanged = isNew() ? newDirections.length !== 2 : kind !== 'all';
     const filtered = !!query || onlyFavorites || statusChanged
-      || section !== 'operations' || kind !== 'all'
+      || section !== 'operations' || kindChanged
       || !!facets.from || accounts.length > 0 || facets.counterparties.length > 0
       || categories.length > 0 || minAmount !== null || maxAmount !== null;
     holdOperationsLayout(filtered || (!isOld && operationsWidget.classList.contains('operations-days-only')));
@@ -151,7 +158,8 @@
     extraFilters.hidden = isOldWork;
     workFilters.hidden = !isOldWork;
     const oldSectionStatuses = {operations: 'completed', draft: 'draft', work: workStatus};
-    const activeStatus = isOld ? oldSectionStatuses[section] : status;
+    const activeStatus = isOld ? oldSectionStatuses[section]
+      : isNew() ? newStatuses[0] : status;
     const byStatus = new Map();
     let totalForKind = 0;
     let hasRowsWithStatus = false;
@@ -159,8 +167,10 @@
     for (const row of rows) {
       const rowStatus = row.dataset.operationState ?? 'completed';
       const rowKind = row.dataset.operationKind;
-      const matchesSearch = row.textContent.toLocaleLowerCase('ru').includes(query)
-        || row.dataset.operationAccountNumber?.includes(query);
+      const searchText = row.textContent.toLocaleLowerCase('ru');
+      const matchesSearch = !query || searchText.includes(query)
+        || row.dataset.operationAccountNumber?.includes(query)
+        || (isNew() && row.dataset.operationDocument?.includes(query));
       const matchesFavorite = !onlyFavorites || row.dataset.operationFavorite === 'true';
       const date = row.closest('.home-day').dataset.operationDate;
       const matchesDate = !facets.from || (date >= facets.from && date <= facets.to);
@@ -171,9 +181,11 @@
       const matchesAmount = (minAmount === null || amount >= minAmount) && (maxAmount === null || amount <= maxAmount);
       const eligible = matchesSearch && matchesFavorite && matchesDate && matchesAccount && matchesCounterparty
         && matchesCategory && matchesAmount;
-      const matchesStatus = activeStatus === 'all' || rowStatus === activeStatus;
+      const matchesStatus = isNew()
+        ? !newStatuses.length || newStatuses.includes(rowStatus)
+        : activeStatus === 'all' || rowStatus === activeStatus;
       hasRowsWithStatus ||= matchesStatus;
-      const matchesKind = kind === 'all' || rowKind === kind;
+      const matchesKind = isNew() ? newDirections.includes(rowKind) : kind === 'all' || rowKind === kind;
       const matchesFilters = !showOperationFilters || (eligible && matchesKind);
 
       if (matchesFilters) {
@@ -218,7 +230,9 @@
     }
     if (!empty.hidden) {
       let message = 'Операции не найдены';
-      if (isOldDrafts) {
+      if (isNew()) {
+        message = 'Нет таких платежей';
+      } else if (isOldDrafts) {
         message = 'Здесь будут черновики';
       } else if (activeStatus === 'signature' && !hasRowsWithStatus) {
         message = 'Здесь будут платежи на подпись';
@@ -261,7 +275,7 @@
     filterOperations();
   });
   operationSearch.addEventListener('input', event => {
-    if (event.target.type !== 'search') return;
+    if (!event.target.matches('input[type="search"], input[tuiInput]')) return;
     query = event.target.value.trim().toLocaleLowerCase('ru');
     filterOperations();
   });

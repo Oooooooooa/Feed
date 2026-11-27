@@ -2,10 +2,10 @@ import {ApplicationRef, ChangeDetectionStrategy, Component, ElementRef, Type, cr
 import {FormsModule} from '@angular/forms';
 import {createApplication} from '@angular/platform-browser';
 import {TuiDay} from '@taiga-ui/cdk';
-import {TuiIconPipe, TuiInput, TuiLink, TuiPopups, TuiTitle, tuiAssetsPathProvider} from '@taiga-ui/core';
+import {TuiButton, TuiIconPipe, TuiInput, TuiLink, TuiPopup, TuiPopups, TuiTitle, tuiAssetsPathProvider} from '@taiga-ui/core';
 import {provideEventPlugins} from '@taiga-ui/event-plugins';
 import {TUI_DEFAULT_LANGUAGE, TUI_RUSSIAN_LANGUAGE} from '@taiga-ui/i18n';
-import {TuiBadge, TuiBadgeNotification, TuiSegmented, tuiBadgeOptionsProvider} from '@taiga-ui/kit';
+import {TuiActionBar, TuiBadge, TuiBadgeNotification, TuiSegmented, tuiBadgeOptionsProvider} from '@taiga-ui/kit';
 import {TuiBlockStatus, TuiHeader} from '@taiga-ui/layout';
 import {OperationFilters} from './filters';
 import {createHomeFeed, type FeedLayout} from './home-feed';
@@ -34,12 +34,12 @@ type OperationSection = typeof sections[number]['id'];
           }
         </span>
       } @else {
-        <span class="operations-medium-text">Платежи и операции</span>
+        <span class="operations-medium-text">{{ newLayout() ? 'Платежи' : 'Платежи и операции' }}</span>
       }
     </h2>
     @if (!oldLayout()) {
       <div tuiAccessories>
-        <a tuiLink href="#payments" (click)="openPayments($event)">К платежам</a>
+        <a tuiLink href="#payments" (click)="openPayments($event)">{{ newLayout() ? 'Раскрыть' : 'К платежам' }}</a>
       </div>
     }
   `,
@@ -49,6 +49,7 @@ class OperationsHeading {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly oldLayout = input(false);
+  readonly newLayout = input(false);
   protected readonly sections = sections;
   protected readonly activeSection = linkedSignal<boolean, OperationSection>({
     source: this.oldLayout,
@@ -83,21 +84,24 @@ class DateHeading {
 @Component({
   imports: [FormsModule, TuiInput],
   template: `
-    <tui-textfield tuiTextfieldSize="m" iconStart="@tui.search" [tuiTextfieldCleaner]="true">
-      <input tuiInput type="search" ngModel aria-label="Поиск операций"
-        placeholder="Контрагент, назначение, счет или сумма" />
+    <tui-textfield tuiTextfieldSize="m"
+      [iconStart]="newLayout() ? '@tui.pragmatic.small.magnifier' : '@tui.search'" [tuiTextfieldCleaner]="true">
+      <input tuiInput [type]="newLayout() ? 'text' : 'search'" ngModel role="searchbox" aria-label="Поиск операций"
+        [placeholder]="newLayout() ? 'Контрагент, назначение, счет, номер платежки или сумма' : 'Контрагент, назначение, счет или сумма'" />
     </tui-textfield>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class OperationsSearch {}
+class OperationsSearch {
+  readonly newLayout = input(false);
+}
 
 @Component({
   imports: [TuiBlockStatus, TuiIconPipe],
   host: {'data-platform': 'web'},
   template: `
     <tui-block-status size="m" class="card" [card]="true">
-      <img tuiSlot="top" alt="" [src]="'@tui.illustrations.common.drawer-empty-light' | tuiIcon" />
+      <img tuiSlot="top" alt="" [src]="(newLayout() ? '@tui.illustrations.common.magnifier-light' : '@tui.illustrations.common.drawer-empty-light') | tuiIcon" />
       <div>{{ message() }}</div>
     </tui-block-status>
   `,
@@ -115,6 +119,48 @@ class OperationsSearch {}
 })
 class OperationsEmptyState {
   readonly message = input.required<string>();
+  readonly newLayout = input(false);
+}
+
+@Component({
+  imports: [TuiActionBar, TuiButton, TuiLink, TuiPopup],
+  template: `
+    <tui-action-bar *tuiPopup="count() > 0" class="operations-selection-bar" size="m" aria-label="Действия с выбранными платежами">
+      <span class="operations-selection-summary">
+        <span>{{ count() }} {{ paymentWord() }} на {{ total() }}</span>
+        <button type="button" tuiLink (click)="run('all')">Выбрать все</button>
+      </span>
+      @if (signatureCount()) {
+        <button type="button" tuiButton size="m" appearance="primary" iconStart="@tui.pragmatic.medium.pen" (click)="run('sign')">
+          Подписать {{ signatureCount() }}
+        </button>
+      }
+      <button type="button" tuiButton size="m" [iconStart]="documentIcon" (click)="run('document')">
+        {{ count() === 1 ? 'Скачать платежку' : 'Скачать платежки' }}
+      </button>
+      <button type="button" tuiIconButton size="m" appearance="icon" iconStart="@tui.x"
+        aria-label="Снять выбор платежей" (click)="run('clear')">Снять выбор</button>
+    </tui-action-bar>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class OperationsSelectionBar {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  readonly count = input(0);
+  readonly total = input('');
+  readonly signatureCount = input(0);
+  private readonly pluralRules = new Intl.PluralRules('ru');
+  protected paymentWord(): string {
+    return this.pluralRules.select(this.count()) === 'one' ? 'платеж'
+      : this.pluralRules.select(this.count()) === 'few' ? 'платежа' : 'платежей';
+  }
+
+  protected readonly documentIcon =
+    '@tui.' + new URL('../operations-dialog/icons/pragmatic/medium/doc.svg', import.meta.url).href;
+
+  protected run(action: string): void {
+    this.host.nativeElement.dispatchEvent(new CustomEvent('operations-bulk-action', {bubbles: true, detail: action}));
+  }
 }
 
 @Component({
@@ -182,11 +228,21 @@ function mountHomeFeed(app: ApplicationRef, block: HTMLElement, layout: FeedLayo
         operationCategory: operation.category,
         operationAccountNumber: operation.details.accountNumber,
         operationCounterparty: operation.title,
+        operationDocument: operation.details.document,
         operationAmountValue: operation.amount.replace(/[^\d,.]/g, '').replace(',', '.'),
         operationFavorite: String(entry.favorite),
       });
       group.append(row);
-      views.push(mount(app, ShowcaseOperationCell, row, {data: entry.cell}));
+      views.push(mount(app, ShowcaseOperationCell, row, {
+        data: entry.cell,
+        presentation: layout === 'new' ? {
+          purpose: operation.purpose,
+          category: operation.category,
+          status: operation.details.status,
+          requiresSignature: entry.status === 'signature',
+          account: operation.account,
+        } : null,
+      }));
       accounts.add(operation.details.accountNumber);
       counterparties.add(operation.title);
       categories.add(operation.category);
@@ -209,15 +265,19 @@ async function enhanceOperations(block: HTMLElement): Promise<void> {
   const heading = block.querySelector('header.home-card__header');
   const dashboard = block.closest<HTMLElement>('.home-dashboard');
   const isOld = () => dashboard?.dataset['accountLayout'] === 'old';
+  const layout = (): FeedLayout => block.dataset['operationFeedLayout'] === 'future' ? 'future' : isOld() ? 'old' : 'new';
+  const isNew = () => layout() === 'new';
 
   if (heading) {
     const ref = mount(app, OperationsHeading, heading, {
-      tuiHeader: isOld() ? 'h5' : 'h6',
+      tuiHeader: isOld() || isNew() ? 'h5' : 'h6',
+      newLayout: isNew(),
       oldLayout: isOld(),
     });
 
     document.addEventListener('account-layout-change', () => {
-      ref.setInput('tuiHeader', isOld() ? 'h5' : 'h6');
+      ref.setInput('tuiHeader', isOld() || isNew() ? 'h5' : 'h6');
+      ref.setInput('newLayout', isNew());
       ref.setInput('oldLayout', isOld());
     });
   }
@@ -225,7 +285,8 @@ async function enhanceOperations(block: HTMLElement): Promise<void> {
   const search = block.querySelector('.home-operation-search');
 
   if (search) {
-    mount(app, OperationsSearch, search);
+    const ref = mount(app, OperationsSearch, search, {newLayout: isNew()});
+    document.addEventListener('account-layout-change', () => ref.setInput('newLayout', isNew()));
   }
 
   const empty = block.querySelector<HTMLElement>('.home-empty');
@@ -233,8 +294,10 @@ async function enhanceOperations(block: HTMLElement): Promise<void> {
   if (empty) {
     const ref = mount(app, OperationsEmptyState, empty, {
       message: empty.dataset['operationEmptyMessage'] ?? empty.textContent.trim(),
+      newLayout: isNew(),
     });
 
+    document.addEventListener('account-layout-change', () => ref.setInput('newLayout', isNew()));
     empty.addEventListener('operations-empty-message', event => {
       ref.setInput('message', (event as CustomEvent<string>).detail);
     });
@@ -261,11 +324,62 @@ async function enhanceOperations(block: HTMLElement): Promise<void> {
     }
   }
 
-  const layout = (): FeedLayout => block.dataset['operationFeedLayout'] === 'future' ? 'future' : isOld() ? 'old' : 'new';
   let activeLayout = layout();
   block.querySelectorAll(':scope > .home-day').forEach(day => day.remove());
   let feed = mountHomeFeed(app, block, activeLayout);
   block.dispatchEvent(new Event('operations-feed-change'));
+
+  const selectionHost = document.createElement('div');
+  selectionHost.hidden = true;
+  block.append(selectionHost);
+  const selectionBar = mount(app, OperationsSelectionBar, selectionHost);
+  const inputs = () => [...block.querySelectorAll<HTMLInputElement>('.operations-select-payment')];
+  const visibleInputs = () => inputs().filter(checkbox => !checkbox.closest('[hidden]'));
+
+  new MutationObserver(updateSelection).observe(block, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['hidden'],
+  });
+
+  function updateSelection(): void {
+    const totals = new Map<string, number>();
+    const visible = visibleInputs();
+    const selected = visible.filter(checkbox => checkbox.checked);
+    let signatureCount = 0;
+    for (const checkbox of selected) {
+      const row = checkbox.closest<HTMLElement>('.home-operation')!;
+      const operation = JSON.parse(row.dataset['showcaseOperation']!);
+      const currency = operation.details.currency;
+      if (row.dataset['operationState'] === 'signature') signatureCount++;
+      const kopecks = Math.round(Math.abs(Number(row.dataset['operationAmountValue'])) * 100);
+      totals.set(currency, (totals.get(currency) ?? 0) + kopecks);
+    }
+    selectionBar.setInput('count', selected.length);
+    selectionBar.setInput('signatureCount', signatureCount);
+    selectionBar.setInput('total', [...totals].map(([currency, kopecks]) =>
+      new Intl.NumberFormat('ru-RU', {style: 'currency', currency}).format(kopecks / 100)).join(' и '));
+  }
+
+  block.addEventListener('change', event => {
+    if (event.target instanceof HTMLInputElement && event.target.matches('.operations-select-payment')) updateSelection();
+  });
+  block.addEventListener('operations-feed-change', updateSelection);
+  selectionHost.addEventListener('operations-bulk-action', event => {
+    const action = (event as CustomEvent<string>).detail;
+    if (action === 'all' || action === 'clear') {
+      const candidates = action === 'all' ? visibleInputs() : inputs();
+      for (const checkbox of candidates) {
+        if (checkbox.checked !== (action === 'all')) checkbox.click();
+      }
+      return;
+    }
+    for (const checkbox of visibleInputs().filter(checkbox => checkbox.checked)) {
+      const row = checkbox.closest<HTMLElement>('.home-operation')!;
+      row.querySelector<HTMLButtonElement>(`[data-operation-action="${action}"]`)?.click();
+    }
+    updateSelection();
+  });
 
   const filters = block.querySelector('.operations-extra-filters');
   const firstDay = block.querySelector<HTMLElement>('.home-day[data-operation-date]');
@@ -278,6 +392,7 @@ async function enhanceOperations(block: HTMLElement): Promise<void> {
     const ref = mount(app, OperationFilters, filters, {
       initialMonth: TuiDay.jsonParse(firstDay.dataset['operationDate']),
       oldLayout: isOld(),
+      newLayout: isNew(),
       categories: feed.categories,
       availableAccounts: feed.accounts,
       availableCounterparties: feed.counterparties,
@@ -294,6 +409,7 @@ async function enhanceOperations(block: HTMLElement): Promise<void> {
       block.querySelectorAll(':scope > .home-day').forEach(day => day.remove());
       feed = mountHomeFeed(app, block, activeLayout);
       ref.setInput('oldLayout', isOld());
+      ref.setInput('newLayout', isNew());
       ref.setInput('categories', feed.categories);
       ref.setInput('availableAccounts', feed.accounts);
       ref.setInput('availableCounterparties', feed.counterparties);

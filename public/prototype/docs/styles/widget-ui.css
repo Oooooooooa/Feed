@@ -36,6 +36,120 @@
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) :is(.home-operation-tabs, .home-operation-search, .home-operation-filters, .home-analytics) { margin-inline: 8px; }
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded)
 .home-operations:not(.is-widget-minimized) {
+  padding-block-start: 24px;
+
+  > .home-pinned-toolbar > .home-card__header {
+    align-items: center;
+    min-block-size: 24px;
+    margin-block-end: 0;
+
+    > h2[tuiTitle] {
+      font-size: 20px;
+      line-height: 24px;
+    }
+
+    > [tuiAccessories] {
+      align-self: center;
+      align-items: center;
+      margin-block: 0;
+      padding-block: 0;
+    }
+  }
+
+  > .home-pinned-toolbar > .home-status-tabs,
+  > .home-operation-filters > :is(.home-segmented, .home-favorite) {
+    display: none;
+  }
+
+  /* The Taiga field draws its own focus ring on the textfield host. */
+  .home-operation-search input[tuiInput]:focus-visible {
+    outline: none;
+  }
+
+  > .home-operation-filters {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .operations-clearable-filter {
+    position: relative;
+    flex: none;
+  }
+
+  .operations-filter-clear-space {
+    inline-size: 16px;
+  }
+
+  .operations-clearable-filter > .operations-filter-clear {
+    position: absolute;
+    color: var(--tui-text-primary-on-dark);
+    inset-inline-end: 4px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+  }
+
+  .operations-selection-slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 40px;
+    block-size: 40px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .operations-selection-hitbox {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: auto;
+  }
+
+  .operations-payment-cell:is(:hover, :focus-within) .operations-selection-hitbox,
+  .operations-selection-slot:has(:checked) .operations-selection-hitbox {
+    opacity: 1;
+  }
+
+  .operations-payment-cell:is(:hover, :focus-within) .operations-selection-avatar {
+    filter: blur(.1875rem);
+    opacity: .5;
+  }
+
+  .operations-payment-cell:hover .operations-selection-avatar {
+    opacity: .15;
+  }
+
+  .operations-payment-cell:not(:hover) .operations-selection-slot:has(:checked) .operations-selection-avatar {
+    visibility: hidden;
+  }
+
+  @media (hover: none) {
+    .operations-selection-hitbox {
+      opacity: 1;
+    }
+
+    .operations-selection-avatar {
+      visibility: hidden;
+    }
+  }
+
+  .operations-payment-cell [tuiCellActions] > [data-operation-action="sign"] {
+    flex: none;
+  }
+
+  .operations-payment-cell > [tuiTitle] {
+    gap: 4px;
+  }
+
+  .operations-payment-cell [tuiSubtitle] {
+    font: var(--tui-typography-ui-s);
+  }
+
   /* Clip the card edges without creating a separate sticky scroll container. */
   overflow: clip;
 
@@ -292,13 +406,89 @@
   }
 
   .operations-day-totals > [data-amount-tone="positive"] {
+    color: var(--tui-text-positive);
+  }
+
+  &.operations-days-only .operations-day-totals > [data-amount-tone="positive"] {
     inline-size: calc(15ch - 8px);
     text-align: end;
-    color: var(--tui-text-positive);
   }
 }
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-operation { margin-top: 4px; padding: 8px; border-radius: 8px; }
 @media (hover: hover) {
   .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-card:not(.home-accounts, .new-credit-accounts, .new-future-credit, .home-operations):hover { filter: drop-shadow(0 6px 17px rgba(0,0,0,.12)); }
   .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] :is(.home-account, .new-credit-accounts .new-credit-account, .new-savings-callout, .new-future-credit .home-credit-offer):hover { background: rgba(36,74,127,.06); }
+}
+
+.operations-filter-popups .operations-calendar-picker {
+  display: flex;
+  align-items: stretch;
+  max-inline-size: 100%;
+}
+
+.operations-filter-popups .operations-calendar-picker__calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 8px;
+  border-inline-end: 1px solid var(--tui-border-normal);
+}
+
+.operations-filter-popups .operations-calendar-picker tui-calendar-spin tui-spin-button {
+  font-weight: 400;
+}
+
+.operations-filter-popups .operations-calendar-picker > tui-data-list {
+  flex: 1;
+  min-inline-size: max-content;
+}
+
+tui-action-bar.operations-selection-bar {
+  background: color-mix(in hsl, color-mix(in hsl, var(--tui-background-elevation-2) 76.5%, black) 85%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.operations-selection-bar .operations-selection-summary {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.operations-selection-bar .operations-selection-summary > span {
+  font-weight: 400;
+}
+
+.operations-selection-bar .operations-selection-summary button[tuiLink] {
+  text-indent: 0;
+  text-decoration: underline dashed;
+  text-underline-offset: .2em;
+}
+
+tui-action-bar.operations-selection-bar,
+tui-action-bar.operations-selection-bar button[data-tui-version] {
+  font-family: system-ui, sans-serif;
+  font-weight: 300 !important;
+  font-synthesis: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  tui-action-bar.operations-selection-bar.tui-enter {
+    animation: operations-selection-enter .5s cubic-bezier(.25, .46, .45, .94) both;
+  }
+
+  tui-action-bar.operations-selection-bar.tui-leave {
+    animation: operations-selection-exit .2s cubic-bezier(.55, .06, .68, .19) both;
+    pointer-events: none;
+  }
+}
+
+@keyframes operations-selection-enter {
+  from { transform: translateY(32px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes operations-selection-exit {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(32px); opacity: 0; }
 }
