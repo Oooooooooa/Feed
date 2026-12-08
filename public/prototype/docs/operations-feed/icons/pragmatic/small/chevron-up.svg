@@ -1,0 +1,16 @@
+<svg
+  viewBox="0 0 16 16"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  preserveAspectRatio="xMidYMid meet"
+  style="max-height: 16px"
+  height="16px"
+  width="16px"
+>
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M8 4L14 9.84218L12.5766 11.1844L8 6.68436L3.42335 11.1844L2 9.84218L8 4Z"
+    fill="black"
+  ></path>
+</svg>

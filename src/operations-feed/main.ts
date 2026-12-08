@@ -1,16 +1,22 @@
-import {ApplicationRef, ChangeDetectionStrategy, Component, ElementRef, Type, createComponent, inject, input, linkedSignal} from '@angular/core';
+import {NgTemplateOutlet} from '@angular/common';
+import {ApplicationRef, ChangeDetectionStrategy, Component, ElementRef, Signal, Type, computed, createComponent, inject, input, linkedSignal, signal, type WritableSignal} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {createApplication} from '@angular/platform-browser';
-import {TuiDay} from '@taiga-ui/cdk';
-import {TuiButton, TuiIconPipe, TuiInput, TuiLink, TuiPopup, TuiPopups, TuiTitle, tuiAssetsPathProvider} from '@taiga-ui/core';
+import {TuiTable} from '@taiga-ui/addon-table';
+import {TuiDay, TuiResizable, TuiResizer} from '@taiga-ui/cdk';
+import {TuiButton, TuiDropdown, TuiIconPipe, TuiInput, TuiLink, TuiLoader, TuiPopup, TuiPopups, TuiScrollbar, TuiTitle, tuiAssetsPathProvider} from '@taiga-ui/core';
 import {provideEventPlugins} from '@taiga-ui/event-plugins';
 import {TUI_DEFAULT_LANGUAGE, TUI_RUSSIAN_LANGUAGE} from '@taiga-ui/i18n';
-import {TuiActionBar, TuiBadge, TuiBadgeNotification, TuiSegmented, tuiBadgeOptionsProvider} from '@taiga-ui/kit';
+import {TuiActionBar, TuiBadge, TuiBadgeNotification, TuiChip, TuiFade, TuiSegmented, tuiBadgeOptionsProvider} from '@taiga-ui/kit';
 import {TuiBlockStatus, TuiHeader} from '@taiga-ui/layout';
-import {OperationFilters} from './filters';
-import {createHomeFeed, type FeedLayout} from './home-feed';
-import {ShowcaseOperationCell, operationAvatarAssets} from './operation-cell';
-import {showcaseOperationDetails} from './showcase-details';
+import {OperationFilters, paymentCreationMethods, type PaymentFilterRow, type PaymentQuickFilter} from './filters';
+import {shortPaymentCreatorName} from './creator-picker';
+import {createHomeFeed, samplePaymentPurpose, type FeedLayout} from './home-feed';
+import {homePaymentType} from './payment-types';
+import {PaymentColumnSettings, type PaymentColumn, type PaymentColumnLayout, type PaymentColumnWidths, type PaymentSortField} from './payment-columns';
+import {createPaymentTablePreferences, type PaymentTablePreferences} from './payment-table-preferences';
+import {ShowcaseOperationCell, operationAvatarAssets, type PaymentTableRow} from './operation-cell';
+import {hash, showcaseOperationDetails} from './showcase-details';
 
 const sections = [
   {id: 'operations', label: 'Операции'},
@@ -20,8 +26,31 @@ const sections = [
 
 type OperationSection = typeof sections[number]['id'];
 
+const paymentEmployees = [
+  'Иванов Павел Константинович', 'Смирнова Анна Викторовна', 'Кузнецов Дмитрий Николаевич',
+  'Попова Елена Андреевна', 'Васильев Илья Михайлович', 'Соколова Мария Сергеевна',
+  'Михайлов Алексей Владимирович', 'Новикова Ольга Петровна', 'Фёдоров Николай Алексеевич',
+  'Морозова Татьяна Игоревна', 'Волков Роман Сергеевич', 'Алексеева Ирина Дмитриевна',
+  'Лебедев Виктор Геннадьевич', 'Семёнова Наталья Константиновна', 'Егоров Михаил Юрьевич',
+  'Павлова Екатерина Романовна', 'Козлов Григорий Валерьевич', 'Степанова Вера Олеговна',
+  'Николаев Олег Евгеньевич', 'Орлова Ксения Львовна',
+];
+
+const paymentStatusAppearances = {
+  completed: 'positive',
+  signature: 'warning',
+  queued: 'warning',
+  rejected: 'negative',
+  draft: 'neutral',
+} as const;
+
+const paymentTypeLabels: Partial<Record<string, string>> = {
+  'Переводы между своими счетами в Т-Бизнесе': 'Перевод',
+  'Кредиты': 'Кредит',
+};
+
 @Component({
-  imports: [TuiLink, TuiTitle],
+  imports: [TuiBadge, TuiLink, TuiTitle, PaymentColumnSettings],
   hostDirectives: [{directive: TuiHeader, inputs: ['tuiHeader']}],
   template: `
     <h2 tuiTitle>
@@ -33,13 +62,21 @@ type OperationSection = typeof sections[number]['id'];
               (click)="selectSection(section.id)">{{ section.label }}</button>
           }
         </span>
+      } @else if (paymentsPage()) {
+        <span class="payments-heading-sections operations-medium-text">
+          <span>Платежи <span tuiBadge size="l" appearance="neutral">1&nbsp;837</span></span>
+          <span class="payments-heading-registers">Реестры <span tuiBadge size="l" appearance="neutral">36</span></span>
+        </span>
       } @else {
         <span class="operations-medium-text">{{ newLayout() ? 'Платежи' : 'Платежи и операции' }}</span>
       }
     </h2>
-    @if (!oldLayout()) {
+    @if (paymentsPage() && columnLayout(); as layout) {
+      <payment-column-settings [layout]="layout" />
+    }
+    @if (!oldLayout() && !paymentsPage()) {
       <div tuiAccessories>
-        <a tuiLink href="#payments" (click)="openPayments($event)">{{ newLayout() ? 'Раскрыть' : 'К платежам' }}</a>
+        <a tuiLink href="#payments" (click)="openPayments($event)">{{ newLayout() ? 'Все' : 'К платежам' }}</a>
       </div>
     }
   `,
@@ -50,6 +87,8 @@ class OperationsHeading {
 
   readonly oldLayout = input(false);
   readonly newLayout = input(false);
+  readonly paymentsPage = input(false);
+  readonly columnLayout = input<WritableSignal<PaymentColumnLayout>>();
   protected readonly sections = sections;
   protected readonly activeSection = linkedSignal<boolean, OperationSection>({
     source: this.oldLayout,
@@ -131,7 +170,7 @@ class OperationsEmptyState {
         <button type="button" tuiLink (click)="run('all')">Выбрать все</button>
       </span>
       @if (signatureCount()) {
-        <button type="button" tuiButton size="m" appearance="primary" iconStart="@tui.pragmatic.medium.pen" (click)="run('sign')">
+        <button type="button" tuiButton size="m" appearance="primary" iconStart="@tui.pragmatic.medium.signature" (click)="run('sign')">
           Подписать {{ signatureCount() }}
         </button>
       }
@@ -191,12 +230,169 @@ function mount<T>(
   return ref;
 }
 
-function mountHomeFeed(app: ApplicationRef, block: HTMLElement, layout: FeedLayout) {
+@Component({
+  imports: [TuiBadge, TuiChip],
+  host: {role: 'group', 'aria-label': 'Быстрые фильтры платежей'},
+  template: `
+    @if (filters()(); as controls) {
+      @for (option of options; track option.id) {
+        @let active = controls.activeQuickFilter() === option.id;
+        <button type="button" tuiChip size="s" [appearance]="active ? 'accent' : 'secondary-grayscale'"
+          [attr.aria-pressed]="active" (click)="controls.toggleQuickFilter(option.id)">
+          {{ option.label }}
+          <span tuiBadge size="s" appearance="neutral" [attr.tuiTheme]="active ? 'dark' : null">
+            {{ controls.quickFilterCounts()[option.id] }}
+          </span>
+        </button>
+      }
+      @if (controls.hasCustomFilter()) {
+        @let active = controls.activeQuickFilter() === 'custom';
+        <button type="button" tuiChip size="s" [appearance]="active ? 'accent' : 'secondary-grayscale'"
+          [attr.aria-pressed]="active" (click)="controls.toggleCustomFilter()">
+          Какой-то свой вид
+          <span tuiBadge size="s" appearance="neutral" [attr.tuiTheme]="active ? 'dark' : null">
+            {{ controls.customFilterCount() }}
+          </span>
+        </button>
+      }
+      @if (controls.canSaveCustomFilter()) {
+        <button type="button" tuiChip size="s" appearance="secondary-grayscale" iconStart="@tui.pragmatic.small.plus"
+          (click)="controls.saveCustomFilter()">Добавить</button>
+      }
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class PaymentsQuickFilters {
+  readonly filters = input.required<Signal<OperationFilters | null>>();
+  protected readonly options: readonly {id: PaymentQuickFilter; label: string}[] = [
+    {id: 'signature', label: 'На подпись'},
+    {id: 'completedWeek', label: 'Исполненные за неделю'},
+  ];
+}
+
+type PaymentSort = {field: PaymentSortField; direction: 'descending' | 'ascending'};
+
+@Component({
+  imports: [NgTemplateOutlet, TuiBadge, TuiButton, TuiChip, TuiDropdown, TuiFade, TuiResizable, TuiResizer, TuiTable],
+  host: {'(toggle)': 'pinned.set($event.newState === "open")'},
+  template: `
+    <div class="payments-table-head-scroll">
+      <table tuiTable aria-label="Столбцы платежей" [style.min-width.px]="minTableWidth()">
+        <thead>
+          <tr>
+            @for (column of columns(); track column.id) {
+              @let order = sort()();
+              @let direction = column.sort && order?.field === column.sort ? order?.direction : null;
+              @let width = widths()()[column.id];
+              <th tuiTh scope="col" [attr.aria-sort]="column.sort ? direction ?? 'none' : null"
+                [minWidth]="width ?? column.min" [attr.data-payment-column]="column.id">
+                <span tuiResizable class="payments-column-resize-origin" aria-hidden="true">
+                  <span class="payments-column-resize" [tuiResizer]="[1, 0]"
+                    (pointerdown)="beginResize()" (tuiSizeChange)="resizeColumn(column, $event[0])"></span>
+                </span>
+                <div class="payments-column-controls">
+                  @let controls = filters()();
+                  @if (controls && column.menu; as menu) {
+                    @let count = controls.headerFilterCount(menu);
+                    <div class="payments-column-filter-layout" [tuiDropdown]="menuTemplate" [tuiDropdownMaxHeight]="menu === 'typeMenu' ? 900 : menu === 'creatorMenu' ? 520 : 400"
+                      [tuiDropdownOpen]="controls.headerMenu() === menu"
+                      (tuiDropdownOpenChange)="controls.setHeaderMenu(menu, $event)">
+                      <div class="payments-column-filter-chip">
+                        <button #tuiDropdownHost type="button" class="payments-column-filter"
+                          [attr.aria-expanded]="controls.headerMenu() === menu"
+                          [attr.aria-description]="count === null ? null : 'Выбрано значений: ' + count"
+                          [attr.aria-haspopup]="column.popup">
+                          <span tuiChip size="s" class="tui-interactive" iconStart="@tui.pragmatic.small.filter"
+                            [appearance]="count !== null ? 'accent' : pinned() ? 'flat-grayscale' : 'secondary-grayscale'">
+                            <span class="payments-column-filter-name" tuiFade>{{ column.title }}</span>
+                            @if (count !== null) {
+                              <span tuiBadge tuiTheme="dark" size="s" appearance="neutral" aria-hidden="true">{{ count > 99 ? '99+' : count }}</span>
+                              <span class="operations-filter-clear-space" aria-hidden="true"></span>
+                            }
+                          </span>
+                        </button>
+                        @if (count !== null) {
+                          <button type="button" tuiIconButton tuiTheme="dark" size="xs" appearance="" iconStart="@tui.x"
+                            class="payments-column-filter-clear"
+                            [attr.aria-label]="'Сбросить фильтр «' + column.title + '»'"
+                            (click)="controls.resetHeaderFilter(menu); tuiDropdownHost.focus()">
+                            Сбросить фильтр «{{ column.title }}»
+                          </button>
+                        }
+                      </div>
+                      <ng-template #menuTemplate>
+                        <ng-container *ngTemplateOutlet="controls[menu]() ?? null; context: {trigger: tuiDropdownHost}" />
+                      </ng-template>
+                    </div>
+                  } @else {
+                    <div class="payments-column-filter-layout">
+                      <span class="payments-column-label" tuiFade>{{ column.title }}</span>
+                    </div>
+                  }
+                  @if (column.sort; as field) {
+                    <button #sortButton type="button" tuiIconButton size="xs" appearance="flat-grayscale"
+                      class="payments-column-sort" [class.is-sorted]="direction"
+                      [iconStart]="direction === 'descending' ? '@tui.pragmatic.small.sort-up' :
+                        direction === 'ascending' ? '@tui.pragmatic.small.sort-down' : '@tui.pragmatic.small.sort-chevrons'"
+                      [attr.title]="column.sortLabel"
+                      (click)="sortBy()(field); sortButton.focus({preventScroll: true})">
+                      {{ column.sortLabel }}
+                    </button>
+                  }
+                </div>
+              </th>
+            }
+          </tr>
+        </thead>
+      </table>
+    </div>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class PaymentsTableHeader {
+  readonly filters = input.required<Signal<OperationFilters | null>>();
+  readonly sort = input.required<Signal<PaymentSort | null>>();
+  readonly sortBy = input.required<(field: PaymentSortField) => void>();
+  readonly columnLayout = input.required<Signal<PaymentColumnLayout>>();
+  readonly widths = input.required<WritableSignal<PaymentColumnWidths>>();
+  protected readonly pinned = signal(false);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private initialWidths: PaymentColumnWidths = {};
+  protected readonly columns = computed(() => {
+    const {order, visible} = this.columnLayout()();
+    return order.filter(column => visible.has(column.id));
+  });
+  protected readonly minTableWidth = computed(() => {
+    const widths = this.widths()();
+    return this.columns().reduce((sum, column) => sum + (widths[column.id] ?? column.min), 0);
+  });
+
+  protected beginResize(): void {
+    const cells = this.host.nativeElement.querySelectorAll('th');
+    this.initialWidths = {...this.widths()()};
+    this.columns().forEach((column, index) => {
+      this.initialWidths[column.id] = cells[index].getBoundingClientRect().width;
+    });
+  }
+
+  protected resizeColumn({id, min}: PaymentColumn, requestedDelta: number): void {
+    const initialWidth = this.initialWidths[id] ?? min;
+    const width = Math.max(initialWidth + requestedDelta, min);
+    this.widths().set({...this.initialWidths, [id]: width});
+  }
+}
+
+type MountedPaymentRow = PaymentFilterRow & {row: HTMLElement; scrollViewport: HTMLElement; setTable: (active: boolean) => void};
+
+function mountHomeFeed(app: ApplicationRef, block: HTMLElement, layout: FeedLayout,
+  filters: Signal<OperationFilters | null>, preferences: PaymentTablePreferences) {
   const empty = block.querySelector('.home-empty')!;
   const views: {destroy(): void}[] = [];
-  const accounts = new Set<string>();
+  const accounts = new Map<string, string>();
   const counterparties = new Set<string>();
   const categories = new Set<string>();
+  const paymentRows: MountedPaymentRow[] = [];
 
   for (const day of createHomeFeed(layout)) {
     const group = document.createElement('section');
@@ -214,27 +410,37 @@ function mountHomeFeed(app: ApplicationRef, block: HTMLElement, layout: FeedLayo
         accountKey: entry.cell.account ?? 'Рублевый основной',
         avatarBase: operationAvatarAssets,
       });
+      if (operation && layout === 'new') {
+        operation.purpose = samplePaymentPurpose(operation, hash(entry.key));
+      }
       return operation ? [{entry, operation}] : [];
     }).sort((a, b) => b.operation.details.dateTime.localeCompare(a.operation.details.dateTime));
 
     for (const {entry, operation} of entries) {
       const row = document.createElement('article');
+      const direction = operation.incoming ? 'income' : 'expense';
+      const amountValue = operation.amount.replace(/[^\d,.]/g, '').replace(',', '.');
       row.className = 'home-operation';
       row.setAttribute('showcaseOperationCell', '');
       Object.assign(row.dataset, {
         showcaseOperation: JSON.stringify(operation),
+        operationDate: day.date,
         operationState: entry.status,
-        operationKind: operation.incoming ? 'income' : 'expense',
+        operationKind: direction,
         operationCategory: operation.category,
         operationAccountNumber: operation.details.accountNumber,
+        operationAccountName: operation.account,
         operationCounterparty: operation.title,
         operationDocument: operation.details.document,
-        operationAmountValue: operation.amount.replace(/[^\d,.]/g, '').replace(',', '.'),
+        operationAmountValue: amountValue,
+        operationAmount: operation.amount,
         operationFavorite: String(entry.favorite),
       });
       group.append(row);
-      views.push(mount(app, ShowcaseOperationCell, row, {
+      const view = mount(app, ShowcaseOperationCell, row, {
         data: entry.cell,
+        columnLayout: preferences.layout,
+        actionSize: 's',
         presentation: layout === 'new' ? {
           purpose: operation.purpose,
           category: operation.category,
@@ -242,16 +448,268 @@ function mountHomeFeed(app: ApplicationRef, block: HTMLElement, layout: FeedLayo
           requiresSignature: entry.status === 'signature',
           account: operation.account,
         } : null,
-      }));
-      accounts.add(operation.details.accountNumber);
-      counterparties.add(operation.title);
+      });
+      views.push(view);
+
+      if (layout === 'new') {
+        const paymentType = homePaymentType(operation.category, operation.details.currency);
+        row.dataset['operationPaymentType'] = paymentType;
+        const {accountNumber, dateTime, party} = operation.details;
+        const inn = party?.fields.find(item => item.label === 'ИНН')?.value;
+        const counterpartyAccount = party?.fields.find(item => item.label === 'Счёт')?.value;
+        const counterpartyDetails = [inn && `ИНН: ${inn}`, counterpartyAccount && `Счет ${counterpartyAccount}`]
+          .filter(Boolean).join('  •  ');
+        const paymentHash = hash(entry.key);
+        const creator = paymentEmployees[paymentHash % paymentEmployees.length];
+        const creationMethod = paymentCreationMethods[paymentHash % paymentCreationMethods.length];
+        const table: PaymentTableRow = {
+          company: party?.extra.find(item => item.label === 'Контрагент')?.value ?? operation.title,
+          counterpartyDetails,
+          accountNumber,
+          documentNumber: operation.details.document,
+          type: paymentTypeLabels[operation.category] ?? operation.category,
+          employee: shortPaymentCreatorName(creator),
+          creationMethod,
+          signatureProgress: entry.status === 'signature' ? '3 из 12' : null,
+          dateTime: dateTime.replace(' • ', ' в '),
+          statusAppearance: paymentStatusAppearances[entry.status],
+        };
+        row.dataset['paymentType'] = table.type;
+        row.dataset['paymentPurpose'] = operation.purpose;
+        row.dataset['paymentCompany'] = table.company;
+        row.dataset['paymentCreator'] = creator;
+        row.dataset['paymentCreationMethod'] = creationMethod;
+        paymentRows.push({
+          row,
+          scrollViewport: row.querySelector<HTMLElement>('.payments-table-row-scroll')!,
+          date: day.date,
+          status: entry.status,
+          direction,
+          account: table.accountNumber,
+          counterparty: table.company,
+          creator,
+          creationMethod,
+          category: table.type,
+          paymentType,
+          purpose: operation.purpose,
+          amount: Number(amountValue),
+          setTable: active => view.setInput('table', active ? table : null),
+        });
+      }
+
+      accounts.set(operation.details.accountNumber, operation.account);
+      if (layout !== 'new' || (operation.category === 'Контрагенты' && !entry.cell.counterpartyNameMissing)) {
+        counterparties.add(operation.title);
+      }
       categories.add(operation.category);
     }
 
     empty.before(group);
   }
 
-  return {views, accounts: [...accounts].sort(), counterparties: [...counterparties].sort(), categories: [...categories].sort()};
+  const showPaymentRows = paymentRows.length ? mountPaymentsTable(app, block, paymentRows, views, filters, preferences) : undefined;
+  return {
+    views,
+    showPaymentRows,
+    paymentRows,
+    accounts: [...accounts.keys()].sort(),
+    accountOptions: [...accounts].map(([number, name]) => ({number, name})),
+    counterparties: [...counterparties].sort(),
+    categories: [...categories].sort(),
+  };
+}
+
+function mountPaymentsTable(
+  app: ApplicationRef,
+  block: HTMLElement,
+  paymentRows: MountedPaymentRow[],
+  views: {destroy(): void}[],
+  filters: Signal<OperationFilters | null>,
+  preferences: PaymentTablePreferences,
+): (active: boolean) => void {
+  const sort = signal<PaymentSort | null>(null);
+  const dayGroups = [...block.querySelectorAll<HTMLElement>(':scope > .home-day')].map(element => ({
+    element,
+    rows: [...element.querySelectorAll(':scope > .home-operation')],
+  }));
+  const sortedGroup = document.createElement('section');
+  sortedGroup.className = 'home-day payments-sorted-rows';
+  const header = document.createElement('div');
+  header.className = 'payments-table-head';
+  const headerSlot = document.createElement('div');
+  headerSlot.className = 'payments-table-head-slot';
+  headerSlot.hidden = true;
+  headerSlot.append(header);
+  paymentRows[0].row.closest('.home-day')!.before(headerSlot);
+  const headerView = mount(app, PaymentsTableHeader, header, {
+    filters, sort, sortBy, columnLayout: preferences.layout, widths: preferences.widths,
+  });
+  views.push(headerView);
+
+  const headerScroll = header.querySelector<HTMLElement>('.payments-table-head-scroll')!;
+  const headerRow = header.querySelector<HTMLTableRowElement>('thead tr')!;
+  const empty = block.querySelector('.home-empty')!;
+  const scrollbarDock = document.createElement('div');
+  scrollbarDock.className = 'payments-table-scrollbar-dock';
+  scrollbarDock.hidden = true;
+  const scrollbar = document.createElement('tui-scrollbar');
+  scrollbar.className = 'payments-table-scrollbar';
+  scrollbar.tabIndex = 0;
+  scrollbar.setAttribute('role', 'region');
+  scrollbar.setAttribute('aria-label', 'Горизонтальная прокрутка таблицы платежей');
+  const scrollbarTrack = document.createElement('div');
+  scrollbarTrack.className = 'payments-table-scrollbar-track';
+  scrollbarTrack.setAttribute('aria-hidden', 'true');
+  scrollbarDock.append(scrollbar);
+  document.body.append(scrollbarDock);
+  const scrollbarView = mount(app, TuiScrollbar, scrollbar, {}, [scrollbarTrack]);
+
+  let active = false;
+  let scrollLeft = 0;
+
+  function syncColumnWidths(): void {
+    const widths = [...headerRow.cells].map(column => column.getBoundingClientRect().width);
+    if (widths.length && widths.every(width => width > 0)) {
+      block.style.setProperty('--payments-table-columns', widths.map(width => `${width}px`).join(' '));
+    }
+    updateScrollbar();
+  }
+  const resizeColumns = new ResizeObserver(syncColumnWidths);
+  function observeColumns(): void {
+    resizeColumns.disconnect();
+    resizeColumns.observe(headerScroll);
+    [...headerRow.cells].forEach(column => resizeColumns.observe(column));
+    syncColumnWidths();
+  }
+  const changedColumns = new MutationObserver(observeColumns);
+  changedColumns.observe(headerRow, {childList: true});
+  const resizeHeader = new ResizeObserver(() => {
+    const height = header.getBoundingClientRect().height;
+    if (height > 0) {
+      block.style.setProperty('--payments-table-head-height', `${height}px`);
+      block.dispatchEvent(new Event('operations-table-header-resize'));
+    }
+  });
+  resizeHeader.observe(header);
+  observeColumns();
+
+  function syncScrollPosition(nextScrollLeft = scrollLeft): void {
+    headerScroll.scrollLeft = nextScrollLeft;
+    scrollLeft = headerScroll.scrollLeft;
+    if (!scrollbarDock.hidden && scrollbar.scrollLeft !== scrollLeft) scrollbar.scrollLeft = scrollLeft;
+    for (const {row, scrollViewport} of paymentRows) {
+      if (!row.hidden && scrollViewport.scrollLeft !== scrollLeft) scrollViewport.scrollLeft = scrollLeft;
+    }
+  }
+
+  function updateScrollbar(): void {
+    const overflow = headerScroll.scrollWidth - headerScroll.clientWidth;
+    scrollbarDock.hidden = !active || overflow <= 0;
+    block.classList.toggle('payments-table-pin-last', !scrollbarDock.hidden && headerRow.cells.length <= 4);
+    if (!scrollbarDock.hidden) {
+      const {left, width} = headerSlot.getBoundingClientRect();
+      scrollbarDock.style.left = `${left}px`;
+      scrollbarDock.style.inlineSize = `${width}px`;
+      scrollbarTrack.style.inlineSize = `${scrollbar.clientWidth + overflow}px`;
+    }
+    if (active) syncScrollPosition();
+  }
+
+  function onTableScroll(event: Event): void {
+    const target = event.target;
+    if (!active || !(target instanceof HTMLElement) || target.scrollLeft === scrollLeft) return;
+    if (target === scrollbar || target === headerScroll ||
+      target.matches('.payments-table-row:not([hidden]) > .payments-table-row-scroll')) {
+      syncScrollPosition(target.scrollLeft);
+    }
+  }
+
+  function onTableWheel(event: WheelEvent): void {
+    const {target, deltaMode, deltaX, deltaY} = event;
+    if (!active || scrollbarDock.hidden || event.defaultPrevented || !event.cancelable || event.ctrlKey ||
+      Math.abs(deltaX) <= Math.abs(deltaY) || !(target instanceof Element)) return;
+    if (target.closest('.payments-table-row-scroll')) return;
+    if (!header.contains(target) && !target.closest('.payments-table-row:not([hidden])')) return;
+
+    // The row controls sit outside the scrolling columns so their position stays fixed.
+    const unit = deltaMode === WheelEvent.DOM_DELTA_PAGE ? headerScroll.clientWidth
+      : deltaMode === WheelEvent.DOM_DELTA_LINE ? parseFloat(getComputedStyle(header).lineHeight) || 16 : 1;
+    event.preventDefault();
+    syncScrollPosition(scrollLeft + deltaX * unit);
+  }
+
+  function placeHeader(): void {
+    if (headerSlot.hidden === active) headerSlot.hidden = !active;
+    if (!active) {
+      updateScrollbar();
+      return;
+    }
+
+    const anchor = block.querySelector(':scope > .home-day:not([hidden])') ?? empty;
+    if (anchor.previousElementSibling !== headerSlot) anchor.before(headerSlot);
+    updateScrollbar();
+  }
+
+  function applySort(order: PaymentSort | null): void {
+    const ascending = order?.direction === 'ascending';
+    if (order?.field === 'amount') {
+      const signedAmount = (payment: PaymentFilterRow) => payment.direction === 'expense' ? -payment.amount : payment.amount;
+      const orderedRows = [...paymentRows].sort((a, b) =>
+        ascending ? signedAmount(a) - signedAmount(b) : signedAmount(b) - signedAmount(a)
+      );
+      sortedGroup.append(...orderedRows.map(payment => payment.row));
+      dayGroups.forEach(({element}) => element.remove());
+      empty.before(sortedGroup);
+    } else {
+      const groups = ascending ? [...dayGroups].reverse() : dayGroups;
+      for (const {element, rows} of groups) {
+        element.append(...(ascending ? [...rows].reverse() : rows));
+        empty.before(element);
+      }
+      sortedGroup.remove();
+    }
+    block.dispatchEvent(new Event('operations-feed-change'));
+    placeHeader();
+  }
+
+  function sortBy(field: PaymentSortField): void {
+    const current = sort();
+    if (current?.field !== field) sort.set({field, direction: 'descending'});
+    else sort.set(current.direction === 'descending' ? {field, direction: 'ascending'} : null);
+    applySort(sort());
+  }
+
+  const resultsObserver = new MutationObserver(placeHeader);
+  resultsObserver.observe(block, {subtree: true, attributes: true, attributeFilter: ['hidden']});
+  block.addEventListener('scroll', onTableScroll, {capture: true, passive: true});
+  block.addEventListener('wheel', onTableWheel, {passive: false});
+  scrollbar.addEventListener('scroll', onTableScroll, {passive: true});
+  window.addEventListener('resize', updateScrollbar);
+  headerView.onDestroy(() => {
+    resizeColumns.disconnect();
+    changedColumns.disconnect();
+    resizeHeader.disconnect();
+    resultsObserver.disconnect();
+    block.removeEventListener('scroll', onTableScroll, true);
+    block.removeEventListener('wheel', onTableWheel);
+    scrollbar.removeEventListener('scroll', onTableScroll);
+    window.removeEventListener('resize', updateScrollbar);
+    scrollbarView.destroy();
+    scrollbarDock.remove();
+    block.style.removeProperty('--payments-table-columns');
+    block.style.removeProperty('--payments-table-head-height');
+    block.classList.remove('payments-table-pin-last');
+    headerSlot.remove();
+  });
+
+  return nextActive => {
+    if (nextActive === active) return;
+    active = nextActive;
+    if (!active) filters()?.headerMenu.set(null);
+    for (const {setTable} of paymentRows) setTable(active);
+    if (sort()) applySort(active ? sort() : null);
+    else placeHeader();
+  };
 }
 
 async function enhanceOperations(block: HTMLElement): Promise<void> {
@@ -262,23 +720,33 @@ async function enhanceOperations(block: HTMLElement): Promise<void> {
       {provide: TUI_DEFAULT_LANGUAGE, useValue: TUI_RUSSIAN_LANGUAGE},
     ],
   });
+  const loader = document.querySelector('.prototype-loading tui-loader');
+  if (loader) {
+    const loaderView = mount(app, TuiLoader, loader, {size: 'l', loading: true});
+    window.addEventListener('load', () => loaderView.destroy(), {once: true});
+  }
   const heading = block.querySelector('header.home-card__header');
-  const dashboard = block.closest<HTMLElement>('.home-dashboard');
+  const dashboard = document.querySelector<HTMLElement>('[data-home-content]');
   const isOld = () => dashboard?.dataset['accountLayout'] === 'old';
   const layout = (): FeedLayout => block.dataset['operationFeedLayout'] === 'future' ? 'future' : isOld() ? 'old' : 'new';
   const isNew = () => layout() === 'new';
+  const userId = block.closest<HTMLElement>('[data-user-id]')?.dataset['userId']?.trim() || 'demo';
+  const preferences = createPaymentTablePreferences(userId, app.injector);
 
-  if (heading) {
-    const ref = mount(app, OperationsHeading, heading, {
+  const headingView = heading
+    ? mount(app, OperationsHeading, heading, {
       tuiHeader: isOld() || isNew() ? 'h5' : 'h6',
       newLayout: isNew(),
       oldLayout: isOld(),
-    });
+      columnLayout: preferences.layout,
+    })
+    : null;
 
+  if (headingView) {
     document.addEventListener('account-layout-change', () => {
-      ref.setInput('tuiHeader', isOld() || isNew() ? 'h5' : 'h6');
-      ref.setInput('newLayout', isNew());
-      ref.setInput('oldLayout', isOld());
+      headingView.setInput('tuiHeader', isOld() || isNew() ? 'h5' : 'h6');
+      headingView.setInput('newLayout', isNew());
+      headingView.setInput('oldLayout', isOld());
     });
   }
 
@@ -325,8 +793,30 @@ async function enhanceOperations(block: HTMLElement): Promise<void> {
   }
 
   let activeLayout = layout();
+  const filterControls = signal<OperationFilters | null>(null);
+  // «Создание вью»: готовые и пользовательские наборы фильтров в чипах.
+  const paymentsViewsEnabled = false;
+  const monthSummary = paymentsViewsEnabled ? block.querySelector('.operations-month-summary') : null;
+  const quickFilters = monthSummary ? document.createElement('div') : null;
+  if (monthSummary && quickFilters) {
+    quickFilters.className = 'payments-quick-filters';
+    quickFilters.hidden = true;
+    monthSummary.before(quickFilters);
+    mount(app, PaymentsQuickFilters, quickFilters, {filters: filterControls});
+  }
   block.querySelectorAll(':scope > .home-day').forEach(day => day.remove());
-  let feed = mountHomeFeed(app, block, activeLayout);
+  let feed = mountHomeFeed(app, block, activeLayout, filterControls, preferences);
+  const paymentsContent = document.querySelector('.payments-content');
+  const syncPaymentRow = () => {
+    const active = block.parentElement === paymentsContent;
+    headingView?.setInput('paymentsPage', active);
+    if (quickFilters) quickFilters.hidden = !active;
+    feed.showPaymentRows?.(active);
+  };
+  if (paymentsContent) {
+    new MutationObserver(syncPaymentRow).observe(paymentsContent, {childList: true});
+    syncPaymentRow();
+  }
   block.dispatchEvent(new Event('operations-feed-change'));
 
   const selectionHost = document.createElement('div');
@@ -384,19 +874,42 @@ async function enhanceOperations(block: HTMLElement): Promise<void> {
   const filters = block.querySelector('.operations-extra-filters');
   const firstDay = block.querySelector<HTMLElement>('.home-day[data-operation-date]');
 
-  if (filters && firstDay?.dataset['operationDate']) {
+  if (firstDay?.dataset['operationDate']) {
     const popups = document.createElement('tui-popups');
     popups.className = 'operations-filter-popups';
     document.body.append(popups);
     mount(app, TuiPopups, popups);
-    const ref = mount(app, OperationFilters, filters, {
+    const filterInputs = {
       initialMonth: TuiDay.jsonParse(firstDay.dataset['operationDate']),
       oldLayout: isOld(),
       newLayout: isNew(),
       categories: feed.categories,
       availableAccounts: feed.accounts,
       availableCounterparties: feed.counterparties,
-    });
+    };
+    const ref = filters ? mount(app, OperationFilters, filters, {
+      ...filterInputs, accountOptions: feed.accountOptions, paymentRows: feed.paymentRows,
+    }) : null;
+    let tableRef: typeof ref = null;
+
+    function updateTableFilters(): void {
+      if (!isNew()) return;
+      if (!tableRef) {
+        const host = document.createElement('div');
+        host.hidden = true;
+        block.append(host);
+        tableRef = mount(app, OperationFilters, host, {...filterInputs, newLayout: true, oldLayout: false, tableOnly: true});
+        filterControls.set(tableRef.instance);
+        tableRef.instance.tablePreferencesChange.subscribe(filters => preferences.filters.set(filters));
+        tableRef.instance.restoreTableFilters(preferences.filters());
+      }
+      tableRef.setInput('availableAccounts', feed.accounts);
+      tableRef.setInput('accountOptions', feed.accountOptions);
+      tableRef.setInput('availableCounterparties', [...new Set(feed.paymentRows.map(row => row.counterparty))].sort());
+      tableRef.setInput('paymentRows', feed.paymentRows);
+    }
+
+    updateTableFilters();
 
     document.addEventListener('account-layout-change', () => {
       const nextLayout = layout();
@@ -407,19 +920,24 @@ async function enhanceOperations(block: HTMLElement): Promise<void> {
       activeLayout = nextLayout;
       feed.views.forEach(view => view.destroy());
       block.querySelectorAll(':scope > .home-day').forEach(day => day.remove());
-      feed = mountHomeFeed(app, block, activeLayout);
-      ref.setInput('oldLayout', isOld());
-      ref.setInput('newLayout', isNew());
-      ref.setInput('categories', feed.categories);
-      ref.setInput('availableAccounts', feed.accounts);
-      ref.setInput('availableCounterparties', feed.counterparties);
+      tableRef?.instance.headerMenu.set(null);
+      feed = mountHomeFeed(app, block, activeLayout, filterControls, preferences);
+      syncPaymentRow();
+      ref?.setInput('oldLayout', isOld());
+      ref?.setInput('newLayout', isNew());
+      ref?.setInput('categories', feed.categories);
+      ref?.setInput('availableAccounts', feed.accounts);
+      ref?.setInput('accountOptions', feed.accountOptions);
+      ref?.setInput('availableCounterparties', feed.counterparties);
+      ref?.setInput('paymentRows', feed.paymentRows);
+      updateTableFilters();
       block.dispatchEvent(new Event('operations-feed-change'));
     });
   }
 
 }
 
-const block = document.querySelector<HTMLElement>('.home-dashboard .home-operations');
+const block = document.querySelector<HTMLElement>('.home-dashboard .home-operations, .payments-content .home-operations');
 
 if (block) {
   void enhanceOperations(block);

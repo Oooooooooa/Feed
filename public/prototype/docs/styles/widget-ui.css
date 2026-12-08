@@ -1,5 +1,6 @@
 /* Widget spacing is independent of the account-cell UI setting. */
-.workspace-stack .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] :is(.home-card, .new-credit-banner) {
+.workspace-stack .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] :is(.home-card, .new-credit-banner),
+.workspace-stack .payments-content[data-widget-ui="tui"] .home-operations {
   border-radius: 24px;
   /* TUI uses circular corners, not the Future 32px smoothed contour. */
   clip-path: none !important;
@@ -31,12 +32,18 @@
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-savings-callout .new-savings-details { padding: 4px 0 8px; gap: 4px; }
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .new-savings-callout .new-savings-title strong { line-height: 24px; }
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-preapproved { padding: 20px 24px 24px; }
-.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-operations { padding: 20px 16px 24px; }
-.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-operations > .home-card__header { width: auto; margin: 0 8px -8px; }
-.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) :is(.home-operation-tabs, .home-operation-search, .home-operation-filters, .home-analytics) { margin-inline: 8px; }
-.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded)
+:is(.home-dashboard[data-account-layout="new"], .payments-content)[data-widget-ui="tui"]:not(.is-operations-expanded) .home-operations { padding: 20px 16px 24px; }
+:is(.home-dashboard[data-account-layout="new"], .payments-content)[data-widget-ui="tui"]:not(.is-operations-expanded) .home-operations > .home-card__header { width: auto; margin: 0 8px -8px; }
+:is(.home-dashboard[data-account-layout="new"], .payments-content)[data-widget-ui="tui"]:not(.is-operations-expanded) :is(.home-operation-tabs, .home-operation-search, .home-operation-filters, .home-analytics) { margin-inline: 8px; }
+:is(.home-dashboard[data-account-layout="new"], .payments-content)[data-widget-ui="tui"]:not(.is-operations-expanded)
 .home-operations:not(.is-widget-minimized) {
-  padding-block-start: 24px;
+  padding-block-start: var(--operations-card-top-padding, 24px);
+  --operations-day-sticky-gap: 24px;
+  --operations-day-sticky-offset: var(--operations-day-sticky-gap);
+
+  &:not(.operations-days-only) > .payments-table-head-slot:not([hidden]) + .home-day {
+    --operations-day-start-margin: 0px;
+  }
 
   > .home-pinned-toolbar > .home-card__header {
     align-items: center;
@@ -68,7 +75,7 @@
 
   > .home-operation-filters {
     gap: 4px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .operations-clearable-filter {
@@ -110,21 +117,13 @@
     pointer-events: auto;
   }
 
-  .operations-payment-cell:is(:hover, :focus-within) .operations-selection-hitbox,
+  .operations-payment-cell:is(:hover, :has(.operations-select-payment:focus-visible)) .operations-selection-hitbox,
   .operations-selection-slot:has(:checked) .operations-selection-hitbox {
     opacity: 1;
   }
 
-  .operations-payment-cell:is(:hover, :focus-within) .operations-selection-avatar {
-    filter: blur(.1875rem);
-    opacity: .5;
-  }
-
-  .operations-payment-cell:hover .operations-selection-avatar {
-    opacity: .15;
-  }
-
-  .operations-payment-cell:not(:hover) .operations-selection-slot:has(:checked) .operations-selection-avatar {
+  .operations-payment-cell:is(:hover, :has(.operations-select-payment:focus-visible)) .operations-selection-avatar,
+  .operations-selection-slot:has(:checked) .operations-selection-avatar {
     visibility: hidden;
   }
 
@@ -161,7 +160,7 @@
   }
 
   > :is(.home-day, .operations-month-summary):not([hidden]) ~ .home-day {
-    margin-block-start: -32px;
+    margin-block-start: var(--operations-day-start-margin, -32px);
   }
 
   > :is(.home-day, .operations-month-summary) > h3 {
@@ -169,8 +168,12 @@
   }
 
   > .home-day > h3 {
+    position: relative;
+  }
+
+  &:where(.home-dashboard .home-operations) > .home-day > h3 {
     position: sticky;
-    inset-block-start: calc(var(--operations-sticky-top, 80px) + 16px);
+    inset-block-start: calc(var(--operations-sticky-top, 80px) + var(--operations-day-sticky-offset, 16px));
     z-index: 9;
   }
 
@@ -179,15 +182,15 @@
   }
 
   > .operations-month-summary {
-    padding-block-start: 8px;
+    padding-block-start: var(--operations-month-padding-top, 8px);
   }
 
   > .operations-month-summary:has(~ .home-day:not([hidden]))::after {
-    block-size: 4px;
+    block-size: var(--operations-month-end-spacer, 4px);
   }
 
   @media (hover: hover) {
-    .operations-month-heading::before {
+    .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden])))::before {
       content: "";
       position: absolute;
       inset: calc(-1 * var(--operations-hover-extension, 6px)) -16px;
@@ -195,7 +198,7 @@
       border-radius: 16px;
     }
 
-    .operations-month-heading:hover::before {
+    .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden]))):hover::before {
       background: var(--tui-const-dark-blue-alpha-6, rgba(36, 74, 127, .06));
     }
   }
@@ -203,7 +206,8 @@
   > .operations-month-summary > h3 {
     position: relative;
     z-index: 0;
-    margin-block-end: 24px;
+    min-block-size: var(--operations-month-heading-height, 0px);
+    margin-block-end: var(--operations-month-heading-margin, 24px);
     font: var(--tui-typography-body-m);
   }
 
@@ -218,13 +222,13 @@
     background: var(--tui-background-base, #fff);
   }
 
-  .operations-month-heading > .operations-medium-text {
+  .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden]))) > .operations-medium-text {
     position: relative;
     padding-inline-end: 24px;
   }
 
-  .operations-month-heading > .operations-medium-text::before,
-  .operations-month-heading > .operations-medium-text::after {
+  .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden]))) > .operations-medium-text::before,
+  .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden]))) > .operations-medium-text::after {
     content: "";
     position: absolute;
     inset-inline-end: 0;
@@ -237,27 +241,27 @@
     transition: opacity 180ms ease;
   }
 
-  .operations-month-heading > .operations-medium-text::before {
+  .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden]))) > .operations-medium-text::before {
     --operations-month-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M12.5%205.99968H11.3916L15%202.34789L14.3195%201.64516C13.9292%201.24222%2013.284%201.23896%2012.8898%201.63796L9.99996%204.56256V3.48796C9.99996%202.65954%209.32838%201.98796%208.49996%201.98796H7.99996V7.99968H2.00018V8.49968C2.00018%209.32811%202.67176%209.99968%203.50018%209.99968H4.60851L1.08887%2013.5626L1.76929%2014.2652C2.15952%2014.6682%202.80484%2014.6714%203.19907%2014.2723L6.00018%2011.4368V12.5114C6.00018%2013.3398%206.67176%2014.0114%207.50018%2014.0114H8.00018V7.99968H14V7.49968C14%206.67126%2013.3284%205.99968%2012.5%205.99968Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
     opacity: 1;
   }
 
-  .operations-month-heading > .operations-medium-text::after {
+  .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden]))) > .operations-medium-text::after {
     --operations-month-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M10.5739%203.99805H9.57618C8.73934%203.99805%208.06094%203.32713%208.06094%202.49951V2H14V8.00585H13.4949C12.6581%208.00585%2011.9797%207.33494%2011.9797%206.50732V5.43377L5.42612%2012.002H6.54571C7.38255%2012.002%208.06094%2012.6729%208.06094%2013.5005V14H2V8.00585H2.50508C3.34192%208.00585%204.02031%208.67677%204.02031%209.50439V10.5662L10.5739%203.99805Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
     opacity: 0;
   }
 
-  &.operations-days-only .operations-month-heading > .operations-medium-text::before {
+  &.operations-days-only .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden]))) > .operations-medium-text::before {
     opacity: 0;
   }
 
-  &.operations-days-only .operations-month-heading > .operations-medium-text::after {
+  &.operations-days-only .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden]))) > .operations-medium-text::after {
     opacity: 1;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .operations-month-heading > .operations-medium-text::before,
-    .operations-month-heading > .operations-medium-text::after {
+    .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden]))) > .operations-medium-text::before,
+    .operations-month-heading:where(:has(> .operations-month-toggle:not([hidden]))) > .operations-medium-text::after {
       transition: none;
     }
   }
@@ -300,7 +304,7 @@
   &.operations-days-only {
     > .operations-month-summary {
       /* Keep the first date aligned after the day and heading padding changes. */
-      margin-block-end: -28px;
+      margin-block-end: var(--operations-collapsed-month-margin, -28px);
     }
 
     > .home-day.home-day:not([hidden]) {
@@ -326,7 +330,8 @@
       transform: translate(0, -50%);
     }
 
-    > .home-day > h3 {
+    > .home-day > h3,
+    .operations-pinned-day-content > h3 {
       padding-block: 4px;
     }
 
@@ -359,7 +364,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-    overflow: clip;
+    overflow: visible;
     pointer-events: none;
     color: inherit;
     background: transparent;
@@ -368,11 +373,11 @@
   .operations-pinned-day::before {
     content: "";
     position: absolute;
-    inset: 0;
-    border-block-end: 1px solid rgb(255 255 255 / 90%);
-    background: rgb(255 255 255 / 50%);
-    backdrop-filter: blur(16px);
-    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    inset: 12px 8px 2px;
+    border: 1px solid var(--tui-background-elevation-1);
+    border-radius: 32px;
+    background: color-mix(in srgb, var(--tui-background-base-alt) 95%, transparent);
+    opacity: var(--operations-pinned-day-opacity, 1);
   }
 
   .operations-pinned-day-content {
@@ -387,7 +392,8 @@
   .operations-pinned-day-content > h3 {
     position: absolute;
     inset-inline: 0;
-    font: var(--tui-typography-body-m);
+    padding-block: 0 12px;
+    font: var(--tui-typography-ui-m);
     background: transparent;
   }
 
@@ -414,7 +420,7 @@
     text-align: end;
   }
 }
-.home-dashboard[data-account-layout="new"][data-widget-ui="tui"]:not(.is-operations-expanded) .home-operation { margin-top: 4px; padding: 8px; border-radius: 8px; }
+:is(.home-dashboard[data-account-layout="new"], .payments-content)[data-widget-ui="tui"]:not(.is-operations-expanded) .home-operation { margin-top: 4px; padding: 8px; border-radius: 8px; }
 @media (hover: hover) {
   .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-card:not(.home-accounts, .new-credit-accounts, .new-future-credit, .home-operations):hover { filter: drop-shadow(0 6px 17px rgba(0,0,0,.12)); }
   .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] :is(.home-account, .new-credit-accounts .new-credit-account, .new-savings-callout, .new-future-credit .home-credit-offer):hover { background: rgba(36,74,127,.06); }
@@ -444,6 +450,10 @@
 }
 
 tui-action-bar.operations-selection-bar {
+  /* Keep the popup anchored while Angular tears down its view. */
+  position: fixed;
+  inset-block: auto max(1rem, env(safe-area-inset-bottom));
+  inset-inline-start: max(calc(50% - 37rem), 1.5rem);
   background: color-mix(in hsl, color-mix(in hsl, var(--tui-background-elevation-2) 76.5%, black) 85%, transparent);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);

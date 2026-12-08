@@ -5,11 +5,13 @@ export interface OperationAvatar {
   readonly image?: string;
   readonly background?: string;
   readonly backgroundImage?: string;
+  readonly paleBackground?: string;
   readonly iconColor?: string;
 }
 
 export interface OperationCellData {
   readonly title?: string;
+  readonly counterpartyNameMissing?: boolean;
   readonly description?: string;
   readonly amount?: string;
   readonly account?: string;
@@ -61,6 +63,8 @@ function withRandomRubles(groups: readonly CatalogGroup[]): readonly CatalogGrou
 
 export const figmaFile = 'https://www.figma.com/design/rmXQhNh8lyQNS1JuZ3d13j';
 
+const ownAccountsPaleBackground = "var(--tui-brand-element-t-business-pale)";
+
 const avatars = {
   budget: {icon: "variants/budget.svg", background: "var(--tui-chart-categorical-19)"},
   refund: {icon: "variants/refund.svg", background: "var(--tui-chart-categorical-25)"},
@@ -83,9 +87,9 @@ const avatars = {
   tax: {icon: "variants/tax.svg", background: "var(--tui-chart-categorical-08)", iconColor: "var(--tui-text-primary-on-dark)"},
   bill: {icon: "variants/bill.svg", background: "var(--tui-background-neutral-1)", iconColor: "var(--tui-text-action)"},
   mts: {image: "variants/mts.svg", background: "#ff0032"},
-  ownAccount: {icon: "variants/t-bank-shield.svg", backgroundImage: "variants/own-accounts-background.png"},
-  ownAccountTransfer: {icon: "variants/own-accounts-shield.svg", backgroundImage: "variants/own-accounts-background.png"},
-  ownAccounts: {image: "variants/own-accounts-background.png"},
+  ownAccount: {icon: "variants/t-bank-shield.svg", backgroundImage: "variants/own-accounts-background.png", paleBackground: ownAccountsPaleBackground},
+  ownAccountTransfer: {icon: "variants/own-accounts-shield.svg", backgroundImage: "variants/own-accounts-background.png", paleBackground: ownAccountsPaleBackground},
+  ownAccounts: {image: "variants/own-accounts-background.png", paleBackground: ownAccountsPaleBackground},
   transferToSelf: {icon: "variants/transfer-to-self.svg", background: "var(--tui-chart-categorical-04)", iconColor: "var(--tui-text-primary-on-dark)"},
   digitalRuble: {image: "variants/digital-ruble.svg"},
   alfaBank: {image: "variants/alfa-bank.svg"},
@@ -104,6 +108,7 @@ const avatars = {
 export const pilotOperation = {
   node: "I15099:19473;15098:82135",
   title: "Платеж контрагенту",
+  counterpartyNameMissing: true,
   amount: "−50 000,34 ₽",
   description: "Контрагенты • Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00",
   account: "Рублевый основной",
@@ -174,7 +179,7 @@ export const operationCategories = withRandomRubles([
     title: "Контрагенты",
     items: [
       pilotOperation,
-      {node: "I15099:19473;15098:83292", title: "Платеж от контрагента", amount: "+50 000,34 ₽", description: "Контрагенты • Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00", account: "Рублевый основной", note: "Не подтянули имя контрагента", avatar: avatars.incomingCounterparty, amountTone: "positive"},
+      {node: "I15099:19473;15098:83292", title: "Платеж от контрагента", counterpartyNameMissing: true, amount: "+50 000,34 ₽", description: "Контрагенты • Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00", account: "Рублевый основной", note: "Не подтянули имя контрагента", avatar: avatars.incomingCounterparty, amountTone: "positive"},
       {node: "I15099:19473;15098:83622", title: "ИП Константинопольский Константин Константинович", amount: "−50 000,34 ₽", description: "Контрагенты • Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00", account: "Рублевый основной", note: "Платеж юрлицу по реквизитам", avatar: avatars.outgoingCounterparty},
       {node: "I15099:19473;15098:83864", title: "ИП Константинопольский Константин Константинович", amount: "+50 000,34 ₽", description: "Контрагенты • Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00", account: "Рублевый основной", note: "Входящий от юрлица", avatar: avatars.incomingCounterparty, amountTone: "positive"},
       {node: "I15099:19473;15099:25983", title: "ИП Константинопольский Константин Константинович", amount: "−50 000,34 ₽", description: "Контрагенты • Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00", account: "Рублевый основной", note: "Исходящий платеж СБП b2b", avatar: avatars.fastPayments},

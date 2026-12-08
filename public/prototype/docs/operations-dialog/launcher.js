@@ -1,4 +1,4 @@
-const operations = document.querySelector('.home-dashboard .home-operations, [data-operations-showcase]');
+const operations = document.querySelector('.home-dashboard .home-operations, .payments-content .home-operations, [data-operations-showcase]');
 const operationRows = [...operations.querySelectorAll('.home-operation')];
 
 for (const row of operationRows) {

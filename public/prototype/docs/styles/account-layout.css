@@ -218,7 +218,11 @@
   font: 400 15px/24px 'Accounts Unica', sans-serif;
   line-height: 24px !important;
 }
-.home-dashboard[data-account-layout="new"]:not(.is-operations-expanded) .home-operations { padding: 24px; gap: 16px; }
+.home-dashboard[data-account-layout="new"]:not(.is-operations-expanded) .home-operations {
+  --operations-card-top-padding: 20px;
+  padding: var(--operations-card-top-padding) 24px 24px;
+  gap: 16px;
+}
 .home-dashboard[data-account-layout="new"]:not(.is-operations-expanded) .home-operations > .home-card__header {
   position: static;
   width: 100%;

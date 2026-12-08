@@ -2,6 +2,10 @@
   display: grid;
   grid-template-columns: 360px minmax(0, 1fr);
   gap: 24px;
+}
+
+:is(.home-dashboard, .payments-content) {
+  min-width: 0;
   width: 100%;
   color: rgba(0, 0, 0, .8);
   font: 400 15px/24px var(--nav-shell-ui-font);
@@ -11,13 +15,16 @@
 [data-home-content][hidden],
 [data-page-heading][hidden],
 [data-other-content][hidden],
-.home-dashboard [hidden] { display: none !important; }
-.home-dashboard * { box-sizing: border-box; }
-.home-dashboard p, .home-dashboard h2, .home-dashboard h3 { margin: 0; }
-.home-dashboard button:where(:not(.home-operations :is(tui-segmented > button, [tuiButton], [tuiChip], [tuiBadge], [tuiCell], [tuiIconButton], [tuiLink]))) { font: inherit; cursor: pointer; border: 0; }
-.home-dashboard button:where(:not(.home-operations :is(tui-segmented > button, [tuiButton], [tuiChip], [tuiBadge], [tuiCell], [tuiIconButton], [tuiLink]))):focus-visible, .home-dashboard input:where(:not(.home-operations [tuiInput])):focus-visible { outline: 2px solid #428bf9; outline-offset: 3px; }
-.home-dashboard h2 { font: 500 24px/28px 'T-Sans', var(--nav-shell-ui-font); }
-.home-dashboard small { font: 400 13px/20px var(--nav-shell-ui-font); color: rgba(0,0,0,.54); }
+.payments-content[hidden],
+.payments-content:not([hidden]) ~ [data-other-content],
+.payments-content .home-card__header > [tuiAccessories],
+:is(.home-dashboard, .payments-content) [hidden] { display: none !important; }
+:is(.home-dashboard, .payments-content) * { box-sizing: border-box; }
+:is(.home-dashboard, .payments-content) :is(p, h2, h3) { margin: 0; }
+:is(.home-dashboard, .payments-content) button:where(:not(.home-operations :is(tui-segmented > button, [tuiButton], [tuiChip], [tuiBadge], [tuiCell], [tuiIconButton], [tuiLink]))) { font: inherit; cursor: pointer; border: 0; }
+:is(.home-dashboard, .payments-content) button:where(:not(.home-operations :is(tui-segmented > button, [tuiButton], [tuiChip], [tuiBadge], [tuiCell], [tuiIconButton], [tuiLink]))):focus-visible, :is(.home-dashboard, .payments-content) input:where(:not(.home-operations [tuiInput])):focus-visible { outline: 2px solid #428bf9; outline-offset: 3px; }
+:is(.home-dashboard, .payments-content) h2 { font: 500 24px/28px 'T-Sans', var(--nav-shell-ui-font); }
+:is(.home-dashboard, .payments-content) small { font: 400 13px/20px var(--nav-shell-ui-font); color: rgba(0,0,0,.54); }
 .home-products { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .home-dashboard > .home-products { align-self: start; }
 .home-dashboard { overflow-anchor: none; }

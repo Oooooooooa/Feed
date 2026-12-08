@@ -41,10 +41,12 @@
   let isOld = dashboard.dataset.accountLayout === 'old';
   const isNew = () => !isOld && operationsWidget.dataset.operationFeedLayout !== 'future';
   let query = '';
-  let facets = {
+  const defaultFacets = {
     from: '', to: '', accounts: [], counterparties: [], categories: [],
     minAmount: null, maxAmount: null, favoriteOnly: false,
   };
+  let toolbarFacets = defaultFacets;
+  let tableFacets = null;
   let reservedHeight = 0;
 
   function updateCount(button, value) {
@@ -130,84 +132,134 @@
   }
 
   function filterOperations() {
+    const payments = isNew() && operationsWidget.parentElement.matches('.payments-content');
+    const facets = payments ? tableFacets ?? defaultFacets : toolbarFacets;
     const isOldDrafts = isOld && section === 'draft';
     const isOldWork = isOld && section === 'work';
     const showOperationFilters = !isOldDrafts && !isOldWork;
-    const onlyFavorites = isOld ? facets.favoriteOnly : favorite.getAttribute('aria-pressed') === 'true';
+    const onlyFavorites = !payments && (isOld ? facets.favoriteOnly : favorite.getAttribute('aria-pressed') === 'true');
     const accounts = isOld ? [] : facets.accounts;
-    const categories = isOld ? facets.categories : [];
-    const minAmount = isOld ? facets.minAmount : null;
-    const maxAmount = isOld ? facets.maxAmount : null;
+    const categories = isOld || isNew() ? facets.categories : [];
+    const paymentTypes = isNew() ? facets.paymentTypes ?? [] : [];
+    const minAmount = isOld || isNew() ? facets.minAmount : null;
+    const maxAmount = isOld || isNew() ? facets.maxAmount : null;
     const newStatuses = facets.statuses ?? [];
+    const outgoingStatuses = facets.outgoingStatuses ?? [];
     const statusChanged = isNew()
-      ? newStatuses.length > 0
+      ? newStatuses.length > 0 || outgoingStatuses.length > 0
       : !isOld && status !== defaultStatusId;
     const newDirections = facets.directions ?? ['expense', 'income'];
     const kindChanged = isNew() ? newDirections.length !== 2 : kind !== 'all';
+    const purposes = payments ? facets.purposes ?? [] : [];
+    const creators = payments ? facets.creators ?? [] : [];
+    const creationMethods = payments ? facets.creationMethods ?? [] : [];
     const filtered = !!query || onlyFavorites || statusChanged
       || section !== 'operations' || kindChanged
       || !!facets.from || accounts.length > 0 || facets.counterparties.length > 0
-      || categories.length > 0 || minAmount !== null || maxAmount !== null;
-    holdOperationsLayout(filtered || (!isOld && operationsWidget.classList.contains('operations-days-only')));
+      || categories.length > 0 || paymentTypes.length > 0 || purposes.length > 0 || creators.length > 0 || creationMethods.length > 0
+      || minAmount !== null || maxAmount !== null;
+    holdOperationsLayout(!payments && (filtered || (!isOld && operationsWidget.classList.contains('operations-days-only'))));
 
     statusTabs.hidden = isOld;
     favorite.hidden = isOld;
     searchToolbar.hidden = !showOperationFilters;
-    filters.hidden = isOldDrafts;
+    filters.hidden = isOldDrafts || payments;
     typeFilters.hidden = isOldWork;
-    extraFilters.hidden = isOldWork;
+    if (extraFilters) extraFilters.hidden = isOldWork;
     workFilters.hidden = !isOldWork;
     const oldSectionStatuses = {operations: 'completed', draft: 'draft', work: workStatus};
     const activeStatus = isOld ? oldSectionStatuses[section]
       : isNew() ? newStatuses[0] : status;
     const byStatus = new Map();
+    const outgoingByStatus = new Map();
+    const countDirections = isNew();
+    const directionCounts = {income: 0, expense: 0};
     let totalForKind = 0;
+    let totalForDirections = 0;
     let hasRowsWithStatus = false;
+
+    const today = new Date();
+    const month = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+    const monthRows = [];
+    const currentPaymentCreators = new Set();
 
     for (const row of rows) {
       const rowStatus = row.dataset.operationState ?? 'completed';
       const rowKind = row.dataset.operationKind;
-      const searchText = row.textContent.toLocaleLowerCase('ru');
+      const searchText = (row.classList.contains('payments-table-row')
+        ? [row.textContent, row.dataset.operationCounterparty, row.dataset.operationCategory, row.dataset.paymentCompany,
+          row.dataset.paymentPurpose, row.dataset.paymentCreator, row.dataset.paymentCreationMethod,
+          row.dataset.operationAccountName, row.dataset.operationAmount].join(' ')
+        : row.textContent).toLocaleLowerCase('ru');
       const matchesSearch = !query || searchText.includes(query)
         || row.dataset.operationAccountNumber?.includes(query)
         || (isNew() && row.dataset.operationDocument?.includes(query));
       const matchesFavorite = !onlyFavorites || row.dataset.operationFavorite === 'true';
-      const date = row.closest('.home-day').dataset.operationDate;
+      const date = row.dataset.operationDate ?? row.closest('.home-day').dataset.operationDate;
       const matchesDate = !facets.from || (date >= facets.from && date <= facets.to);
       const matchesAccount = !accounts.length || accounts.includes(row.dataset.operationAccountNumber);
-      const matchesCounterparty = !facets.counterparties.length || facets.counterparties.includes(row.dataset.operationCounterparty);
-      const matchesCategory = !categories.length || categories.includes(row.dataset.operationCategory);
+      const counterparty = payments ? row.dataset.paymentCompany : row.dataset.operationCounterparty;
+      const category = payments ? row.dataset.paymentType : row.dataset.operationCategory;
+      const matchesCounterparty = !facets.counterparties.length || facets.counterparties.includes(counterparty);
+      const matchesCategory = !categories.length || categories.includes(category);
+      const matchesPaymentType = !paymentTypes.length || paymentTypes.includes(row.dataset.operationPaymentType);
       const amount = Number(row.dataset.operationAmountValue);
       const matchesAmount = (minAmount === null || amount >= minAmount) && (maxAmount === null || amount <= maxAmount);
-      const eligible = matchesSearch && matchesFavorite && matchesDate && matchesAccount && matchesCounterparty
-        && matchesCategory && matchesAmount;
+      const matchesPurpose = !purposes.length || purposes.includes(row.dataset.paymentPurpose);
+      const creator = row.dataset.paymentCreator;
+      const matchesCreator = !creators.length || creators.includes(creator);
+      const matchesCreationMethod = !creationMethods.length || creationMethods.includes(row.dataset.paymentCreationMethod);
+      const eligibleForCreator = matchesSearch && matchesFavorite && matchesDate && matchesAccount && matchesCounterparty
+        && matchesCategory && matchesPaymentType && matchesAmount && matchesPurpose && matchesCreationMethod;
+      const eligible = eligibleForCreator && matchesCreator;
       const matchesStatus = isNew()
-        ? !newStatuses.length || newStatuses.includes(rowStatus)
+        ? (!newStatuses.length || newStatuses.includes(rowStatus))
+          && (rowKind !== 'expense' || !outgoingStatuses.length || outgoingStatuses.includes(rowStatus))
         : activeStatus === 'all' || rowStatus === activeStatus;
       hasRowsWithStatus ||= matchesStatus;
       const matchesKind = isNew() ? newDirections.includes(rowKind) : kind === 'all' || rowKind === kind;
       const matchesFilters = !showOperationFilters || (eligible && matchesKind);
+      if (payments && creator && eligibleForCreator && matchesKind && matchesStatus) currentPaymentCreators.add(creator);
+
+      if (countDirections && eligible) {
+        totalForDirections++;
+        if (rowKind === 'income') directionCounts.income++;
+        if (rowKind === 'expense') {
+          directionCounts.expense++;
+          outgoingByStatus.set(rowStatus, (outgoingByStatus.get(rowStatus) ?? 0) + 1);
+        }
+      }
 
       if (matchesFilters) {
         byStatus.set(rowStatus, (byStatus.get(rowStatus) ?? 0) + 1);
         totalForKind++;
       }
       row.hidden = !(matchesFilters && matchesStatus);
+      if (!row.hidden && date?.startsWith(month)) monthRows.push(row);
+    }
+
+    if (payments) {
+      operationsWidget.dataset.currentPaymentCreators = JSON.stringify([...currentPaymentCreators].sort((a, b) => a.localeCompare(b, 'ru')));
     }
 
     for (const button of statusButtons) {
       const key = button.dataset.operationStatus;
       updateCount(button, key === 'all' ? totalForKind : (byStatus.get(key) ?? 0));
+      if (countDirections) {
+        button.dataset.operationOutgoingCount = String(outgoingByStatus.get(key) ?? 0);
+      }
     }
-    const today = new Date();
-    const month = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
-    const monthRows = [];
+    if (countDirections) {
+      statusTabs.dataset.operationAllCount = String(totalForDirections);
+      statusTabs.dataset.operationIncomeCount = String(directionCounts.income);
+      statusTabs.dataset.operationExpenseCount = String(directionCounts.expense);
+    }
     for (const group of groups) {
       const visibleRows = group.querySelectorAll('.home-operation:not([hidden])');
       const emptyDemoDay = !isOld && !filtered && !group.querySelector('.home-operation');
       group.hidden = !visibleRows.length && !emptyDemoDay;
-      if (!isOld && !group.hidden) {
-        const heading = group.querySelector(':scope > h3');
+      const heading = group.querySelector(':scope > h3');
+      if (!isOld && !group.hidden && heading) {
         updateTotals(heading, visibleRows, 'день');
         const title = heading.firstElementChild;
         let badge = title.querySelector('.operations-day-count');
@@ -218,7 +270,6 @@
         }
         badge.textContent = visibleRows.length;
         badge.setAttribute('aria-label', `Число операций: ${visibleRows.length}`);
-        if (group.dataset.operationDate?.slice(0, 7) === month) monthRows.push(...visibleRows);
       }
     }
     empty.hidden = rows.some(row => !row.hidden);
@@ -280,7 +331,11 @@
     filterOperations();
   });
   operationsWidget.addEventListener('operations-facets', event => {
-    facets = event.detail;
+    toolbarFacets = event.detail;
+    filterOperations();
+  });
+  operationsWidget.addEventListener('operations-table-facets', event => {
+    tableFacets = event.detail;
     filterOperations();
   });
   favorite.addEventListener('click', () => {
@@ -336,6 +391,15 @@
   let frame = 0;
   let pinnedContent = '';
   let coveredHeadings = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const landingDistance = 32;
+
+  function easeDayOffset(offset, distance) {
+    if (offset >= distance) return offset;
+    // Match the scroll speed at the start of the approach and ease it to zero at the sticky inset.
+    const remaining = offset / distance;
+    return offset * remaining * (2 - remaining);
+  }
 
   function updateMonthToggle() {
     const collapsed = operationsWidget.classList.contains('operations-days-only');
@@ -344,50 +408,71 @@
   }
 
   function toggleMonth() {
+    if (monthToggle.hidden) return;
     const headings = groups.filter(group => !group.hidden).map(group => group.firstElementChild);
     const previousTops = headings.map(heading => heading.getBoundingClientRect().top);
     if (!operationsWidget.classList.contains('operations-days-only')) holdOperationsLayout(true);
-    operationsWidget.classList.toggle('operations-days-only');
+    const collapsed = operationsWidget.classList.toggle('operations-days-only');
+    if (collapsed) syncPinnedPaymentsHeader();
     filterOperations();
     const nextTops = headings.map(heading => {
       heading.getAnimations().forEach(animation => animation.cancel());
       return heading.getBoundingClientRect().top;
     });
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!reducedMotion.matches) {
       headings.forEach((heading, index) => {
         const offset = previousTops[index] - nextTops[index];
-        if (index > 0 && offset) heading.animate([{translate: `0 ${offset}px`}, {translate: '0 0'}], {
-          duration: 260,
-          easing: 'cubic-bezier(.2, .75, .25, 1)',
-        });
+        if (index > 0 && offset) {
+          const animation = heading.animate([{translate: `0 ${offset}px`}, {translate: '0 0'}], {
+            duration: 260,
+            easing: 'cubic-bezier(.2, .75, .25, 1)',
+          });
+          animation.addEventListener('finish', schedulePinnedDay, {once: true});
+        }
       });
     }
   }
 
   monthToggle.addEventListener('click', toggleMonth);
 
+  function hidePinnedDay() {
+    if (pinnedDay.matches(':popover-open')) pinnedDay.hidePopover();
+    coveredHeadings.forEach(item => item.classList.remove('operations-day-covered'));
+    coveredHeadings = [];
+  }
+
   function updatePinnedDay() {
     frame = 0;
-    const headings = groups.filter(group => !group.hidden)
-      .map(group => group.querySelector(':scope > h3'));
+    const card = operationsWidget.getBoundingClientRect();
+    const topbarBottom = parseFloat(operationsWidget.style.getPropertyValue('--operations-sticky-top')) || 80;
+    syncPinnedPaymentsHeader(card.bottom > topbarBottom ? topbarBottom : undefined);
+    if (operationsWidget.parentElement.matches('.payments-content')) {
+      hidePinnedDay();
+      return;
+    }
+    const headings = groups.filter(group => !group.hidden).map(group => group.querySelector(':scope > h3'));
     const first = headings[0];
-    const inset = first ? parseFloat(getComputedStyle(first).insetBlockStart) : NaN;
-    const heading = headings.find(item => {
-      const bounds = item.getBoundingClientRect();
-      return bounds.top <= inset + 0.5 && bounds.bottom > inset;
-    });
+    const headingStyle = first && getComputedStyle(first);
+    const inset = parseFloat(headingStyle?.insetBlockStart);
+    const positions = headings.map(heading => heading.getBoundingClientRect());
+    const pinnedIndex = positions.findLastIndex(bounds => bounds.top <= inset);
+    const index = Math.max(0, pinnedIndex);
+    const heading = headings[index];
+    const bounds = positions[index];
+    const next = headings[index + 1];
+    const nextBounds = positions[index + 1];
 
-    if (isOld || !heading || !pinnedDay.showPopover) {
-      if (pinnedDay.matches(':popover-open')) pinnedDay.hidePopover();
-      coveredHeadings.forEach(item => item.classList.remove('operations-day-covered'));
-      coveredHeadings = [];
+    const distance = reducedMotion.matches ? 0 : landingDistance;
+    const offset = pinnedIndex === -1 && bounds ? bounds.top - inset : 0;
+    const approaching = offset > 0 && offset < distance;
+    if (isOld || !heading || (pinnedIndex === -1 && !approaching)
+      || (!next && bounds.bottom <= inset) || !pinnedDay.showPopover) {
+      hidePinnedDay();
       return;
     }
 
-    const bounds = heading.getBoundingClientRect();
-    const next = headings[headings.indexOf(heading) + 1];
-    const nextBounds = next?.getBoundingClientRect();
-    const showNext = nextBounds?.top < inset + bounds.height;
+    const nextOffset = !approaching && nextBounds ? easeDayOffset(nextBounds.top - inset, distance) : Infinity;
+    const showNext = nextOffset < bounds.height;
     const visibleHeadings = showNext ? [heading, next] : [heading];
     const content = visibleHeadings.map(item => item.innerHTML).join('');
     if (content !== pinnedContent || visibleHeadings.length !== coveredHeadings.length
@@ -399,13 +484,20 @@
       coveredHeadings.forEach(item => item.classList.add('operations-day-covered'));
     }
 
-    const card = operationsWidget.getBoundingClientRect();
-    const topbarBottom = parseFloat(operationsWidget.style.getPropertyValue('--operations-sticky-top')) || 80;
     const bottomPadding = 4;
-    const topGap = inset - topbarBottom;
-    const height = showNext ? Math.max(bounds.height, nextBounds.bottom - inset) : bounds.height;
+    const stickyGap = parseFloat(headingStyle.getPropertyValue('--operations-day-sticky-gap'));
+    const pinnedDayTop = (Number.isFinite(stickyGap) ? inset - stickyGap : topbarBottom)
+      + (approaching ? easeDayOffset(offset, distance) : 0);
+    const topGap = Number.isFinite(stickyGap) ? stickyGap : inset - topbarBottom;
+    const remaining = approaching ? offset / distance : 0;
+    pinnedDay.style.setProperty('--operations-pinned-day-opacity', String(1 - remaining ** 2 * (3 - 2 * remaining)));
+    const push = showNext ? nextOffset - bounds.height : 0;
+    const progress = bounds.height ? -push / bounds.height : 0;
+    const height = showNext ? bounds.height + (nextBounds.height - bounds.height) * progress : bounds.height;
+    // Clip the outgoing heading at the top, while the incoming heading remains visible below the pill.
+    const contentHeight = showNext ? Math.max(height, nextOffset + nextBounds.height) : height;
     Object.assign(pinnedDay.style, {
-      top: `${topbarBottom}px`,
+      top: `${pinnedDayTop}px`,
       left: `${card.left}px`,
       width: `${card.width}px`,
       height: `${topGap + height + bottomPadding}px`,
@@ -414,11 +506,37 @@
       top: `${topGap}px`,
       left: `${bounds.left - card.left}px`,
       width: `${bounds.width}px`,
-      height: `${height}px`,
+      height: `${contentHeight}px`,
     });
-    pinnedDayContent.children[0].style.top = `${bounds.top - inset}px`;
-    if (showNext) pinnedDayContent.children[1].style.top = `${nextBounds.top - inset}px`;
+    pinnedDayContent.children[0].style.top = `${push}px`;
+    if (showNext) pinnedDayContent.children[1].style.top = `${nextOffset}px`;
     if (!pinnedDay.matches(':popover-open')) pinnedDay.showPopover();
+  }
+
+  function syncPinnedPaymentsHeader(top) {
+    const slot = operationsWidget.querySelector('.payments-table-head-slot');
+    if (!slot) return;
+
+    const header = slot.firstElementChild;
+    const rect = slot.getBoundingClientRect();
+    const pinnedTop = top === undefined ? undefined : top + 8;
+    const pinned = pinnedTop !== undefined && !operationsWidget.classList.contains('operations-days-only')
+      && rect.height > 0 && rect.top <= pinnedTop + 0.5;
+
+    if (pinned) {
+      header.style.setProperty('--payments-head-top', `${pinnedTop}px`);
+      header.style.setProperty('--payments-head-left', `${rect.left}px`);
+      header.style.setProperty('--payments-head-width', `${rect.width}px`);
+      header.classList.add('is-pinned');
+      if (!header.matches(':popover-open')) {
+        header.setAttribute('popover', 'manual');
+        header.showPopover();
+      }
+    } else if (header.hasAttribute('popover')) {
+      if (header.matches(':popover-open')) header.hidePopover();
+      header.removeAttribute('popover');
+      header.classList.remove('is-pinned');
+    }
   }
 
   function schedulePinnedDay() {
@@ -427,6 +545,8 @@
 
   window.addEventListener('scroll', schedulePinnedDay, {capture: true, passive: true});
   window.addEventListener('resize', schedulePinnedDay);
+  reducedMotion.addEventListener('change', schedulePinnedDay);
+  operationsWidget.addEventListener('operations-table-header-resize', schedulePinnedDay);
 
   const topbar = document.querySelector('.app-topbar');
   if (topbar) {
@@ -451,5 +571,30 @@
     groups.forEach(group => surfaceObserver.observe(group));
     filterOperations();
   });
+  const paymentsContent = document.querySelector('.payments-content');
+  if (paymentsContent) {
+    const app = dashboard.closest('.desktop-app');
+    let homeDaysCollapsed = false;
+
+    function syncPaymentsCard() {
+      const active = app.dataset.currentPage === 'payments' && dashboard.dataset.accountLayout === 'new';
+      paymentsContent.hidden = !active;
+      const destination = active ? paymentsContent : dashboard;
+      if (operationsWidget.parentElement !== destination) {
+        if (active) homeDaysCollapsed = operationsWidget.classList.contains('operations-days-only');
+        operationsWidget.classList.toggle('operations-days-only', !active && homeDaysCollapsed);
+        monthToggle.hidden = active;
+        destination.append(operationsWidget);
+        filterOperations();
+      }
+      if (active) paymentsContent.dataset.widgetUi = dashboard.dataset.widgetUi;
+    }
+
+    const paymentsObserver = new MutationObserver(syncPaymentsCard);
+    paymentsObserver.observe(app, {attributes: true, attributeFilter: ['data-current-page']});
+    paymentsObserver.observe(dashboard, {attributes: true, attributeFilter: ['data-account-layout', 'data-widget-ui']});
+    syncPaymentsCard();
+  }
+
   filterOperations();
 })();

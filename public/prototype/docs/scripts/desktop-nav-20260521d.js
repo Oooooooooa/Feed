@@ -333,7 +333,6 @@ if (app) {
     navStructureMode: app.dataset.navStructureMode || "current",
     headerAlignment: app.dataset.headerAlignment || "center",
     normalCollapseEnabled: app.dataset.normalCollapseEnabled === "true",
-    normalCollapseActive: app.dataset.normalCollapseActive === "true",
     normalCollapsePanel: app.dataset.normalCollapsePanel || "none",
     normalNotificationsMode: app.dataset.normalNotificationsMode === "true",
     noticeStackExpanded: app.dataset.noticeStackExpanded === "true",
@@ -378,13 +377,16 @@ if (app) {
   let lastViewportWidth = window.innerWidth;
   let blockedCollapsedHoverPage = null;
 
-  const isNormalCollapseActive = () => state.normalCollapseEnabled && state.normalCollapseActive;
+  const usesCompactPaymentsRails = () => state.page === "payments" && !mobileMq.matches
+    && Boolean(document.querySelector('[data-home-content][data-account-layout="new"]'));
+
+  const isNormalCollapseActive = () => state.normalCollapseEnabled;
   const canShowNotificationsPanel = () =>
     isNormalCollapseActive() && !state.normalNotificationsMode;
 
   const syncNormalCollapseDataset = () => {
     app.dataset.normalCollapseEnabled = state.normalCollapseEnabled ? "true" : "false";
-    app.dataset.normalCollapseActive = state.normalCollapseActive ? "true" : "false";
+    app.dataset.normalCollapseActive = isNormalCollapseActive() ? "true" : "false";
     app.dataset.normalCollapsePanel = state.normalCollapsePanel;
     app.dataset.normalNotificationsMode = state.normalNotificationsMode ? "true" : "false";
     app.dataset.noticeStackExpanded = state.noticeStackExpanded ? "true" : "false";
@@ -730,6 +732,10 @@ if (app) {
     return branchParents[route.branch] || page;
   };
 
+  document.addEventListener("account-layout-change", () => {
+    if (state.page === "payments") render();
+  });
+
   const syncSidebarCollapsedState = () => {
     if (isNormalCollapseActive()) {
       app.dataset.sidebarCollapsed = "true";
@@ -741,7 +747,7 @@ if (app) {
       return;
     }
 
-    const isCollapsed = state.userCollapsed || state.autoCollapsed;
+    const isCollapsed = state.userCollapsed || state.autoCollapsed || usesCompactPaymentsRails();
     app.dataset.sidebarCollapsed = isCollapsed ? "true" : "false";
 
     if (!isCollapsed && !isNormalCollapseActive()) {
@@ -871,19 +877,17 @@ if (app) {
       ? workspaceStack.getBoundingClientRect().width
       : Number.POSITIVE_INFINITY;
 
-    state.normalCollapseActive = state.normalCollapseEnabled;
-
     syncNormalCollapseDataset();
 
-    if (!state.normalCollapseActive && state.normalCollapsePanel === "nav") {
+    if (!isNormalCollapseActive() && state.normalCollapsePanel === "nav") {
       setNormalCollapsePanel("none");
     }
 
-    if (!state.normalCollapseActive && state.normalCollapsePanel === "rail") {
+    if (!isNormalCollapseActive() && state.normalCollapsePanel === "rail") {
       setNormalCollapsePanel("none");
     }
 
-    if (state.normalCollapseActive) {
+    if (isNormalCollapseActive()) {
       state.autoCollapsed = false;
       setSidebarOpen(false);
       setSidebarHoverReady(false);
@@ -979,6 +983,10 @@ if (app) {
   const render = () => {
     const route = getRoute(state.page);
     app.dataset.currentPage = state.page;
+    if (state.page === "payments") {
+      if (!isNormalCollapseActive()) setNormalCollapsePanel("none");
+      syncSidebarCollapsedState();
+    }
     const hasPageHeader = state.page !== "home";
     const isAccountPage = state.page.startsWith("account-");
     app.dataset.accountPage = String(isAccountPage);
@@ -1118,7 +1126,7 @@ if (app) {
     });
 
     normalCollapseToggleButtons.forEach((button) => {
-      const isActive = state.normalCollapseEnabled;
+      const isActive = isNormalCollapseActive();
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-pressed", isActive ? "true" : "false");
       button.setAttribute("aria-checked", isActive ? "true" : "false");
@@ -1254,7 +1262,12 @@ if (app) {
     const searchRect = animateSearch ? document.querySelector(expandSearch ? ".product-header__search" : ".topbar-search").getBoundingClientRect() : null;
     const nextRoute = getRoute(nextPage);
 
+    const wasPaymentsPage = state.page === "payments";
     state.page = nextPage;
+    if (wasPaymentsPage || nextPage === "payments") {
+      if (!isNormalCollapseActive()) setNormalCollapsePanel("none");
+      syncSidebarCollapsedState();
+    }
 
     if (nestedPages.has(nextPage)) {
       state.expandedBranch = nextRoute.branch;
@@ -1506,7 +1519,6 @@ if (app) {
       state.normalCollapseEnabled = !state.normalCollapseEnabled;
 
       if (!state.normalCollapseEnabled) {
-        state.normalCollapseActive = false;
         setNormalCollapsePanel("none");
       }
 

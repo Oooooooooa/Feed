@@ -29,7 +29,7 @@ interface CategoryDetails {
 }
 
 const field = (label: string, value: string): Field => ({label, value});
-const hash = (key: string) => Array.from(key).reduce((value, char) =>
+export const hash = (key: string) => Array.from(key).reduce((value, char) =>
   (Math.imul(value, 31) + char.charCodeAt(0)) >>> 0, 0);
 
 export function showcaseOperationDetails(row: OperationCellData, context: OperationContext) {

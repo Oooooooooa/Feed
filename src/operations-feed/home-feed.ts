@@ -29,6 +29,76 @@ const workStatuses = ['signature', 'queued', 'draft'] as const;
 const allStatuses = [...workStatuses, 'rejected'] as const;
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', {day: 'numeric', month: 'long', timeZone: 'UTC'});
 
+const ownTransferPurposes: Partial<Record<string, string>> = {
+  'Обмен валют': 'Конвертация средств между счетами организации.',
+  'Пополнение депозита': 'Размещение собственных средств на срочном депозите.',
+  'Вывод с депозита': 'Перевод средств с депозитного счёта на расчётный.',
+  'Закрытие депозита': 'Возврат суммы вклада при закрытии депозита.',
+  'Пополнение брокерского счета': 'Перечисление собственных средств на брокерский счёт.',
+  'Вывод с брокерского счета': 'Вывод свободного остатка с брокерского счёта.',
+  'Пополнение овернайта': 'Размещение свободного остатка на овернайт.',
+  'Возврат с овернайта': 'Возврат средств с овернайта с начисленными процентами.',
+};
+
+export function samplePaymentPurpose(
+  {category, title, incoming, purpose}: {category: string; title: string; incoming: boolean; purpose: string},
+  seed: number,
+): string {
+  const reference = 100 + seed % 900;
+  const pick = (options: readonly string[]) => options[seed % options.length];
+
+  if (category === 'Переводы между своими счетами в Т-Бизнесе') {
+    return ownTransferPurposes[title] ?? 'Перевод собственных средств между расчётными счетами. Без НДС.';
+  }
+
+  if (category === 'Кредиты') {
+    return incoming ? `Выдача транша по кредитному договору №КЛ-${reference}.` : pick([
+      `Погашение основного долга по договору №КР-${reference}.`,
+      `Плановый платёж по кредитному договору №КР-${reference}.`,
+      `Уплата процентов по кредитному договору №КЛ-${reference}.`,
+    ]);
+  }
+
+  if (category === 'Налоговая') {
+    const taxPrefix = purpose.match(/^\d{10,12}\/\/0\/\//)?.[0] ?? '';
+    return taxPrefix + pick([
+      'Единый налоговый платёж. Пополнение единого налогового счёта.',
+      'Перечисление единого налогового платежа за организацию.',
+      'Пополнение сальдо ЕНС единым налоговым платежом.',
+    ]);
+  }
+
+  if (category === 'Бюджет' || title.startsWith('УФК ')) {
+    return pick([
+      'Госпошлина за регистрацию изменений в учредительных документах.',
+      'Плата за предоставление сведений из ЕГРЮЛ.',
+      'Госпошлина за рассмотрение искового заявления арбитражным судом.',
+      'Единый налоговый платёж. Пополнение ЕНС.',
+    ]);
+  }
+
+  if (category === 'Контрагенты') {
+    return incoming ? pick([
+      `Выручка за отгруженные товары по УПД №${reference}.`,
+      `Предоплата за изготовление тиража по счёту №${reference}.`,
+      `Доплата за монтаж оборудования по акту №${reference}.`,
+      `Возврат аванса за отменённую поставку по договору №П-${reference}.`,
+      `Оплата от покупателя за партию продукции по счёту №${reference}.`,
+    ]) : pick([
+      `Аренда складского помещения по договору №А-${reference}.`,
+      `Поставка упаковочных материалов по счёту №${reference}.`,
+      `Транспортные услуги по заявке №ЛГ-${reference}.`,
+      `Продление лицензии на ПО по счёту №${reference}.`,
+      `Аванс за ремонт оборудования по договору №Р-${reference}.`,
+      `Расчёт за бухгалтерское сопровождение по акту №${reference}.`,
+      `Поддержка сайта по договору №ИТ-${reference}.`,
+      `Оплата хозяйственных товаров по счёту №${reference}.`,
+    ]);
+  }
+
+  return purpose;
+}
+
 export function createHomeFeed(layout: FeedLayout, today = new Date()): FeedDay[] {
   // Repeat the same random selection for each layout so the prototype is stable on refresh.
   let seed = seeds[layout];
@@ -45,6 +115,8 @@ export function createHomeFeed(layout: FeedLayout, today = new Date()): FeedDay[
   for (let i = completed + statuses.length; i < total; i++) {
     statusCounts[statuses[random(statuses.length)]]++;
   }
+
+  if (layout === 'new') statusCounts.signature += 5;
 
   function createDay(index: number): FeedDay {
     const date = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate() - index));
@@ -85,6 +157,7 @@ export function createHomeFeed(layout: FeedLayout, today = new Date()): FeedDay[
       const cell: OperationCellData = {
         ...item,
         amount: randomRubleAmount(key, item.amount!),
+        amountTone: status === 'rejected' ? 'negative' : item.amountTone,
         status: cellStatus ? [...(item.status ?? []), cellStatus] : item.status,
       };
       const day = extraDay ?? days[i < dayCount ? i : random(dayCount)];

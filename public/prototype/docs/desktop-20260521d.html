@@ -11,12 +11,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Итерация 1 — T-Bank Desktop Prototype</title>
+    <title>B-Tank Useless</title>
     <link rel="stylesheet" href="./styles/tokens.css?v=20261009-primary-80" />
     <link rel="stylesheet" href="./styles/desktop.css?v=20261009-primary-80" />
     <link rel="stylesheet" href="./styles/local-fonts.css?v=20261009-primary-80" />
     <link rel="stylesheet" href="./styles/navigation-shell-20260521d.css?v=20261009-primary-80" />
-    <link rel="stylesheet" href="./styles/home-dashboard.css?v=20261105-operations-disabled" />
+    <link rel="stylesheet" href="./styles/home-dashboard.css?v=20261127-payments" />
     <link rel="stylesheet" href="./styles/product-page.css?v=20261009-primary-80" />
     <link rel="stylesheet" href="./styles/content-corners.css?v=20261022-smooth-promos" />
     <link rel="stylesheet" href="./styles/account-page.css?v=20261009-primary-80" />
@@ -27,8 +27,26 @@
     <link rel="stylesheet" href="./styles/balance-settings.css?v=20261105-checking-scope" />
     <link rel="stylesheet" href="./styles/desired-menu.css?v=20261009-instant-icons" />
     <link rel="stylesheet" href="./styles/acquiring-page.css?v=20261009-control-threshold" />
+    <style>
+      .prototype-loading {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        place-items: center;
+        background: white;
+      }
+    </style>
   </head>
   <body>
+    <div class="prototype-loading" role="status" aria-label="Загрузка прототипа">
+      <tui-loader></tui-loader>
+    </div>
+    <script>
+      window.addEventListener('load', () => {
+        document.querySelector('.prototype-loading').remove();
+      }, {once: true});
+    </script>
     <div
       class="desktop-app"
       data-nav-ready="false"
@@ -559,9 +577,9 @@
             </div>
             <section class="home-card home-operations" aria-label="Платежи и операции">
               <link rel="stylesheet" href="./operations-dialog/launcher.css">
-              <script type="module" src="./operations-dialog/launcher.js"></script>
-              <link rel="stylesheet" href="./operations-feed/styles.css">
-              <script type="module" src="./operations-feed/main.js"></script>
+              <script type="module" src="./operations-dialog/launcher.js?v=20261127-payments"></script>
+              <link rel="stylesheet" href="./operations-feed/styles.css?v=20261208-loader">
+              <script type="module" src="./operations-feed/main.js?v=20261208-loader"></script>
               <header class="home-card__header"><h2>Платежи и операции</h2></header>
               <div class="home-status-tabs" role="group" aria-label="Статус операций">
                 <button type="button" aria-pressed="true" data-operation-status="completed">Исполненные <span data-operation-count></span></button>
@@ -615,6 +633,7 @@
               <div class="home-empty" role="status" hidden>Операции не найдены</div>
             </section>
           </section>
+          <div class="payments-content" hidden></div>
           <section class="content-skeleton" aria-label="Имитация контента" data-other-content hidden>
             <div class="bento-layout">
               <article class="bento-card bento-card--hero">
@@ -1139,8 +1158,8 @@
     <script src="./scripts/desired-menu.js?v=20261105-credits-navigation"></script>
     <script src="./scripts/new-home-menu.js?v=20261009-home-submenu"></script>
     <script src="./scripts/acquiring-page.js?v=20261009-control-threshold"></script>
-    <script src="./scripts/desktop-nav-20260521d.js?v=20261105-credits-navigation"></script>
-    <script src="./scripts/home-dashboard.js?v=20261105-operations-disabled"></script>
+    <script src="./scripts/desktop-nav-20260521d.js?v=20261127-payment-table-resize"></script>
+    <script src="./scripts/home-dashboard.js?v=20261208-home-on-load"></script>
     <script src="./scripts/account-menu.js?v=20261105-card-counts"></script>
     <script src="./scripts/account-layout.js?v=20261106-credit-icons-img-3"></script>
     <script src="./scripts/balance-settings.js?v=20261105-checking-scope"></script>
@@ -1149,7 +1168,7 @@
     <link rel="stylesheet" href="./styles/money-action.css?v=20261009-money-action" />
     <link rel="stylesheet" href="./styles/account-appearance.css?v=20261105-content-breakpoint" />
     <script src="./scripts/account-appearance.js?v=20261106-credit-compact"></script>
-    <link rel="stylesheet" href="./styles/widget-ui.css?v=20261105-no-operations-shadow" />
+    <link rel="stylesheet" href="./styles/widget-ui.css?v=20261201-pinned-day-handoff" />
     <link rel="stylesheet" href="./styles/accounts-pages.css?v=20261105-hidden-accounts-tap" />
     <script src="./scripts/accounts-pages.js?v=20261105-hidden-accounts-tap"></script>
     <link rel="stylesheet" href="./styles/savings-page.css?v=20261105-savings-entry" />

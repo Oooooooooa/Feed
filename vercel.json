@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "test -s public/prototype/docs/desktop-20260521d.html",
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/prototype/docs/desktop-20260521d.html?layout=new",
+      "permanent": false
+    }
+  ]
+}
