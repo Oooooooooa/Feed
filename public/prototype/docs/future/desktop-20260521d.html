@@ -34,12 +34,12 @@
     </style>
   </head>
   <body>
-    <div class="prototype-loading" role="status" aria-label="Загрузка прототипа">
+    <div class="prototype-loading" data-operations-loading role="status" aria-label="Загрузка прототипа">
       <tui-loader></tui-loader>
     </div>
     <script>
       window.addEventListener('load', () => {
-        document.querySelector('.prototype-loading').remove();
+        document.querySelector('[data-operations-loading]:not([data-feed-initializing])')?.remove();
       }, {once: true});
     </script>
     <div
@@ -570,8 +570,8 @@
             <section class="home-card home-operations" data-operation-feed-layout="future" aria-label="Платежи и операции">
               <link rel="stylesheet" href="../operations-dialog/launcher.css">
               <script type="module" src="../operations-dialog/launcher.js"></script>
-              <link rel="stylesheet" href="../operations-feed/styles.css?v=20261208-loader">
-              <script type="module" src="../operations-feed/main.js?v=20261208-loader"></script>
+              <link rel="stylesheet" href="../operations-feed/styles.css?v=20261210-startup">
+              <script type="module" src="../operations-feed/main.js?v=20261210-startup"></script>
               <header class="home-card__header"><h2>Платежи и операции</h2></header>
               <div class="home-status-tabs" role="group" aria-label="Статус операций">
                 <button type="button" aria-pressed="true" data-operation-status="all">Все <span data-operation-count></span></button>

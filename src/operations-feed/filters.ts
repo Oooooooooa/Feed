@@ -1,5 +1,5 @@
 import {NgTemplateOutlet} from '@angular/common';
-import {ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, output, signal, TemplateRef, viewChild} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, linkedSignal, output, signal, TemplateRef, viewChild} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {TUI_FIRST_DAY, TUI_LAST_DAY, TuiDay, TuiDayRange, TuiMonth} from '@taiga-ui/cdk';
 import {TuiButton, TuiCalendar, TuiCheckbox, TuiDataList, TuiDropdown, TuiIcon, TuiNumberFormat} from '@taiga-ui/core';
@@ -74,25 +74,25 @@ function savedFilterDate(value: unknown): TuiDay | null {
   ],
   template: `
     @if (!tableOnly()) {
-      @if (newLayout()) {
+      @if (newLayout() && currentDirection() !== 'income') {
         <div class="operations-clearable-filter">
-          <button #statusTrigger type="button" tuiChip size="s" [appearance]="directionFilterActive() ? 'accent' : 'secondary-grayscale'"
+          <button #statusTrigger type="button" tuiChip size="s" [appearance]="toolbarStatusActive() ? 'accent' : 'secondary-grayscale'"
             [tuiDropdown]="directionDropdown" [tuiDropdownOpen]="statusOpen()" (tuiDropdownOpenChange)="setStatusOpen($event)" aria-haspopup="listbox"
             [attr.aria-expanded]="statusOpen()">
-            {{ directionLabel() }}
-            @if (!allOutgoingSelected() && outgoingStatuses().length > 1) {
-              <span tuiBadge tuiTheme="dark" size="s" appearance="neutral">{{ outgoingStatuses().length }}</span>
+            {{ currentDirection() ? 'Статус' : directionLabel() }}
+            @if (toolbarStatusCount() > 1 && (currentDirection() || !allOutgoingSelected())) {
+              <span tuiBadge tuiTheme="dark" size="s" appearance="neutral">{{ toolbarStatusCount() }}</span>
             }
-            @if (directionFilterActive()) {
+            @if (toolbarStatusActive()) {
               <span class="operations-filter-clear-space" aria-hidden="true"></span>
             } @else {
               <tui-icon icon="@tui.pragmatic.small.chevron-down" aria-hidden="true" />
             }
           </button>
-          @if (directionFilterActive()) {
+          @if (toolbarStatusActive()) {
             <button type="button" tuiIconButton size="xs" appearance=""
-              class="operations-filter-clear" iconStart="@tui.x" aria-label="Сбросить направления и статусы"
-              (click)="resetDirectionFilter(); statusTrigger.focus()">Сбросить направления и статусы</button>
+              class="operations-filter-clear" iconStart="@tui.x"
+              (click)="resetToolbarStatusFilter(); statusTrigger.focus()">{{ currentDirection() ? 'Сбросить статусы' : 'Сбросить направления и статусы' }}</button>
           }
         </div>
       }
@@ -309,31 +309,36 @@ function savedFilterDate(value: unknown): TuiDay | null {
     </ng-template>
 
     <ng-template #directionDropdown>
-      <tui-data-list size="l" aria-label="Направления и статусы операций" aria-multiselectable="true">
-        <label tuiOption [attr.aria-selected]="allPaymentsSelected()">
-          <input tuiCheckbox size="m" type="checkbox" [ngModel]="allPaymentsSelected()"
-            (click)="keepDirectionAllChecked($event)" (ngModelChange)="resetDirectionFilter()" />
-          Все платежи
-          <ng-container *ngTemplateOutlet="optionCount; context: {$implicit: statusCounts()['all'] ?? 0}" />
-        </label>
-        <hr />
-        <label tuiOption [attr.aria-selected]="incomingSelected()">
-          <input tuiCheckbox size="m" type="checkbox" [ngModel]="incomingSelected()"
-            (ngModelChange)="selectIncoming($event)" />
-          Поступления
-          <ng-container *ngTemplateOutlet="optionCount; context: {$implicit: statusCounts()['income'] ?? 0}" />
-        </label>
-        <label tuiOption [attr.aria-selected]="allOutgoingSelected()">
-          <input tuiCheckbox size="m" type="checkbox" [ngModel]="outgoingCheckboxState()"
-            (ngModelChange)="selectOutgoing($event)" />
-          Списания
-          <ng-container *ngTemplateOutlet="optionCount; context: {$implicit: statusCounts()['expense'] ?? 0}" />
-        </label>
-        <div role="group" aria-label="Статусы списаний" style="margin-inline-start: 1rem">
+      <tui-data-list size="l" [attr.aria-label]="currentDirection() ? 'Статусы операций' : 'Направления и статусы операций'"
+        aria-multiselectable="true">
+        @let selection = currentDirection() ? currentStatuses : outgoingStatuses;
+        @if (!currentDirection()) {
+          <label tuiOption [attr.aria-selected]="allPaymentsSelected()">
+            <input tuiCheckbox size="m" type="checkbox" [ngModel]="allPaymentsSelected()"
+              (click)="keepDirectionAllChecked($event)" (ngModelChange)="resetDirectionFilter()" />
+            Все платежи
+            <ng-container *ngTemplateOutlet="optionCount; context: {$implicit: statusCounts()['all'] ?? 0}" />
+          </label>
+          <hr />
+          <label tuiOption [attr.aria-selected]="incomingSelected()">
+            <input tuiCheckbox size="m" type="checkbox" [ngModel]="incomingSelected()"
+              (ngModelChange)="selectIncoming($event)" />
+            Поступления
+            <ng-container *ngTemplateOutlet="optionCount; context: {$implicit: statusCounts()['income'] ?? 0}" />
+          </label>
+          <label tuiOption [attr.aria-selected]="allOutgoingSelected()">
+            <input tuiCheckbox size="m" type="checkbox" [ngModel]="outgoingCheckboxState()"
+              (ngModelChange)="selectOutgoing($event)" />
+            Списания
+            <ng-container *ngTemplateOutlet="optionCount; context: {$implicit: statusCounts()['expense'] ?? 0}" />
+          </label>
+        }
+        <div role="group" [attr.aria-label]="currentDirection() === 'all' ? 'Статусы всех операций' : 'Статусы списаний'"
+          [style.margin-inline-start]="currentDirection() ? null : '1rem'">
           @for (item of statusOptions; track item.id) {
-            <label tuiOption [attr.aria-selected]="outgoingStatuses().includes(item.id)">
-              <input tuiCheckbox size="m" type="checkbox" [ngModel]="outgoingStatuses().includes(item.id)"
-                (ngModelChange)="changeSelection(outgoingStatuses, item.id, $event)" />
+            <label tuiOption [attr.aria-selected]="selection().includes(item.id)">
+              <input tuiCheckbox size="m" type="checkbox" [ngModel]="selection().includes(item.id)"
+                (ngModelChange)="changeSelection(selection, item.id, $event)" />
               {{ item.label }}
               <ng-container *ngTemplateOutlet="optionCount; context: {$implicit: statusCounts()[item.id] ?? 0}" />
             </label>
@@ -509,6 +514,7 @@ export class OperationFilters {
   readonly oldLayout = input(false);
   readonly newLayout = input(false);
   readonly tableOnly = input(false);
+  readonly currentDirection = input<string | null>(null);
   readonly tablePreferencesChange = output<SavedPaymentFilters>();
   private readonly allDirections = ['expense', 'income'] as const;
 
@@ -591,10 +597,18 @@ export class OperationFilters {
     {id: 'rejected', label: 'Отклоненные'},
     {id: 'draft', label: 'Черновики'},
   ];
-  protected readonly statusOpen = signal(false);
+  protected readonly statusOpen = linkedSignal<string | null, boolean>({
+    source: this.currentDirection,
+    computation: () => false,
+  });
   protected readonly statusCounts = signal<Partial<Record<string, number>>>({});
   protected readonly incomingSelected = signal(false);
   protected readonly outgoingStatuses = signal<readonly string[]>([]);
+  protected readonly currentStatuses = signal<readonly string[]>([]);
+  protected readonly toolbarStatusCount = computed(() =>
+    (this.currentDirection() ? this.currentStatuses() : this.outgoingStatuses()).length);
+  protected readonly toolbarStatusActive = computed(() =>
+    this.currentDirection() ? this.toolbarStatusCount() > 0 : this.directionFilterActive());
   protected readonly allOutgoingSelected = computed(() => this.outgoingStatuses().length === this.statusOptions.length);
   protected readonly outgoingCheckboxState = computed(() => {
     if (!this.outgoingStatuses().length) return false;
@@ -630,7 +644,11 @@ export class OperationFilters {
     };
     for (const option of tabs?.querySelectorAll<HTMLButtonElement>('[data-operation-status]') ?? []) {
       const id = option.dataset['operationStatus'];
-      if (id && id !== 'all') counts[id] = Number(option.dataset['operationOutgoingCount'] ?? 0);
+      if (id && id !== 'all') {
+        counts[id] = this.currentDirection()
+          ? Number(option.querySelector('[data-operation-count]')?.textContent ?? 0)
+          : Number(option.dataset['operationOutgoingCount'] ?? 0);
+      }
     }
     this.statusCounts.set(counts);
   }
@@ -847,6 +865,15 @@ export class OperationFilters {
     if (this.allPaymentsSelected()) event.preventDefault();
   }
 
+  protected resetToolbarStatusFilter(): void {
+    if (this.currentDirection()) {
+      this.currentStatuses.set([]);
+      this.emitFilters();
+    } else {
+      this.resetDirectionFilter();
+    }
+  }
+
   protected resetDirectionFilter(): void {
     this.selectedStatuses.set([]);
     this.incomingSelected.set(false);
@@ -995,7 +1022,9 @@ export class OperationFilters {
         ...selection,
         directions,
         ...(outgoingStatuses.length ? {outgoingStatuses} : {}),
-        ...(this.tableOnly() ? {purposes, creators, creationMethods} : {}),
+        ...(this.tableOnly()
+          ? {purposes, creators, creationMethods}
+          : {currentStatuses: this.currentStatuses()}),
         ...(this.newLayout() ? {paymentTypes} : {}),
         favoriteOnly: this.favoriteOnly(),
       },

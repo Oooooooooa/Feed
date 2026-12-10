@@ -1,7 +1,7 @@
 (() => {
   const app = document.querySelector('.desktop-app');
   const assets = new URL('../assets/credits/', document.currentScript.src);
-  const image = (name, className = '') => `<img class="${className}" src="${new URL(name, assets)}" alt="">`;
+  const image = (name, className = '') => `<img class="${className}" src="${new URL(name, assets)}" loading="lazy" decoding="async" alt="">`;
   const navigate = page => app.dispatchEvent(new CustomEvent('prototype-navigate', { detail: { page } }));
   const row = (title, description, avatar, action = '') => `<div class="credits-row">${avatar}<div class="credits-row__copy"><strong>${title}</strong><small>${description}</small></div>${action}</div>`;
   const avatar = name => `<span class="credits-avatar">${image(name)}</span>`;

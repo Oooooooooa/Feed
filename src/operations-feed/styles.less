@@ -27,6 +27,8 @@
 .payments-table-scrollbar-dock,
 [data-operations-showcase] {
   .tbank-theme();
+
+  --tui-typography-family-text: 'Neue Haas Unica W1G', tuiText;
 }
 
 @media (width > 760px) {
@@ -136,6 +138,21 @@
     border-radius: 0;
     background: none;
 
+    .operations-payment-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+
+      > [tuiFade] {
+        min-inline-size: 0;
+      }
+
+      > [tuiBadge] {
+        flex: none;
+        translate: 0 -2px;
+      }
+    }
+
     &:not(.payments-table-row) [tuiCell] {
       margin-block: calc(-1 * var(--operations-hover-extension));
       padding-block: calc(.5rem + var(--operations-hover-extension));
@@ -160,11 +177,16 @@
         pointer-events: none;
       }
 
-      &:is(:hover, :focus-within) {
+      &:is(:hover, :focus-visible, :has(:focus-visible:not([data-operation-details]))) {
         background: var(--tui-const-dark-blue-alpha-6);
 
         &::after {
           border-color: transparent;
+        }
+
+        > .payments-table-actions {
+          opacity: 1;
+          pointer-events: auto;
         }
       }
 
@@ -192,7 +214,8 @@
         }
       }
 
-      .payments-table-status {
+      .payments-table-status,
+      .payments-table-type > [tuiChip] {
         align-self: center;
       }
 
@@ -208,21 +231,35 @@
         &::before {
           position: absolute;
           z-index: -1;
-          inset: -8px 0 -8px -24px;
+          inset: -12px -12px -12px -24px;
           backdrop-filter: blur(3px);
-          mask-image: linear-gradient(to right, transparent, #000 24px);
+          mask-image:
+            linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 12px), transparent),
+            linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+          mask-composite: intersect;
           pointer-events: none;
           content: '';
+        }
+
+        > [tuiGroup] {
+          column-gap: 1px;
+          border-radius: var(--tui-radius-l);
+          background: var(--tui-background-accent-opposite);
+
+          > button {
+            mask-image: none;
+            outline: none;
+
+            &:focus-visible {
+              background: var(--tui-background-base);
+              color: var(--tui-text-primary);
+            }
+          }
         }
 
         [data-operation-action='sign'] {
           flex: none;
         }
-      }
-
-      &:is(:hover, :focus-within) > .payments-table-actions {
-        opacity: 1;
-        pointer-events: auto;
       }
 
       .payments-table-type,
@@ -266,10 +303,10 @@
     }
 
     .payments-table-head.is-pinned th:last-child {
-      background: var(--tui-background-base-alt);
+      background: var(--tui-background-elevation-1);
     }
 
-    .payments-table-row:is(:hover, :focus-within) > .payments-table-row-scroll > [tuiCell]:last-child {
+    .payments-table-row:is(:hover, :focus-visible, :has(:focus-visible:not([data-operation-details]))) > .payments-table-row-scroll > [tuiCell]:last-child {
       background: linear-gradient(var(--tui-const-dark-blue-alpha-6), var(--tui-const-dark-blue-alpha-6)),
         var(--tui-background-base);
     }
@@ -282,6 +319,7 @@
   .payments-table-head {
     box-sizing: border-box;
     position: relative;
+    z-index: 9;
     margin: 0;
     padding: 0 var(--operations-content-inset);
     border: 0;
@@ -294,20 +332,13 @@
       inline-size: var(--payments-head-width);
       max-inline-size: none;
       color: inherit;
-      isolation: isolate;
+      overflow: visible;
       background: transparent;
-      clip-path: inset(0 8px round 32px);
 
-      &::before {
-        position: absolute;
-        inset: 0 8px;
-        z-index: -1;
-        border: 1px solid var(--tui-background-elevation-1);
-        border-radius: 32px;
-        background: color-mix(in srgb, var(--tui-background-base-alt) 95%, transparent);
-        pointer-events: none;
-        content: '';
+      .payments-table-head-scroll {
+        clip-path: inset(0 calc(8px - var(--operations-content-inset)) round 32px);
       }
+
     }
 
     .payments-table-head-scroll {
@@ -365,7 +396,7 @@
       flex: none;
       color: var(--tui-text-secondary);
 
-      &.is-sorted {
+      &:is(:hover, :focus-visible, .is-sorted) {
         color: var(--tui-text-primary);
       }
     }
@@ -399,8 +430,18 @@
       border-radius: var(--tui-radius-m);
       background: transparent;
 
+      --payments-column-filter-color: var(--tui-text-secondary);
+
       > [tuiChip] {
         max-inline-size: 100%;
+      }
+
+      &:is(:hover, :focus-visible) {
+        --payments-column-filter-color: var(--tui-text-primary);
+      }
+
+      &.is-active {
+        --payments-column-filter-color: var(--tui-text-primary-on-accent-2);
       }
 
       &:focus-visible {
@@ -409,20 +450,30 @@
     }
 
     .payments-column-label {
-      min-inline-size: 0;
-      color: var(--tui-text-primary);
+      color: var(--tui-text-secondary);
       font: var(--tui-typography-body-s);
     }
 
+    .payments-column-label,
     .payments-column-filter-name {
       min-inline-size: 0;
+      font-weight: 700;
+    }
+
+    .payments-column-filter-name,
+    .payments-column-filter-icon {
+      color: var(--payments-column-filter-color);
+    }
+
+    .payments-column-filter-count {
+      font-weight: 700;
     }
 
     .payments-column-filter-clear {
       position: absolute;
       inset-inline-end: 4px;
       inset-block-start: 50%;
-      color: var(--tui-text-primary);
+      color: var(--tui-text-primary-on-accent-2);
       transform: translateY(-50%);
     }
   }

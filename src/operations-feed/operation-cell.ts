@@ -7,6 +7,8 @@ import {TuiAvatar, TuiBadge, TuiBadgedContent, TuiChip, TuiFade, TuiSkeleton, Tu
 import type {OperationAvatar, OperationCellData, OperationStatus} from './showcase-catalog';
 import {defaultPaymentColumnLayout, type PaymentColumnLayout} from './payment-columns';
 
+type PaymentStatusAppearance = 'positive' | 'warning' | 'negative' | 'neutral';
+
 export interface PaymentTableRow {
   readonly company: string;
   readonly counterpartyDetails: string;
@@ -18,7 +20,7 @@ export interface PaymentTableRow {
   readonly comment?: string;
   readonly creationMethod?: string;
   readonly dateTime: string;
-  readonly statusAppearance: 'positive' | 'warning' | 'negative' | 'neutral';
+  readonly statusAppearance: PaymentStatusAppearance;
 }
 
 export const operationAvatarAssets = new URL('./icons/showcase/', import.meta.url);
@@ -148,8 +150,11 @@ export const operationAvatarAssets = new URL('./icons/showcase/', import.meta.ur
                   <span tuiSubtitle>
                     <span tuiFade tuiFadeSize="4em" tabindex="-1" data-operation-description>{{ payment.purpose }}</span>
                   </span>
-                  <span tuiSubtitle>
-                    <span tuiFade tuiFadeSize="4em">{{ payment.category }}  •  {{ payment.status }}</span>
+                  <span tuiSubtitle class="operations-payment-meta">
+                    <span tuiFade tuiFadeSize="4em">{{ payment.category }}</span>
+                    @if (payment.status; as status) {
+                      <span tuiBadge tuiStatus size="s" [appearance]="payment.statusAppearance">{{ status }}</span>
+                    }
                   </span>
                 } @else if (row.description) {
                   <span tuiSubtitle>
@@ -236,7 +241,9 @@ export const operationAvatarAssets = new URL('./icons/showcase/', import.meta.ur
               }
               @case ('status') {
                 <div tuiCell="l" data-payment-column="status">
-                  <span tuiBadge tuiStatus class="payments-table-status" size="m" [appearance]="columns.statusAppearance">{{ payment.status }}</span>
+                  @if (payment.status; as status) {
+                    <span tuiBadge tuiStatus class="payments-table-status" size="m" [appearance]="columns.statusAppearance">{{ status }}</span>
+                  }
                 </div>
               }
               @case ('amount') {
@@ -279,7 +286,14 @@ export class ShowcaseOperationCell {
   readonly columnLayout = input<() => PaymentColumnLayout>(() => defaultPaymentColumnLayout);
   protected readonly homePaymentColumns = defaultPaymentColumnLayout.order.filter(column => column.id === 'counterparty');
   readonly actionSize = input<'s' | 'l'>('l');
-  readonly presentation = input<{purpose: string; category: string; status: string; requiresSignature: boolean; account: string} | null>(null);
+  readonly presentation = input<{
+    purpose: string;
+    category: string;
+    status: string | null;
+    statusAppearance: PaymentStatusAppearance;
+    requiresSignature: boolean;
+    account: string;
+  } | null>(null);
 
   protected readonly statusIcons: Record<OperationStatus, {icon: string; label: string}> = {
     pending: {icon: '@img.' + this.assetUrl('variants/pending.svg'), label: 'На авторизации или на исполнении'},

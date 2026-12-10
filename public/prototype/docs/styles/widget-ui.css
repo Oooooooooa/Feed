@@ -34,6 +34,8 @@
 .home-dashboard[data-account-layout="new"][data-widget-ui="tui"] .home-preapproved { padding: 20px 24px 24px; }
 :is(.home-dashboard[data-account-layout="new"], .payments-content)[data-widget-ui="tui"]:not(.is-operations-expanded) .home-operations { padding: 20px 16px 24px; }
 :is(.home-dashboard[data-account-layout="new"], .payments-content)[data-widget-ui="tui"]:not(.is-operations-expanded) .home-operations > .home-card__header { width: auto; margin: 0 8px -8px; }
+.display-settings-bar [data-operations-feed-setting][hidden] { display: none; }
+
 :is(.home-dashboard[data-account-layout="new"], .payments-content)[data-widget-ui="tui"]:not(.is-operations-expanded) :is(.home-operation-tabs, .home-operation-search, .home-operation-filters, .home-analytics) { margin-inline: 8px; }
 :is(.home-dashboard[data-account-layout="new"], .payments-content)[data-widget-ui="tui"]:not(.is-operations-expanded)
 .home-operations:not(.is-widget-minimized) {
@@ -66,6 +68,10 @@
   > .home-pinned-toolbar > .home-status-tabs,
   > .home-operation-filters > :is(.home-segmented, .home-favorite) {
     display: none;
+  }
+
+  &[data-operations-feed-variant="current"] > .home-operation-filters > .home-segmented:has([data-operation-filter]):not([hidden]) {
+    display: flex;
   }
 
   /* The Taiga field draws its own focus ring on the textfield host. */
@@ -358,28 +364,6 @@
     display: none;
   }
 
-  .operations-pinned-day {
-    position: fixed;
-    inset: auto;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    overflow: visible;
-    pointer-events: none;
-    color: inherit;
-    background: transparent;
-  }
-
-  .operations-pinned-day::before {
-    content: "";
-    position: absolute;
-    inset: 12px 8px 2px;
-    border: 1px solid var(--tui-background-elevation-1);
-    border-radius: 32px;
-    background: color-mix(in srgb, var(--tui-background-base-alt) 95%, transparent);
-    opacity: var(--operations-pinned-day-opacity, 1);
-  }
-
   .operations-pinned-day-content {
     position: absolute;
     overflow: clip;
@@ -391,6 +375,7 @@
 
   .operations-pinned-day-content > h3 {
     position: absolute;
+    inset-block-start: 0;
     inset-inline: 0;
     padding-block: 0 12px;
     font: var(--tui-typography-ui-m);
@@ -418,6 +403,85 @@
   &.operations-days-only .operations-day-totals > [data-amount-tone="positive"] {
     inline-size: calc(15ch - 8px);
     text-align: end;
+  }
+}
+:is(.home-dashboard, .payments-content) .home-operations {
+  :is(.operations-pinned-day, .payments-table-head-surface) {
+    position: fixed;
+    inset: auto;
+    /* On exit the surface drops below the headings (z-index: 9). */
+    z-index: 8;
+    display: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    pointer-events: none;
+    color: inherit;
+    background: transparent;
+  }
+
+  :is(.operations-pinned-day, .payments-table-head-surface):popover-open {
+    display: block;
+  }
+
+  :is(.operations-pinned-day, .payments-table-head-surface)::before,
+  :is(.operations-pinned-day, .payments-table-head-surface)::after {
+    content: "";
+    position: absolute;
+    inset: var(--operations-pinned-surface-inset, 12px 8px 2px);
+    border-radius: 32px;
+  }
+
+  :is(.operations-pinned-day, .payments-table-head-surface)::before {
+    background: var(--tui-background-elevation-1);
+  }
+
+  :is(.operations-pinned-day, .payments-table-head-surface)::after {
+    box-shadow: var(--tui-shadow-medium);
+  }
+
+  .payments-table-head-surface {
+    --operations-pinned-surface-inset: 0 8px;
+    inset: var(--payments-head-top) auto auto var(--payments-head-left);
+    inline-size: var(--payments-head-width);
+    block-size: var(--payments-table-head-height, 44px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.operations-pinned-day, .payments-table-head-surface) {
+      --operations-pinned-surface-duration: 120ms;
+      transition: display var(--operations-pinned-surface-duration) allow-discrete;
+
+      &::before,
+      &::after {
+        opacity: 0;
+        translate: 0 2px;
+        transition:
+          opacity var(--operations-pinned-surface-duration) ease-out,
+          translate var(--operations-pinned-surface-duration) ease-out;
+      }
+
+      &:popover-open::before,
+      &:popover-open::after {
+        opacity: 1;
+        translate: 0 0;
+
+        @starting-style {
+          translate: 0 2px;
+        }
+      }
+
+      &:popover-open::before {
+        transition-property: translate;
+      }
+
+      &:popover-open::after {
+        @starting-style {
+          opacity: 0;
+        }
+      }
+    }
   }
 }
 :is(.home-dashboard[data-account-layout="new"], .payments-content)[data-widget-ui="tui"]:not(.is-operations-expanded) .home-operation { margin-top: 4px; padding: 8px; border-radius: 8px; }

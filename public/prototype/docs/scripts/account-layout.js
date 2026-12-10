@@ -197,7 +197,7 @@
   });
   const banner = document.createElement('aside');
   banner.className = 'new-credit-banner new-only-widget';
-  banner.innerHTML = '<div class="new-credit-banner__copy"><strong>Персональный<br>счетовод</strong><p>Посчитает деньги</p></div><img class="new-credit-banner__image" src="./assets/home/personal-accountant.png" width="192" height="145" alt=""><button class="new-credit-banner__close" type="button" aria-label="Скрыть баннер"><img src="./assets/home/personal-accountant-close.svg" width="24" height="24" alt=""></button>';
+  banner.innerHTML = '<div class="new-credit-banner__copy"><strong>Персональный<br>счетовод</strong><p>Посчитает деньги</p></div><img class="new-credit-banner__image" src="./assets/home/personal-accountant.png" width="192" height="145" loading="lazy" decoding="async" alt=""><button class="new-credit-banner__close" type="button" aria-label="Скрыть баннер"><img src="./assets/home/personal-accountant-close.svg" width="24" height="24" alt=""></button>';
   investments.before(banner);
   function rainConfetti() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

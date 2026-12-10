@@ -11,7 +11,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>B-Tank Useless</title>
+    <title>Т-Банк Бизнес</title>
     <link rel="stylesheet" href="./styles/tokens.css?v=20261009-primary-80" />
     <link rel="stylesheet" href="./styles/desktop.css?v=20261009-primary-80" />
     <link rel="stylesheet" href="./styles/local-fonts.css?v=20261009-primary-80" />
@@ -39,12 +39,12 @@
     </style>
   </head>
   <body>
-    <div class="prototype-loading" role="status" aria-label="Загрузка прототипа">
+    <div class="prototype-loading" data-operations-loading role="status" aria-label="Загрузка прототипа">
       <tui-loader></tui-loader>
     </div>
     <script>
       window.addEventListener('load', () => {
-        document.querySelector('.prototype-loading').remove();
+        document.querySelector('[data-operations-loading]:not([data-feed-initializing])')?.remove();
       }, {once: true});
     </script>
     <div
@@ -578,8 +578,8 @@
             <section class="home-card home-operations" aria-label="Платежи и операции">
               <link rel="stylesheet" href="./operations-dialog/launcher.css">
               <script type="module" src="./operations-dialog/launcher.js?v=20261127-payments"></script>
-              <link rel="stylesheet" href="./operations-feed/styles.css?v=20261208-loader">
-              <script type="module" src="./operations-feed/main.js?v=20261208-loader"></script>
+              <link rel="stylesheet" href="./operations-feed/styles.css?v=20261210-row-focus">
+              <script type="module" src="./operations-feed/main.js?v=20261210-startup"></script>
               <header class="home-card__header"><h2>Платежи и операции</h2></header>
               <div class="home-status-tabs" role="group" aria-label="Статус операций">
                 <button type="button" aria-pressed="true" data-operation-status="completed">Исполненные <span data-operation-count></span></button>
@@ -1137,6 +1137,10 @@
           <button class="prototype-mode-pill is-active" type="button" data-account-layout="new" aria-pressed="true">new</button>
           <button class="prototype-mode-pill" type="button" data-account-layout="future" aria-pressed="false">Future</button>
         </div>
+        <div class="prototype-mode-switch" role="group" data-operations-feed-setting data-setting-label="Лента операций" hidden>
+          <button class="prototype-mode-pill" type="button" data-operations-feed-option="current" aria-pressed="false">Вариант 1</button>
+          <button class="prototype-mode-pill" type="button" data-operations-feed-option="future" aria-pressed="true">Вариант 2</button>
+        </div>
         <div class="prototype-mode-switch" role="group" aria-label="Структура меню">
           <button class="prototype-mode-pill" type="button" data-nav-structure-mode="current" aria-pressed="false">Как сейчас</button>
           <button class="prototype-mode-pill is-active" type="button" data-nav-structure-mode="desired" aria-pressed="true">Как хотим</button>
@@ -1159,22 +1163,22 @@
     <script src="./scripts/new-home-menu.js?v=20261009-home-submenu"></script>
     <script src="./scripts/acquiring-page.js?v=20261009-control-threshold"></script>
     <script src="./scripts/desktop-nav-20260521d.js?v=20261127-payment-table-resize"></script>
-    <script src="./scripts/home-dashboard.js?v=20261208-home-on-load"></script>
+    <script src="./scripts/home-dashboard.js?v=20261210-status-alignment"></script>
     <script src="./scripts/account-menu.js?v=20261105-card-counts"></script>
-    <script src="./scripts/account-layout.js?v=20261106-credit-icons-img-3"></script>
+    <script src="./scripts/account-layout.js?v=20261210-lazy-images"></script>
     <script src="./scripts/balance-settings.js?v=20261105-checking-scope"></script>
     <script src="./scripts/content-scroll.js?v=20261105-shared-columns"></script>
     <script src="./scripts/content-corners.js?v=20261022-smooth-promos"></script>
     <link rel="stylesheet" href="./styles/money-action.css?v=20261009-money-action" />
     <link rel="stylesheet" href="./styles/account-appearance.css?v=20261105-content-breakpoint" />
     <script src="./scripts/account-appearance.js?v=20261106-credit-compact"></script>
-    <link rel="stylesheet" href="./styles/widget-ui.css?v=20261201-pinned-day-handoff" />
+    <link rel="stylesheet" href="./styles/widget-ui.css?v=20261210-feed-variants" />
     <link rel="stylesheet" href="./styles/accounts-pages.css?v=20261105-hidden-accounts-tap" />
     <script src="./scripts/accounts-pages.js?v=20261105-hidden-accounts-tap"></script>
     <link rel="stylesheet" href="./styles/savings-page.css?v=20261105-savings-entry" />
     <script src="./scripts/savings-page.js?v=20261105-savings-entry"></script>
     <link rel="stylesheet" href="./styles/credits-page.css?v=20261105-credits-hovers" />
-    <script src="./scripts/credits-page.js?v=20261105-four-credits"></script>
+    <script src="./scripts/credits-page.js?v=20261210-lazy-images"></script>
     <link rel="stylesheet" href="./styles/settings-bar.css?v=20261105-dark-settings" />
     <script src="./scripts/settings-bar.js?v=20261105-start-hidden"></script>
   </body>

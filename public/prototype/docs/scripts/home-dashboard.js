@@ -27,6 +27,7 @@
   const statusButtons = [...statusTabs.querySelectorAll('[data-operation-status]')];
   const defaultStatus = statusButtons.find(button => button.getAttribute('aria-pressed') === 'true');
   const dashboard = operationsWidget.closest('.home-dashboard');
+  const app = dashboard.closest('.desktop-app');
   const favorite = operationsWidget.querySelector('.home-favorite');
   const filters = operationsWidget.querySelector('.home-operation-filters');
   const typeFilters = typeButtons[0].closest('.home-segmented');
@@ -40,6 +41,46 @@
   let section = 'operations';
   let isOld = dashboard.dataset.accountLayout === 'old';
   const isNew = () => !isOld && operationsWidget.dataset.operationFeedLayout !== 'future';
+  const isCurrentFeed = () => isNew() && operationsWidget.dataset.operationsFeedVariant === 'current';
+  const feedSetting = document.querySelector('[data-operations-feed-setting]');
+  const feedOptions = [...(feedSetting?.querySelectorAll('[data-operations-feed-option]') ?? [])];
+  const feedStorageKey = 'prototype.operations-feed-variant';
+  const launchParams = new URLSearchParams(location.search);
+  const feedUrlValues = {current: 'variant-1', future: 'variant-2'};
+  const requestedFeed = launchParams.get('feed');
+  const requestedVariant = feedOptions.find(option => {
+    const variant = option.dataset.operationsFeedOption;
+    return feedUrlValues[variant] === requestedFeed || variant === requestedFeed;
+  })?.dataset.operationsFeedOption;
+  let hasFeedLink = !!requestedVariant;
+  let feedVariant = requestedVariant ?? 'future';
+  if (!requestedVariant) {
+    try {
+      if (localStorage.getItem(feedStorageKey) === 'current') feedVariant = 'current';
+    } catch {}
+  }
+
+  function syncFeedUrl() {
+    if (!hasFeedLink || !isNew()) return;
+    const url = new URL(location.href);
+    url.searchParams.set('feed', feedUrlValues[feedVariant]);
+    if (app.dataset.currentPage === 'payments') {
+      url.searchParams.set('page', 'payments');
+    } else if (url.searchParams.get('page') === 'payments') {
+      url.searchParams.delete('page');
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+
+  function syncFeedVariant() {
+    if (feedSetting) feedSetting.hidden = !isNew();
+    operationsWidget.dataset.operationsFeedVariant = feedVariant;
+    for (const option of feedOptions) {
+      option.setAttribute('aria-pressed', String(option.dataset.operationsFeedOption === feedVariant));
+    }
+  }
+
+  syncFeedVariant();
   let query = '';
   const defaultFacets = {
     from: '', to: '', accounts: [], counterparties: [], categories: [],
@@ -75,7 +116,10 @@
   const monthTitle = document.createElement('span');
   monthTitle.className = 'operations-medium-text';
   monthHeading.className = 'operations-month-heading';
+  // Keep the month summary static until collapsing by day is available again.
+  const monthToggleEnabled = false;
   const monthToggle = document.createElement('button');
+  monthToggle.hidden = !monthToggleEnabled;
   monthToggle.type = 'button';
   monthToggle.className = 'operations-month-toggle';
   monthToggle.setAttribute('aria-expanded', 'true');
@@ -133,6 +177,7 @@
 
   function filterOperations() {
     const payments = isNew() && operationsWidget.parentElement.matches('.payments-content');
+    const current = isCurrentFeed() && !payments;
     const facets = payments ? tableFacets ?? defaultFacets : toolbarFacets;
     const isOldDrafts = isOld && section === 'draft';
     const isOldWork = isOld && section === 'work';
@@ -143,18 +188,21 @@
     const paymentTypes = isNew() ? facets.paymentTypes ?? [] : [];
     const minAmount = isOld || isNew() ? facets.minAmount : null;
     const maxAmount = isOld || isNew() ? facets.maxAmount : null;
-    const newStatuses = facets.statuses ?? [];
-    const outgoingStatuses = facets.outgoingStatuses ?? [];
+    const newStatuses = current
+      ? (kind === 'income' ? [] : facets.currentStatuses ?? [])
+      : facets.statuses ?? [];
+    const outgoingStatuses = current ? [] : facets.outgoingStatuses ?? [];
     const statusChanged = isNew()
       ? newStatuses.length > 0 || outgoingStatuses.length > 0
       : !isOld && status !== defaultStatusId;
     const newDirections = facets.directions ?? ['expense', 'income'];
-    const kindChanged = isNew() ? newDirections.length !== 2 : kind !== 'all';
+    const useDirectionTabs = current || !isNew();
+    const kindChanged = useDirectionTabs ? kind !== 'all' : newDirections.length !== 2;
     const purposes = payments ? facets.purposes ?? [] : [];
     const creators = payments ? facets.creators ?? [] : [];
     const creationMethods = payments ? facets.creationMethods ?? [] : [];
     const filtered = !!query || onlyFavorites || statusChanged
-      || section !== 'operations' || kindChanged
+      || (!payments && section !== 'operations') || kindChanged
       || !!facets.from || accounts.length > 0 || facets.counterparties.length > 0
       || categories.length > 0 || paymentTypes.length > 0 || purposes.length > 0 || creators.length > 0 || creationMethods.length > 0
       || minAmount !== null || maxAmount !== null;
@@ -193,7 +241,8 @@
         : row.textContent).toLocaleLowerCase('ru');
       const matchesSearch = !query || searchText.includes(query)
         || row.dataset.operationAccountNumber?.includes(query)
-        || (isNew() && row.dataset.operationDocument?.includes(query));
+        || (isNew() && (row.dataset.operationDocument?.includes(query)
+          || row.dataset.operationStatusLabel?.toLocaleLowerCase('ru').includes(query)));
       const matchesFavorite = !onlyFavorites || row.dataset.operationFavorite === 'true';
       const date = row.dataset.operationDate ?? row.closest('.home-day').dataset.operationDate;
       const matchesDate = !facets.from || (date >= facets.from && date <= facets.to);
@@ -217,7 +266,7 @@
           && (rowKind !== 'expense' || !outgoingStatuses.length || outgoingStatuses.includes(rowStatus))
         : activeStatus === 'all' || rowStatus === activeStatus;
       hasRowsWithStatus ||= matchesStatus;
-      const matchesKind = isNew() ? newDirections.includes(rowKind) : kind === 'all' || rowKind === kind;
+      const matchesKind = useDirectionTabs ? kind === 'all' || rowKind === kind : newDirections.includes(rowKind);
       const matchesFilters = !showOperationFilters || (eligible && matchesKind);
       if (payments && creator && eligibleForCreator && matchesKind && matchesStatus) currentPaymentCreators.add(creator);
 
@@ -309,13 +358,32 @@
     }
   }
 
-  bindSelection(typeButtons, button => { kind = button.dataset.operationFilter; });
+  bindSelection(typeButtons, button => {
+    kind = button.dataset.operationFilter;
+    operationsWidget.dispatchEvent(new Event('operations-feed-direction-change'));
+  });
+  for (const option of feedOptions) {
+    option.addEventListener('click', () => {
+      const next = option.dataset.operationsFeedOption;
+      if (feedVariant === next) return;
+      feedVariant = next;
+      hasFeedLink = true;
+      syncFeedUrl();
+      try {
+        localStorage.setItem(feedStorageKey, feedVariant);
+      } catch {}
+      syncFeedVariant();
+      operationsWidget.dispatchEvent(new Event('operations-feed-variant-change'));
+      filterOperations();
+    });
+  }
   bindSelection(statusButtons, button => { status = button.dataset.operationStatus; });
   bindSelection(workStatusButtons, button => { workStatus = button.dataset.operationWorkStatus; });
   document.addEventListener('account-layout-change', () => {
     const oldLayout = dashboard.dataset.accountLayout === 'old';
     if (isOld === oldLayout) return;
     isOld = oldLayout;
+    syncFeedVariant();
     section = 'operations';
     filters.scrollLeft = 0;
     filterOperations();
@@ -389,17 +457,8 @@
   pinnedDay.append(pinnedDayContent);
   operationsWidget.append(pinnedDay);
   let frame = 0;
-  let pinnedContent = '';
-  let coveredHeadings = [];
+  let coveredHeading = null;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const landingDistance = 32;
-
-  function easeDayOffset(offset, distance) {
-    if (offset >= distance) return offset;
-    // Match the scroll speed at the start of the approach and ease it to zero at the sticky inset.
-    const remaining = offset / distance;
-    return offset * remaining * (2 - remaining);
-  }
 
   function updateMonthToggle() {
     const collapsed = operationsWidget.classList.contains('operations-days-only');
@@ -433,12 +492,27 @@
     }
   }
 
-  monthToggle.addEventListener('click', toggleMonth);
+  if (monthToggleEnabled) monthToggle.addEventListener('click', toggleMonth);
 
   function hidePinnedDay() {
     if (pinnedDay.matches(':popover-open')) pinnedDay.hidePopover();
-    coveredHeadings.forEach(item => item.classList.remove('operations-day-covered'));
-    coveredHeadings = [];
+    coveredHeading?.classList.remove('operations-day-covered');
+    coveredHeading = null;
+    pinnedDayContent.replaceChildren();
+  }
+
+  function slidePinnedDayParts(heading, from, to, fill) {
+    const parts = heading.querySelectorAll(':scope > [tuiTitle], :scope > .operations-day-totals > span');
+    const keyframes = [{translate: `0 ${from}px`}, {translate: `0 ${to}px`}];
+    return Array.from(parts, (part, index) => {
+      part.getAnimations().forEach(animation => animation.cancel());
+      return part.animate(keyframes, {
+        duration: 200,
+        delay: index * 32,
+        easing: 'cubic-bezier(.2, .75, .25, 1)',
+        fill,
+      });
+    });
   }
 
   function updatePinnedDay() {
@@ -455,49 +529,22 @@
     const headingStyle = first && getComputedStyle(first);
     const inset = parseFloat(headingStyle?.insetBlockStart);
     const positions = headings.map(heading => heading.getBoundingClientRect());
-    const pinnedIndex = positions.findLastIndex(bounds => bounds.top <= inset);
-    const index = Math.max(0, pinnedIndex);
+    const index = positions.findLastIndex(bounds => bounds.top <= inset);
     const heading = headings[index];
     const bounds = positions[index];
-    const next = headings[index + 1];
-    const nextBounds = positions[index + 1];
-
-    const distance = reducedMotion.matches ? 0 : landingDistance;
-    const offset = pinnedIndex === -1 && bounds ? bounds.top - inset : 0;
-    const approaching = offset > 0 && offset < distance;
-    if (isOld || !heading || (pinnedIndex === -1 && !approaching)
-      || (!next && bounds.bottom <= inset) || !pinnedDay.showPopover) {
+    if (isOld || !heading || (index === headings.length - 1 && bounds.bottom <= inset)
+      || !pinnedDay.showPopover) {
       hidePinnedDay();
       return;
     }
 
-    const nextOffset = !approaching && nextBounds ? easeDayOffset(nextBounds.top - inset, distance) : Infinity;
-    const showNext = nextOffset < bounds.height;
-    const visibleHeadings = showNext ? [heading, next] : [heading];
-    const content = visibleHeadings.map(item => item.innerHTML).join('');
-    if (content !== pinnedContent || visibleHeadings.length !== coveredHeadings.length
-      || visibleHeadings.some((item, index) => item !== coveredHeadings[index])) {
-      pinnedContent = content;
-      coveredHeadings.forEach(item => item.classList.remove('operations-day-covered'));
-      pinnedDayContent.replaceChildren(...visibleHeadings.map(item => item.cloneNode(true)));
-      coveredHeadings = visibleHeadings;
-      coveredHeadings.forEach(item => item.classList.add('operations-day-covered'));
-    }
-
     const bottomPadding = 4;
     const stickyGap = parseFloat(headingStyle.getPropertyValue('--operations-day-sticky-gap'));
-    const pinnedDayTop = (Number.isFinite(stickyGap) ? inset - stickyGap : topbarBottom)
-      + (approaching ? easeDayOffset(offset, distance) : 0);
     const topGap = Number.isFinite(stickyGap) ? stickyGap : inset - topbarBottom;
-    const remaining = approaching ? offset / distance : 0;
-    pinnedDay.style.setProperty('--operations-pinned-day-opacity', String(1 - remaining ** 2 * (3 - 2 * remaining)));
-    const push = showNext ? nextOffset - bounds.height : 0;
-    const progress = bounds.height ? -push / bounds.height : 0;
-    const height = showNext ? bounds.height + (nextBounds.height - bounds.height) * progress : bounds.height;
-    // Clip the outgoing heading at the top, while the incoming heading remains visible below the pill.
-    const contentHeight = showNext ? Math.max(height, nextOffset + nextBounds.height) : height;
+    // Keep the pill and the clipping window the same size across days, including wrapped totals.
+    const height = Math.max(...positions.map(position => position.height));
     Object.assign(pinnedDay.style, {
-      top: `${pinnedDayTop}px`,
+      top: `${inset - topGap}px`,
       left: `${card.left}px`,
       width: `${card.width}px`,
       height: `${topGap + height + bottomPadding}px`,
@@ -506,10 +553,28 @@
       top: `${topGap}px`,
       left: `${bounds.left - card.left}px`,
       width: `${bounds.width}px`,
-      height: `${contentHeight}px`,
+      height: `${height}px`,
     });
-    pinnedDayContent.children[0].style.top = `${push}px`;
-    if (showNext) pinnedDayContent.children[1].style.top = `${nextOffset}px`;
+
+    const displayed = pinnedDayContent.lastElementChild;
+    if (heading !== coveredHeading || heading.innerHTML !== displayed?.innerHTML) {
+      const previousIndex = headings.indexOf(coveredHeading);
+      const incoming = heading.cloneNode(true);
+      incoming.classList.remove('operations-day-covered');
+      coveredHeading?.classList.remove('operations-day-covered');
+      heading.classList.add('operations-day-covered');
+      coveredHeading = heading;
+
+      if (displayed && previousIndex >= 0 && previousIndex !== index && !reducedMotion.matches) {
+        const shift = index > previousIndex ? height : -height;
+        pinnedDayContent.replaceChildren(displayed, incoming);
+        const lastOutgoingSlide = slidePinnedDayParts(displayed, 0, -shift, 'forwards').at(-1);
+        lastOutgoingSlide.addEventListener('finish', () => displayed.remove(), {once: true});
+        slidePinnedDayParts(incoming, shift, 0, 'backwards');
+      } else {
+        pinnedDayContent.replaceChildren(incoming);
+      }
+    }
     if (!pinnedDay.matches(':popover-open')) pinnedDay.showPopover();
   }
 
@@ -517,18 +582,19 @@
     const slot = operationsWidget.querySelector('.payments-table-head-slot');
     if (!slot) return;
 
-    const header = slot.firstElementChild;
+    const [header, surface] = slot.children;
     const rect = slot.getBoundingClientRect();
     const pinnedTop = top === undefined ? undefined : top + 8;
     const pinned = pinnedTop !== undefined && !operationsWidget.classList.contains('operations-days-only')
       && rect.height > 0 && rect.top <= pinnedTop + 0.5;
 
     if (pinned) {
-      header.style.setProperty('--payments-head-top', `${pinnedTop}px`);
-      header.style.setProperty('--payments-head-left', `${rect.left}px`);
-      header.style.setProperty('--payments-head-width', `${rect.width}px`);
+      slot.style.setProperty('--payments-head-top', `${pinnedTop}px`);
+      slot.style.setProperty('--payments-head-left', `${rect.left}px`);
+      slot.style.setProperty('--payments-head-width', `${rect.width}px`);
       header.classList.add('is-pinned');
       if (!header.matches(':popover-open')) {
+        surface.showPopover();
         header.setAttribute('popover', 'manual');
         header.showPopover();
       }
@@ -536,6 +602,7 @@
       if (header.matches(':popover-open')) header.hidePopover();
       header.removeAttribute('popover');
       header.classList.remove('is-pinned');
+      if (surface.matches(':popover-open')) surface.hidePopover();
     }
   }
 
@@ -545,7 +612,12 @@
 
   window.addEventListener('scroll', schedulePinnedDay, {capture: true, passive: true});
   window.addEventListener('resize', schedulePinnedDay);
-  reducedMotion.addEventListener('change', schedulePinnedDay);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      pinnedDayContent.getAnimations({subtree: true}).forEach(animation => animation.finish());
+    }
+    schedulePinnedDay();
+  });
   operationsWidget.addEventListener('operations-table-header-resize', schedulePinnedDay);
 
   const topbar = document.querySelector('.app-topbar');
@@ -573,7 +645,6 @@
   });
   const paymentsContent = document.querySelector('.payments-content');
   if (paymentsContent) {
-    const app = dashboard.closest('.desktop-app');
     let homeDaysCollapsed = false;
 
     function syncPaymentsCard() {
@@ -583,16 +654,20 @@
       if (operationsWidget.parentElement !== destination) {
         if (active) homeDaysCollapsed = operationsWidget.classList.contains('operations-days-only');
         operationsWidget.classList.toggle('operations-days-only', !active && homeDaysCollapsed);
-        monthToggle.hidden = active;
+        monthToggle.hidden = !monthToggleEnabled || active;
         destination.append(operationsWidget);
         filterOperations();
       }
       if (active) paymentsContent.dataset.widgetUi = dashboard.dataset.widgetUi;
+      syncFeedUrl();
     }
 
     const paymentsObserver = new MutationObserver(syncPaymentsCard);
     paymentsObserver.observe(app, {attributes: true, attributeFilter: ['data-current-page']});
     paymentsObserver.observe(dashboard, {attributes: true, attributeFilter: ['data-account-layout', 'data-widget-ui']});
+    if (launchParams.get('layout') === 'new' && (!requestedVariant || launchParams.get('page') === 'payments')) {
+      app.dispatchEvent(new CustomEvent('prototype-navigate', {detail: {page: 'payments'}}));
+    }
     syncPaymentsCard();
   }
 
