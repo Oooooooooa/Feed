@@ -41,6 +41,16 @@
       overflow-x: auto;
       scrollbar-width: none;
     }
+    #feed-widget .payments-content [data-payments-directions] .home-operation-filters:not([hidden]) {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      .operations-status-row { flex-wrap: nowrap; }
+      .operations-other-filters { display: none; }
+    }
     .payments-content .home-card__header { align-items: center; }
     #feed-widget .payments-table-head :is(.payments-column-filter-name, .payments-column-label) {
       font-family: tuiText, var(--sans);
@@ -165,7 +175,7 @@
   <!-- settings -->
     </div>
   </aside>
-  <script src="./scripts/home-dashboard.js?v=3"></script>
+  <script src="./scripts/home-dashboard.js?v=4"></script>
   <script src="./scripts/settings-bar.js"></script>
   <script type="module" src="./kulich/s01.js?v=20261217-sticky"></script>
 </body>

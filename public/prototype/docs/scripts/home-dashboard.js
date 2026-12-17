@@ -178,8 +178,8 @@
 
   function filterOperations() {
     const payments = isNew() && operationsWidget.parentElement.matches('.payments-content');
-    const statusVariant = !payments && feedVariant === 'statuses';
-    const current = (isCurrentFeed() || statusVariant) && !payments;
+    const statusVariant = feedVariant === 'statuses' && (!payments || operationsWidget.hasAttribute('data-payments-directions'));
+    const current = statusVariant || (!payments && isCurrentFeed());
     const facets = payments ? tableFacets ?? defaultFacets : toolbarFacets;
     const isOldDrafts = isOld && section === 'draft';
     const isOldWork = isOld && section === 'work';
@@ -190,7 +190,7 @@
     const paymentTypes = isNew() ? facets.paymentTypes ?? [] : [];
     const minAmount = isOld || isNew() ? facets.minAmount : null;
     const maxAmount = isOld || isNew() ? facets.maxAmount : null;
-    const newStatuses = statusVariant ? facets.chipStatuses?.[kind] ?? []
+    const newStatuses = statusVariant ? toolbarFacets.chipStatuses?.[kind] ?? []
       : current ? (kind === 'income' ? [] : facets.currentStatuses ?? [])
       : facets.statuses ?? [];
     const outgoingStatuses = current ? [] : facets.outgoingStatuses ?? [];
@@ -213,7 +213,7 @@
     statusTabs.hidden = isOld;
     favorite.hidden = isOld;
     searchToolbar.hidden = !showOperationFilters;
-    filters.hidden = isOldDrafts || payments;
+    filters.hidden = isOldDrafts || (payments && !statusVariant);
     typeFilters.hidden = isOldWork;
     if (extraFilters) extraFilters.hidden = isOldWork;
     workFilters.hidden = !isOldWork;

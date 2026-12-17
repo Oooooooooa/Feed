@@ -292,7 +292,7 @@ type PaymentSort = {field: PaymentSortField; direction: 'descending' | 'ascendin
                 </span>
                 <div class="payments-column-controls">
                   @let controls = filters()();
-                  @if (controls && column.menu; as menu) {
+                  @if (controls && (column.menu !== 'statusMenu' || !controls.statusVariant()) && column.menu; as menu) {
                     @let count = controls.headerFilterCount(menu);
                     <div class="payments-column-filter-layout" [tuiDropdown]="menuTemplate" [tuiDropdownMaxHeight]="menu === 'typeMenu' ? 900 : menu === 'creatorMenu' ? 520 : 400"
                       [tuiDropdownOpen]="controls.headerMenu() === menu"
@@ -951,6 +951,8 @@ function mountOperations(app: ApplicationRef, block: HTMLElement): void {
       ...filterInputs, accountOptions: feed.accountOptions, paymentRows: feed.paymentRows,
       currentDirection: currentDirection(), statusVariant: statusVariant(),
     }) : null;
+    let tableRef: typeof ref = null;
+    const tableStatusVariant = () => block.hasAttribute('data-payments-directions') && statusVariant();
     const syncCurrentDirection = () => {
       ref?.setInput('statusVariant', statusVariant());
       ref?.setInput('currentDirection', currentDirection());
@@ -959,7 +961,10 @@ function mountOperations(app: ApplicationRef, block: HTMLElement): void {
     block.addEventListener('operations-status-counts', () => ref?.instance.readStatusCounts());
     block.addEventListener('operations-feed-variant-change', syncCurrentDirection);
     block.addEventListener('operations-feed-direction-change', syncCurrentDirection);
-    let tableRef: typeof ref = null;
+    block.addEventListener('operations-feed-variant-change', () => {
+      tableRef?.setInput('statusVariant', tableStatusVariant());
+      if (tableStatusVariant() && tableRef?.instance.headerMenu() === 'statusMenu') tableRef.instance.headerMenu.set(null);
+    });
 
     function updateTableFilters(): void {
       if (!isNew()) return;
@@ -967,7 +972,7 @@ function mountOperations(app: ApplicationRef, block: HTMLElement): void {
         const host = document.createElement('div');
         host.hidden = true;
         block.append(host);
-        tableRef = mount(app, OperationFilters, host, {...filterInputs, newLayout: true, oldLayout: false, tableOnly: true});
+        tableRef = mount(app, OperationFilters, host, {...filterInputs, newLayout: true, oldLayout: false, tableOnly: true, statusVariant: tableStatusVariant()});
         filterControls.set(tableRef.instance);
         tableRef.instance.tablePreferencesChange.subscribe(filters => preferences.filters.set(filters));
         tableRef.instance.restoreTableFilters(preferences.filters());

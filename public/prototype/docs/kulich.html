@@ -41,6 +41,16 @@
       overflow-x: auto;
       scrollbar-width: none;
     }
+    #feed-widget .payments-content [data-payments-directions] .home-operation-filters:not([hidden]) {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      .operations-status-row { flex-wrap: nowrap; }
+      .operations-other-filters { display: none; }
+    }
     .payments-content .home-card__header { align-items: center; }
     #feed-widget .payments-table-head :is(.payments-column-filter-name, .payments-column-label) {
       font-family: tuiText, var(--sans);
@@ -145,11 +155,11 @@
   <div hidden id="feed-parking">
     <div class="desktop-app" id="feed-widget" data-current-page="home">
       <div class="home-dashboard" data-home-content data-account-layout="new" data-widget-ui="tui">
-        <section data-payments-title data-amount-fields class="home-card home-operations" aria-label="Платежи и операции">
+        <section data-payments-directions data-payments-title data-amount-fields class="home-card home-operations" aria-label="Платежи и операции">
               <link rel="stylesheet" href="./operations-dialog/launcher.css">
               <script type="module" src="./operations-dialog/launcher.js?v=20261127-payments"></script>
               <link rel="stylesheet" href="./operations-feed/styles.css?v=20261211-payments-glass">
-              <script type="module" src="./operations-feed/kulich.js?v=6"></script>
+              <script type="module" src="./operations-feed/kulich.js?v=7"></script>
               <header class="home-card__header"><h2>Платежи и операции</h2></header>
               <div class="home-status-tabs" role="group" aria-label="Статус операций">
                 <button type="button" aria-pressed="true" data-operation-status="completed">Исполненные <span data-operation-count></span></button>
@@ -200,7 +210,7 @@
         </div>
     </div>
   </aside>
-  <script src="./scripts/home-dashboard.js?v=3"></script>
+  <script src="./scripts/home-dashboard.js?v=4"></script>
   <script src="./scripts/settings-bar.js"></script>
   <script type="module" src="./kulich/s01.js?v=20261217-sticky"></script>
 </body>
