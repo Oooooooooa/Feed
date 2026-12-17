@@ -7,27 +7,6 @@ import {AppPage} from './app/AppPage'
 const operations = document.querySelector<HTMLElement>('.home-operations')!
 const settings = document.querySelectorAll<HTMLButtonElement>('button[data-account-layout]')
 
-// Move the entire row together, including sort and filter controls.
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-let headingMotion: Animation | undefined
-operations.addEventListener('beforetoggle', event => {
-  const head = event.target
-  if (!(head instanceof HTMLElement) || !head.matches('.payments-table-head')) return
-  const row = head.querySelector<HTMLElement>('.payments-table-head-scroll')
-  if (!row || reducedMotion.matches) return
-
-  // A fast reversal should continue from the current offset.
-  const offset = headingMotion?.playState === 'running'
-    ? getComputedStyle(row).translate
-    : head.matches(':popover-open') ? '0 -6px' : '0 6px'
-  headingMotion?.cancel()
-  headingMotion = row.animate([{translate: offset}, {translate: '0 0'}], {
-    duration: 200,
-    easing: 'cubic-bezier(.2, .75, .25, 1)',
-  })
-}, true)
-reducedMotion.addEventListener('change', () => headingMotion?.cancel())
-
 function feed() {
   return operations.dataset.operationsFeedVariant === 'current'
     ? 'variant-1' : 'variant-2'
