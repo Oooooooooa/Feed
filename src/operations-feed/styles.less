@@ -873,16 +873,33 @@ article[showcaseOperationCell] {
   color: var(--tui-text-primary);
   font: var(--tui-typography-body-m);
 
-  > section {
-    margin-block-start: 2rem;
+  &__contents {
+    max-inline-size: 47rem;
+    margin-block-start: 1.5rem;
+
+    ul {
+      columns: 2 17rem;
+      column-gap: 2rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      break-inside: avoid;
+      padding-block: .5rem;
+    }
+
+    tui-icon {
+      color: var(--tui-text-tertiary);
+      font-size: 1rem;
+    }
   }
 
   &__pilot {
     max-inline-size: 47rem;
-
-    > article {
-      margin-block-start: .75rem;
-    }
+    margin-block-start: 1.5rem;
   }
 
   &__amount-and-account {
@@ -946,22 +963,13 @@ article[showcaseOperationCell] {
   }
 
   &__catalog {
-    > header {
-      margin-block-end: 1rem;
+    h2[tuiTitle] {
+      scroll-margin-block-start: 1.5rem;
+      font-weight: 500;
     }
 
-    > details {
-      border-block-start: 1px solid var(--tui-border-normal);
-      padding-block: .75rem;
-    }
-
-    summary {
-      cursor: pointer;
-      font: var(--tui-typography-ui-m);
-
-      > span {
-        color: var(--tui-text-secondary);
-      }
+    > section {
+      margin-block-start: 2rem;
     }
 
     ul {
@@ -970,25 +978,7 @@ article[showcaseOperationCell] {
       padding: 0;
       list-style: none;
     }
-
-    li + li {
-      margin-block-start: .75rem;
-    }
-
-    h3 {
-      margin: .5rem 1rem 0;
-    }
   }
-
-  &__annotation {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem .75rem;
-    margin-inline: 1rem;
-    color: var(--tui-text-secondary);
-    font: var(--tui-typography-ui-s);
-  }
-
 }
 
 .payments-content .home-operations {

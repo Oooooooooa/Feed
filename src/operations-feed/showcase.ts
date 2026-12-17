@@ -1,13 +1,12 @@
 import {ChangeDetectionStrategy, Component} from '@angular/core';
 import {createApplication} from '@angular/platform-browser';
-import {TuiLink, TuiRoot, TuiTitle, tuiAssetsPathProvider} from '@taiga-ui/core';
-import {TuiHeader} from '@taiga-ui/layout';
+import {TuiAppearance, TuiCell, TuiIcon, TuiRoot, TuiTitle, tuiAssetsPathProvider} from '@taiga-ui/core';
+import {TuiCardLarge, TuiHeader} from '@taiga-ui/layout';
 import {provideTbank} from '@taiga-ui/proprietary';
 import {
   type CatalogGroup,
   type OperationCellData,
   desktopExamples,
-  figmaFile,
   operationCategories,
   pilotOperation,
   randomRubleAmount,
@@ -16,7 +15,7 @@ import {ShowcaseOperationCell, operationAvatarAssets} from './operation-cell';
 import {showcaseOperationDetails} from './showcase-details';
 
 @Component({
-  imports: [ShowcaseOperationCell, TuiHeader, TuiLink, TuiRoot, TuiTitle],
+  imports: [ShowcaseOperationCell, TuiCardLarge, TuiHeader, TuiAppearance, TuiCell, TuiIcon, TuiRoot, TuiTitle],
   template: `
     <tui-root>
       <main class="operations-showcase">
@@ -24,51 +23,51 @@ import {showcaseOperationDetails} from './showcase-details';
           <h1 tuiTitle>Ячейки операций</h1>
         </header>
 
-        <section class="operations-showcase__pilot" aria-labelledby="operation-pilot-title">
-          <header tuiHeader="h5">
-            <h2 tuiTitle id="operation-pilot-title">Пилотная ячейка</h2>
+        <nav tuiCardLarge appearance="neutral" class="operations-showcase__contents" aria-labelledby="contents-title">
+          <header tuiHeader="h6">
+            <h2 tuiTitle id="contents-title">Оглавление</h2>
           </header>
+          <ul>
+            @for (catalog of catalogs; track catalog.id) {
+              @for (group of catalog.groups; track group.title) {
+                <li>
+                  <a tuiCell="l" tuiAppearance="flat-grayscale" [href]="'#' + anchor(group)">
+                    <span tuiTitle>{{ group.title }}</span>
+                    <tui-icon icon="@tui.chevron-right" aria-hidden="true" />
+                  </a>
+                </li>
+              }
+            }
+          </ul>
+        </nav>
+
+        <div class="operations-showcase__pilot">
+          <article showcaseOperationCell [data]="{skeleton: true}"></article>
           <article showcaseOperationCell actionSize="s" [data]="pilot" class="home-operation"
             [attr.data-showcase-operation]="operationDetails(pilot, 'pilot')"
             data-operation-kind="expense"></article>
-        </section>
+        </div>
 
         @for (catalog of catalogs; track catalog.id) {
-          <section class="operations-showcase__catalog" [attr.data-catalog]="catalog.id"
-            [attr.aria-labelledby]="'catalog-' + catalog.id">
-            <header tuiHeader="h5">
-              <h2 tuiTitle [id]="'catalog-' + catalog.id">{{ catalog.title }}</h2>
-            </header>
+          <div class="operations-showcase__catalog" [attr.data-catalog]="catalog.id">
             @for (group of catalog.groups; track group.title) {
-              <details open>
-                <summary>{{ group.title }} <span>({{ group.items.length }})</span></summary>
+              <section>
+                <header tuiHeader="h5">
+                  <h2 tuiTitle [id]="anchor(group)" tabindex="-1">{{ group.title }}</h2>
+                </header>
                 <ul>
                   @for (item of group.items; track item.node) {
-                    <li [attr.data-figma-node]="item.node" [class.home-day]="item.date">
-                      @if (item.date) {
-                        <h3 tuiHeader="h6"><span tuiTitle>{{ item.date }}</span></h3>
-                      }
-                      <article showcaseOperationCell actionSize="s" [data]="item" [class.home-operation]="!item.skeleton"
+                    <li>
+                      <article showcaseOperationCell actionSize="s" [data]="item" class="home-operation"
                         [attr.data-showcase-operation]="operationDetails(item, item.node, item.date)"
-                        [attr.data-operation-kind]="item.skeleton ? null : item.amount?.startsWith('+') ? 'income' : 'expense'">
+                        [attr.data-operation-kind]="item.amount?.startsWith('+') ? 'income' : 'expense'">
                       </article>
-                      <div class="operations-showcase__annotation">
-                        <a tuiLink [href]="figmaLink(item.node)" target="_blank" rel="noopener"
-                          [attr.aria-label]="(item.label ?? item.title) + ' — макет в Figma'">
-                          {{ item.label ?? 'Макет в Figma' }}
-                        </a>
-                        @if (item.noteLink) {
-                          <a tuiLink [href]="item.noteLink" target="_blank" rel="noopener">{{ item.note }}</a>
-                        } @else if (item.note) {
-                          <span>{{ item.note }}</span>
-                        }
-                      </div>
                     </li>
                   }
                 </ul>
-              </details>
+              </section>
             }
-          </section>
+          </div>
         }
       </main>
     </tui-root>
@@ -87,13 +86,13 @@ class OperationsShowcase {
     },
   };
 
-  protected readonly catalogs: readonly {id: string; title: string; groups: readonly CatalogGroup[]}[] = [
-    {id: 'categories', title: 'Каталог вариантов', groups: operationCategories},
-    {id: 'desktop-examples', title: 'Дополнительные примеры для десктопа', groups: desktopExamples},
+  protected readonly catalogs: readonly {id: string; groups: readonly CatalogGroup[]}[] = [
+    {id: 'categories', groups: operationCategories},
+    {id: 'desktop-examples', groups: desktopExamples},
   ];
 
-  protected figmaLink(node: string): string {
-    return figmaFile + '?node-id=' + encodeURIComponent(node);
+  protected anchor(group: CatalogGroup): string {
+    return group.title.toLowerCase().replaceAll(' ', '-');
   }
 
   protected operationDetails(row: OperationCellData, key: string, date?: string): string | null {
@@ -109,4 +108,11 @@ export async function mountOperationsShowcase(host: HTMLElement): Promise<void> 
   });
 
   app.bootstrap(OperationsShowcase, host);
+
+  // The catalog loads asynchronously, after native fragment navigation can run.
+  if (location.hash) {
+    await document.fonts.ready;
+    const headings = host.querySelectorAll<HTMLElement>('.operations-showcase__catalog h2[id]');
+    Array.from(headings).find(heading => '#' + encodeURIComponent(heading.id) === location.hash)?.scrollIntoView();
+  }
 }

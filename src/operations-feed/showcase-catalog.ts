@@ -278,7 +278,6 @@ export const desktopExamples = withRandomRubles([
   {
     title: "Ячейки операций",
     items: [
-      {node: "15193:41201", label: "Скелетон", skeleton: true},
       {node: "15193:27785", label: "Списание", title: "ИП Константинопольский Константин Константинович", amount: "−50 000,34 ₽", description: "Контрагенты • Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00", account: "Рублевый основной", avatar: avatars.outgoingCounterparty},
       {node: "15193:27819", label: "Поступление", title: "ИП Константинопольский Константин Константинович", amount: "+50 000,34 ₽", description: "Контрагенты • Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00", account: "Рублевый основной", avatar: avatars.incomingCounterparty, amountTone: "positive"},
       {node: "15279:45285", label: "На авторизации или на исполнении", title: "УФК по Сахалинской области (Управление ФНС России по Сахалинской обла", amount: "−50 000,34 ₽", description: "Контрагенты • Оплата по договору дог. №К2Л25 от 28.12.2017 г. Сумма 5000-00", account: "Рублевый основной", avatar: avatars.outgoingCounterparty, status: ["pending"]},
