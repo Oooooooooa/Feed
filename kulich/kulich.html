@@ -45,8 +45,18 @@
     #feed-widget .payments-table-head :is(.payments-column-filter-name, .payments-column-label) {
       font-family: tuiText, var(--sans);
       font-size: 15px;
+      line-height: 20px;
       font-weight: 500;
       font-synthesis: none;
+    }
+    /* Even line boxes keep the digits centered in 16px badges at both screen densities. */
+    #feed-widget [tuiChip] [tuiBadge] {
+      font-family: tuiText, var(--sans);
+      line-height: 14px;
+    }
+    /* Align the 15px heading and funnel optically with the badge and clear button. */
+    #feed-widget .payments-table-head :is(.payments-column-filter-name, .payments-column-label, .payments-column-filter-icon) {
+      translate: 0 -1px;
     }
     #feed-widget .payments-table-head-scroll {
       --chip-inset: 10px;
