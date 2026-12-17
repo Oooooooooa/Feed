@@ -1,15 +1,1 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "ignoreCommand": "git log -1 --pretty=%s | grep -Fq \"[pages only]\"",
-  "installCommand": "",
-  "buildCommand": "test -s public/prototype/docs/kulich-start.html",
-  "outputDirectory": "public",
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/prototype/docs/kulich-start.html",
-      "permanent": false
-    }
-  ]
-}
+{"git":{"deploymentEnabled":false}}
