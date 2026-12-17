@@ -760,7 +760,9 @@ function mountOperations(app: ApplicationRef, block: HTMLElement): void {
     ? block.querySelector('[data-operation-filter][aria-pressed="true"]')?.getAttribute('data-operation-filter') ?? 'all'
     : null;
   const userId = block.closest<HTMLElement>('[data-user-id]')?.dataset['userId']?.trim() || 'demo';
-  const preferences = createPaymentTablePreferences(userId, app.injector);
+  const preferences = createPaymentTablePreferences(
+    userId, app.injector, block.dataset['paymentColumns']?.split(' '),
+  );
 
   const headingView = heading
     ? mount(app, OperationsHeading, heading, {

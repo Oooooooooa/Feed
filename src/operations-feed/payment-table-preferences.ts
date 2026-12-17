@@ -11,22 +11,30 @@ interface StoredPaymentTable {
   readonly filters?: Partial<SavedPaymentFilters> | null;
 }
 
-export function createPaymentTablePreferences(userId: string, injector: Injector) {
-  const key = `feed.payments-table.v1:${encodeURIComponent(userId)}`;
+export function createPaymentTablePreferences(userId: string, injector: Injector, preset?: readonly string[]) {
+  const legacyKey = `feed.payments-table.v1:${encodeURIComponent(userId)}`;
+  const key = preset ? legacyKey + ':kulich' : legacyKey;
   let stored: StoredPaymentTable = {};
   try {
-    stored = JSON.parse(localStorage.getItem(key) ?? 'null') ?? {};
+    const saved = localStorage.getItem(key);
+    stored = JSON.parse(saved ?? localStorage.getItem(legacyKey) ?? 'null') ?? {};
+    // The shared table also saved its untouched defaults on first render.
+    if (preset && !saved && stored.order?.join(' ') === paymentColumns.map(c => c.id).join(' ')
+      && stored.visible?.join(' ') === [...defaultPaymentColumnLayout.visible].join(' ')) {
+      stored = {widths: stored.widths, filters: stored.filters};
+    }
   } catch {
     // The prototype also runs with browser storage disabled.
   }
 
-  const savedOrder = Array.isArray(stored.order) ? stored.order : [];
+  const savedOrder = Array.isArray(stored.order) ? stored.order : preset ?? [];
+  const savedVisible = Array.isArray(stored.visible) ? stored.visible : preset;
   const savedPositions = new Map(savedOrder.map((id, index) => [id, index]));
   const position = (id: string) => savedPositions.get(id) ?? savedOrder.length;
   const order = [paymentColumns[0], ...paymentColumns.slice(1).sort((a, b) => position(a.id) - position(b.id))];
   const visible = new Set(order.filter(column =>
-    column.id === 'counterparty' || (Array.isArray(stored.visible) && savedOrder.includes(column.id)
-      ? stored.visible.includes(column.id)
+    column.id === 'counterparty' || (savedVisible && savedOrder.includes(column.id)
+      ? savedVisible.includes(column.id)
       : defaultPaymentColumnLayout.visible.has(column.id))
   ).map(column => column.id));
   const storedWidths: PaymentColumnWidths = {};
