@@ -2,12 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "test -s public/prototype/docs/desktop-20260521d.html",
+  "buildCommand": "test -s public/prototype/docs/kulich-start.html",
   "outputDirectory": "public",
   "redirects": [
     {
       "source": "/",
-      "destination": "/prototype/docs/desktop-20260521d.html?layout=new",
+      "destination": "/prototype/docs/kulich-start.html",
       "permanent": false
     }
   ]
