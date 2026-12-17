@@ -28,7 +28,7 @@ import {showcaseOperationDetails} from './showcase-details';
           <header tuiHeader="h5">
             <h2 tuiTitle id="operation-pilot-title">Пилотная ячейка</h2>
           </header>
-          <article showcaseOperationCell [data]="pilot" class="home-operation"
+          <article showcaseOperationCell actionSize="s" [data]="pilot" class="home-operation"
             [attr.data-showcase-operation]="operationDetails(pilot, 'pilot')"
             data-operation-kind="expense"></article>
         </section>
@@ -48,7 +48,7 @@ import {showcaseOperationDetails} from './showcase-details';
                       @if (item.date) {
                         <h3 tuiHeader="h6"><span tuiTitle>{{ item.date }}</span></h3>
                       }
-                      <article showcaseOperationCell [data]="item" [class.home-operation]="!item.skeleton"
+                      <article showcaseOperationCell actionSize="s" [data]="item" [class.home-operation]="!item.skeleton"
                         [attr.data-showcase-operation]="operationDetails(item, item.node, item.date)"
                         [attr.data-operation-kind]="item.skeleton ? null : item.amount?.startsWith('+') ? 'income' : 'expense'">
                       </article>
