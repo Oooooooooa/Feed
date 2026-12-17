@@ -11,15 +11,15 @@ import {provideEventPlugins} from '@taiga-ui/event-plugins';
       @let number = $index + 1;
       @let url = './kulich.html?layout=kulich&feed=variant-' + number;
       <article>
-        <a class="example" [href]="url" tabindex="-1">
+        <a class="example" [href]="url" target="_blank" rel="noopener" tabindex="-1">
           <h2>{{ number }}</h2>
           <p>{{ description }}</p>
           <div class="preview">
             <img [src]="'./kulich/previews/filters-' + number + '.png?v=2'" alt="" />
           </div>
         </a>
-        <a tuiButton size="l" appearance="primary" [href]="url"
-          [attr.aria-label]="'Перейти. ' + description">Перейти</a>
+        <a tuiButton size="l" appearance="primary" [href]="url" target="_blank" rel="noopener"
+          [attr.aria-label]="'Перейти в новой вкладке. ' + description">Перейти</a>
       </article>
     }
   `,
