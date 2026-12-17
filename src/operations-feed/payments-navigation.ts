@@ -18,7 +18,7 @@ export type PaymentsSection = typeof sections[number]['id'];
       <tui-segmented class="payments-navigation-segmented" size="l" [style.border-radius.rem]="100"
         [activeItemIndex]="indicatorIndex()">
         @for (section of visibleSections(); track section.id) {
-          <button type="button" [attr.aria-pressed]="activeSection() === section.id" (click)="select(section.id)">
+          <button type="button" [attr.aria-pressed]="activeSection() === section.id" (click)="select(section.id, $event)">
             <ng-container *ngTemplateOutlet="label; context: {$implicit: section}" />
           </button>
         }
@@ -49,7 +49,7 @@ export type PaymentsSection = typeof sections[number]['id'];
       <tui-data-list role="menu" aria-label="Другие разделы платежей">
         @for (section of overflowSections(); track section.id) {
           <button tuiOption type="button" role="menuitemradio" [attr.aria-checked]="activeSection() === section.id"
-            (click)="select(section.id)">
+            (click)="select(section.id, $event)">
             <ng-container *ngTemplateOutlet="label; context: {$implicit: section}" />
           </button>
         }
@@ -98,8 +98,13 @@ export class PaymentsNavigation {
     });
   }
 
-  protected select(section: PaymentsSection): void {
-    this.activeSection.set(section);
+  protected select(section: PaymentsSection, event: Event): void {
     this.menuOpen.set(false);
+    if (section !== 'payments' && this.host.nativeElement.hasAttribute('data-payments-only')) {
+      // Keep native press feedback without moving the segmented control's indicator.
+      event.stopPropagation();
+      return;
+    }
+    this.activeSection.set(section);
   }
 }

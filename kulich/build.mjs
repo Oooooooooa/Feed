@@ -46,7 +46,7 @@ const template = readFileSync('kulich.html', 'utf8')
 writeFileSync(resolve(docs, 'kulich.html'), template
   .replace('<!-- operations -->', fragment('<section class="home-card home-operations"', '<section class="home-day"')
     .replace('<section ', '<section data-amount-fields ')
-    .replace('./operations-feed/main.js', './operations-feed/kulich.js?v=4'))
+    .replace(/\.\/operations-feed\/main\.js(?:\?[^"]*)?/, './operations-feed/kulich.js?v=5'))
   .replace('<!-- settings -->', fragment('<aside class="display-settings-bar"', '<div class="prototype-mode-switch" role="group" aria-label="Структура меню"')
     .replace('Вариант 2</button>', 'Вариант 2</button>\n          <button class="prototype-mode-pill" type="button" data-operations-feed-option="statuses" aria-pressed="false">Вариант 3</button>')))
 
