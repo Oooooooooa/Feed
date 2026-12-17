@@ -37,15 +37,15 @@ export const operationAvatarAssets = new URL('./icons/showcase/', import.meta.ur
     @let payment = presentation();
     @let columns = table();
     @if (row.skeleton) {
-      <div tuiCell="l" tuiCellStretch aria-busy="true" aria-label="Загрузка операции">
+      <div tuiCell="l" tuiCellHeight="spacious" tuiCellStretch aria-busy="true" aria-label="Загрузка операции">
         <span tuiAvatar size="m" [round]="true" [tuiSkeleton]="true" aria-hidden="true"></span>
-        <span tuiTitle aria-hidden="true">
-          <span [tuiSkeleton]="true" style="inline-size: 9rem"> </span>
-          <span tuiSubtitle [tuiSkeleton]="true" style="inline-size: 5.75rem"> </span>
+        <span tuiTitle class="operations-showcase__placeholder-copy" aria-hidden="true">
+          <span class="operations-showcase__placeholder" [tuiSkeleton]="true"></span>
+          <span tuiSubtitle class="operations-showcase__placeholder" [tuiSkeleton]="true"></span>
         </span>
         <span tuiTitle aria-hidden="true">
-          <span [tuiSkeleton]="true" style="inline-size: 3.75rem"> </span>
-          <span tuiSubtitle [tuiSkeleton]="true" style="inline-size: 2.8125rem"> </span>
+          <span class="operations-showcase__placeholder" [tuiSkeleton]="true">{{ row.amount }}</span>
+          <span tuiSubtitle class="operations-showcase__placeholder" [tuiSkeleton]="true">{{ row.account }}</span>
         </span>
       </div>
     } @else {

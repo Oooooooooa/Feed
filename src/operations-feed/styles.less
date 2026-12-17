@@ -902,6 +902,28 @@ article[showcaseOperationCell] {
     margin-block-start: 1.5rem;
   }
 
+  &__placeholder {
+    display: block;
+    block-size: calc(1lh - 6px);
+    margin-block: 3px;
+    border-radius: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  &__placeholder[tuiSubtitle] {
+    block-size: calc(1lh - 4px);
+    margin-block: 2px;
+  }
+
+  &__placeholder-copy > &__placeholder {
+    inline-size: 55%;
+
+    &[tuiSubtitle] {
+      inline-size: 37.5%;
+    }
+  }
+
   &__amount-and-account {
     position: relative;
   }

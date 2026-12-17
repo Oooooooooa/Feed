@@ -25,7 +25,7 @@ import {showcaseOperationDetails} from './showcase-details';
 
         <nav tuiCardLarge appearance="neutral" class="operations-showcase__contents" aria-labelledby="contents-title">
           <header tuiHeader="h6">
-            <h2 tuiTitle id="contents-title">Оглавление</h2>
+            <h2 tuiTitle id="contents-title">Категории</h2>
           </header>
           <ul>
             @for (catalog of catalogs; track catalog.id) {
@@ -42,7 +42,7 @@ import {showcaseOperationDetails} from './showcase-details';
         </nav>
 
         <div class="operations-showcase__pilot">
-          <article showcaseOperationCell [data]="{skeleton: true}"></article>
+          <article showcaseOperationCell [data]="{skeleton: true, amount: pilot.amount, account: pilot.account}"></article>
           <article showcaseOperationCell actionSize="s" [data]="pilot" class="home-operation"
             [attr.data-showcase-operation]="operationDetails(pilot, 'pilot')"
             data-operation-kind="expense"></article>
