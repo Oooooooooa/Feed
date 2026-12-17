@@ -58,6 +58,11 @@
     #feed-widget .payments-table-head :is(.payments-column-filter-name, .payments-column-label, .payments-column-filter-icon) {
       translate: 0 -1px;
     }
+    /* Match the selection bar: filtered-out payments do not count. */
+    #feed-widget .home-operations:has(.operations-select-payment:checked:not([hidden] *)) {
+      .operations-selection-hitbox { opacity: 1; }
+      .operations-selection-avatar { visibility: hidden; }
+    }
     /* Let the checkbox stack above the row-wide details button. */
     #feed-widget .payments-table-row [data-payment-column="counterparty"] {
       isolation: auto;
