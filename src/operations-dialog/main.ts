@@ -37,6 +37,8 @@ interface Operation {
   details?: ShowcaseDetails;
 }
 
+const statusAppearances = {completed: 'positive', pending: 'warning', error: 'negative', draft: 'neutral'} as const;
+
 @Component({
   selector: 'operation-details-navigation',
   imports: [TuiAppBarBack, TuiAppBarButton, TuiPlatform],
@@ -140,7 +142,14 @@ class OperationDialog {
   protected readonly activeAction = signal<number | null>(null);
   protected readonly copyStatus = signal('');
   protected readonly allRequisites = signal(false);
-  protected readonly statusAppearance = {completed: 'positive', pending: 'warning', error: 'negative', draft: 'neutral'} as const;
+  private readonly credited = computed(() => {
+    const operation = this.operation();
+    return !!operation?.incoming && (operation.details?.state ?? 'completed') === 'completed';
+  });
+  protected readonly statusLabel = computed(() =>
+    this.credited() ? 'Зачислено' : this.operation()?.details?.status ?? 'Исполнено');
+  protected readonly statusAppearance = computed(() =>
+    this.credited() ? 'info' : statusAppearances[this.operation()?.details?.state ?? 'completed']);
   protected readonly historyIcon = {
     completed: '@tui.pragmatic.small.check',
     pending: '@tui.pragmatic.small.clock-circle',

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Главная · T-Бизнес</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./kulich/brand/mark.svg">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/home-dashboard.css">
+  <link rel="stylesheet" href="./styles/widget-ui.css">
+  <link rel="stylesheet" href="./styles/settings-bar.css">
+  <link rel="stylesheet" href="./kulich/s01.css">
+  <style>
+    :root { --nav-shell-ui-font: var(--sans); }
+    #feed-widget[data-current-page="payments"] .home-dashboard { display: none; }
+    #feed-widget { min-width: 0; }
+    .operations-filter-popups tui-dropdown:has(.operations-amount-picker > [tuiGroup]) {
+      border-radius: var(--tui-radius-l);
+    }
+    .operations-filter-popups .operations-amount-picker:has(> [tuiGroup]) {
+      inline-size: min(300px, calc(100vw - 2rem));
+    }
+    #feed-widget [data-operations-feed-variant="statuses"] .home-operation-filters:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      cursor: auto;
+    }
+    #feed-widget [data-operations-feed-variant="statuses"] .home-segmented:has([data-operation-filter]) {
+      display: flex;
+      justify-self: start;
+    }
+    #feed-widget :is(.operations-status-row, .operations-other-filters) {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    #feed-widget .operations-status-row { flex-wrap: wrap; }
+    #feed-widget .operations-status-row > button { flex: none; }
+    #feed-widget .operations-other-filters {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .payments-content .home-card__header { align-items: center; }
+    #feed-widget .payments-table-head :is(.payments-column-filter-name, .payments-column-label) {
+      font-family: tuiText, var(--sans);
+      font-size: 15px;
+      font-weight: 500;
+      font-synthesis: none;
+    }
+    #feed-widget .payments-table-head-scroll {
+      --chip-inset: 10px;
+      margin-inline: calc(-1 * var(--chip-inset));
+      padding-inline: var(--chip-inset);
+    }
+    #feed-widget .payments-column-filter-layout { padding-inline-start: var(--tui-padding-l); }
+    #feed-widget th:first-child .payments-column-filter-layout { padding-inline-start: 0; }
+    #feed-widget .payments-column-filter-chip { margin-inline-start: calc(-1 * var(--chip-inset)); }
+    #feed-widget th[data-payment-column="number"] .payments-column-filter-layout {
+      justify-content: flex-end;
+      padding-inline-end: var(--tui-padding-l);
+    }
+    #feed-widget .payments-table-row [data-payment-column="number"] [tuiFade] { text-align: right; }
+    #feed-widget .payments-content .operations-month-summary > h3,
+    #feed-widget .payments-table-row .payments-table-amount { padding-inline-end: var(--tui-padding-l); }
+    #feed-widget th[data-payment-column="amount"] {
+      .payments-column-controls, .payments-column-filter > [tuiChip] { flex-direction: row-reverse; }
+      .payments-column-controls { padding-inline: 6px var(--tui-padding-l); }
+      .payments-column-filter-layout { justify-content: flex-end; padding-inline: 0; }
+      .payments-column-filter-chip { margin-inline: 0 calc(-1 * var(--chip-inset)); }
+      .payments-column-filter-clear { inset-inline: 4px auto; }
+    }
+    #feed-widget .payments-table-head::after {
+      content: "";
+      position: absolute;
+      inset-inline: var(--operations-content-inset);
+      inset-block-end: 0;
+      border-block-end: 1px solid var(--tui-border-normal);
+      pointer-events: none;
+    }
+    #feed-widget .payments-table-head.is-pinned::after { opacity: 0; }
+    /* Keep the day containers for filtering, with continuous rows below the month. */
+    #feed-widget .payments-content .home-operations > .home-day {
+      margin-block-start: -16px;
+      padding-block: 0;
+    }
+    #feed-widget .payments-content .home-day > h3,
+    #feed-widget .payments-content .home-day::after { display: none; }
+    #feed-widget .payments-content .home-day > .payments-table-row::after { border-block-start: 0; }
+    #feed-widget .payments-table-head:not(:hover) th[data-payment-column]::after { opacity: 0; }
+    #feed-widget .payments-table-head th:not(:hover) .payments-column-filter:not(.is-active) .payments-column-filter-icon,
+    #feed-widget .payments-table-head th:not(:hover) .payments-column-sort:not(.is-sorted, :focus-visible) {
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Match the pinned day surface in widget-ui.css on entry and exit. */
+      #feed-widget .payments-table-head-slot {
+        --operations-pinned-surface-duration: 120ms;
+      }
+      #feed-widget .payments-table-head {
+        transition: background-color var(--operations-pinned-surface-duration) ease-out;
+      }
+      #feed-widget .payments-table-head::after {
+        transition: opacity var(--operations-pinned-surface-duration) ease-out;
+      }
+      #feed-widget .payments-table-head th[data-payment-column]::after,
+      #feed-widget .payments-table-head :is(.payments-column-filter-icon, .payments-column-sort) {
+        transition: opacity 160ms ease-in-out;
+      }
+    }
+    .desktop-app .home-dashboard[data-home-content] { display: block; }
+    .display-settings-bar {
+      position: fixed; z-index: 100; bottom: 16px; left: 50%; transform: translateX(-50%);
+      display: flex; width: max-content; max-width: calc(100vw - 32px);
+      background: white; box-shadow: 0 8px 32px rgb(0 0 0 / 14%);
+    }
+    .prototype-settings { display: flex; }
+    /* The search bar sits above Kulich's own scrolling viewport. */
+    .app-main-scroll .home-operations { --operations-sticky-top: 0px; }
+    .prototype-floating-button--chat { display: none; }
+    .prototype-floating-actions { bottom: 96px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <div hidden id="feed-parking">
+    <div class="desktop-app" id="feed-widget" data-current-page="home">
+      <div class="home-dashboard" data-home-content data-account-layout="new" data-widget-ui="tui">
+        <section data-amount-fields class="home-card home-operations" aria-label="Платежи и операции">
+              <link rel="stylesheet" href="./operations-dialog/launcher.css">
+              <script type="module" src="./operations-dialog/launcher.js?v=20261127-payments"></script>
+              <link rel="stylesheet" href="./operations-feed/styles.css?v=20261211-payments-glass">
+              <script type="module" src="./operations-feed/kulich.js?v=4?v=20261211-payments-glass"></script>
+              <header class="home-card__header"><h2>Платежи и операции</h2></header>
+              <div class="home-status-tabs" role="group" aria-label="Статус операций">
+                <button type="button" aria-pressed="true" data-operation-status="completed">Исполненные <span data-operation-count></span></button>
+                <button type="button" aria-pressed="false" data-operation-status="signature">На подпись <span data-operation-count data-alert-count></span></button>
+                <button type="button" aria-pressed="false" data-operation-status="queued">В очереди <span data-operation-count data-alert-count></span></button>
+                <button type="button" aria-pressed="false" data-operation-status="rejected">Отклоненные <span data-operation-count data-alert-count></span></button>
+                <button type="button" aria-pressed="false" data-operation-status="draft">Черновики <span data-operation-count></span></button>
+              </div>
+              <div class="home-operation-search"><input type="search" placeholder="Контрагент, назначение, счет или сумма" aria-label="Поиск операций"></div>
+              <div class="home-operation-filters">
+                <div class="home-segmented" role="group" aria-label="Тип операций"><button type="button" data-operation-filter="all" aria-pressed="true">Все</button><button type="button" data-operation-filter="expense" aria-pressed="false">Списания</button><button type="button" data-operation-filter="income" aria-pressed="false">Поступления</button></div>
+                <div class="home-segmented" role="group" aria-label="Статус платежей в работе" data-operation-work-filters hidden>
+                  <button type="button" aria-pressed="true" data-operation-work-status="signature">На подпись</button>
+                  <button type="button" aria-pressed="false" data-operation-work-status="queued">В очереди</button>
+                </div>
+                <div class="operations-extra-filters"></div>
+                <button class="home-filter home-favorite" type="button" aria-label="Избранные операции" aria-pressed="false"><img class="home-icon " src="./assets/home/imgColor5.svg" alt=""></button>
+              </div>
+          <div class="home-card operations-card-surface" aria-hidden="true"></div>
+          <div class="home-empty" role="status" hidden>Операции не найдены</div>
+        </section>
+      </div>
+      <div class="page-top-blur" aria-hidden="true"></div>
+      <header class="kulich-payments-topbar" aria-label="Верхняя панель">
+        <nav data-payments-navigation aria-label="Разделы платежей" hidden></nav>
+      </header>
+      <div class="payments-content" hidden></div>
+    </div>
+    <script>
+      if (new URLSearchParams(location.search).get('page') === 'payments') {
+        document.getElementById('feed-widget').dataset.currentPage = 'payments';
+      }
+    </script>
+  </div>
+  <aside class="display-settings-bar" aria-label="Настройки отображения" hidden>
+      <div class="prototype-settings">
+        <span class="prototype-iteration-label">Итерация 1</span>
+        <div class="prototype-mode-switch" role="group" aria-label="Вид счетов">
+          <button class="prototype-mode-pill" type="button" data-account-layout="old" aria-pressed="false">old</button>
+          <button class="prototype-mode-pill is-active" type="button" data-account-layout="new" aria-pressed="true">new</button>
+          <button class="prototype-mode-pill" type="button" data-account-layout="future" aria-pressed="false">Future</button>
+          <button class="prototype-mode-pill" type="button" data-account-layout="kulich" aria-pressed="false">Kulich</button>
+        </div>
+        <div class="prototype-mode-switch" role="group" data-operations-feed-setting data-setting-label="Лента операций" hidden>
+          <button class="prototype-mode-pill" type="button" data-operations-feed-option="current" aria-pressed="false">Вариант 1</button>
+          <button class="prototype-mode-pill" type="button" data-operations-feed-option="future" aria-pressed="true">Вариант 2</button>
+          <button class="prototype-mode-pill" type="button" data-operations-feed-option="statuses" aria-pressed="false">Вариант 3</button>
+        </div>
+    </div>
+  </aside>
+  <script src="./scripts/home-dashboard.js?v=3"></script>
+  <script src="./scripts/settings-bar.js"></script>
+  <script type="module" src="./kulich/s01.js?v=20261217-title"></script>
+</body>
+</html>

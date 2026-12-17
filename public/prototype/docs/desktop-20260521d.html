@@ -3,7 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      if (new URLSearchParams(location.search).get('layout') === 'future') {
+      const requestedLayout = new URLSearchParams(location.search).get('layout');
+      if (requestedLayout === 'kulich') {
+        location.replace('./kulich.html' + location.search);
+      } else if (requestedLayout === 'future') {
         location.replace('./future/desktop-20260521d.html' + location.search);
       }
     </script>
@@ -114,6 +117,7 @@
                 </div>
                 <div class="account-heading__compact" aria-hidden="true"><span class="account-currency" data-account-currency>₽</span><div><strong data-account-amount></strong><p><span data-account-title></span> • <span data-account-number></span></p></div></div>
               </div>
+              <nav data-payments-navigation aria-label="Разделы платежей" hidden></nav>
               <h1 class="product-header__title" data-product-title>Финансирование</h1>
               <div class="product-header__finance-summary" data-finance-summary hidden>
                 <p class="product-header__finance-label">Доступный лимит <span class="product-header__info" aria-hidden="true">i</span></p>
@@ -578,8 +582,8 @@
             <section class="home-card home-operations" aria-label="Платежи и операции">
               <link rel="stylesheet" href="./operations-dialog/launcher.css">
               <script type="module" src="./operations-dialog/launcher.js?v=20261127-payments"></script>
-              <link rel="stylesheet" href="./operations-feed/styles.css?v=20261210-row-focus">
-              <script type="module" src="./operations-feed/main.js?v=20261210-startup"></script>
+              <link rel="stylesheet" href="./operations-feed/styles.css?v=20261211-payments-glass">
+              <script type="module" src="./operations-feed/main.js?v=20261211-payments-glass"></script>
               <header class="home-card__header"><h2>Платежи и операции</h2></header>
               <div class="home-status-tabs" role="group" aria-label="Статус операций">
                 <button type="button" aria-pressed="true" data-operation-status="completed">Исполненные <span data-operation-count></span></button>
@@ -1136,6 +1140,7 @@
           <button class="prototype-mode-pill" type="button" data-account-layout="old" aria-pressed="false">old</button>
           <button class="prototype-mode-pill is-active" type="button" data-account-layout="new" aria-pressed="true">new</button>
           <button class="prototype-mode-pill" type="button" data-account-layout="future" aria-pressed="false">Future</button>
+          <button class="prototype-mode-pill" type="button" data-account-layout="kulich" aria-pressed="false">Kulich</button>
         </div>
         <div class="prototype-mode-switch" role="group" data-operations-feed-setting data-setting-label="Лента операций" hidden>
           <button class="prototype-mode-pill" type="button" data-operations-feed-option="current" aria-pressed="false">Вариант 1</button>
@@ -1163,9 +1168,9 @@
     <script src="./scripts/new-home-menu.js?v=20261009-home-submenu"></script>
     <script src="./scripts/acquiring-page.js?v=20261009-control-threshold"></script>
     <script src="./scripts/desktop-nav-20260521d.js?v=20261127-payment-table-resize"></script>
-    <script src="./scripts/home-dashboard.js?v=20261210-status-alignment"></script>
+    <script src="./scripts/home-dashboard.js?v=20261216-kulich"></script>
     <script src="./scripts/account-menu.js?v=20261105-card-counts"></script>
-    <script src="./scripts/account-layout.js?v=20261210-lazy-images"></script>
+    <script src="./scripts/account-layout.js?v=20261216-kulich"></script>
     <script src="./scripts/balance-settings.js?v=20261105-checking-scope"></script>
     <script src="./scripts/content-scroll.js?v=20261105-shared-columns"></script>
     <script src="./scripts/content-corners.js?v=20261022-smooth-promos"></script>

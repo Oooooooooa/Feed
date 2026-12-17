@@ -14,6 +14,7 @@ import {shortPaymentCreatorName} from './creator-picker';
 import {createHomeFeed, samplePaymentPurpose, type FeedLayout} from './home-feed';
 import {homePaymentType} from './payment-types';
 import {PaymentColumnSettings, type PaymentColumn, type PaymentColumnLayout, type PaymentColumnWidths, type PaymentSortField} from './payment-columns';
+import {PaymentsNavigation, type PaymentsSection} from './payments-navigation';
 import {createPaymentTablePreferences, type PaymentTablePreferences} from './payment-table-preferences';
 import {ShowcaseOperationCell, operationAvatarAssets, type PaymentTableRow} from './operation-cell';
 import {hash, showcaseOperationDetails} from './showcase-details';
@@ -50,28 +51,25 @@ const paymentTypeLabels: Partial<Record<string, string>> = {
 };
 
 @Component({
-  imports: [TuiBadge, TuiLink, TuiTitle, PaymentColumnSettings],
+  imports: [TuiLink, TuiTitle, PaymentColumnSettings],
   hostDirectives: [{directive: TuiHeader, inputs: ['tuiHeader']}],
   template: `
-    <h2 tuiTitle>
-      @if (oldLayout()) {
-        <span class="operations-heading-sections operations-medium-text" role="group" aria-label="Разделы операций">
-          @for (section of sections; track section.id) {
-            <button type="button"
-              [attr.aria-pressed]="activeSection() === section.id"
-              (click)="selectSection(section.id)">{{ section.label }}</button>
-          }
-        </span>
-      } @else if (paymentsPage()) {
-        <span class="payments-heading-sections operations-medium-text">
-          <span>Платежи <span tuiBadge size="l" appearance="neutral">1&nbsp;837</span></span>
-          <span class="payments-heading-registers">Реестры <span tuiBadge size="l" appearance="neutral">36</span></span>
-        </span>
-      } @else {
-        <span class="operations-medium-text">{{ newLayout() ? 'Платежи' : 'Платежи и операции' }}</span>
-      }
-    </h2>
-    @if (paymentsPage() && columnLayout(); as layout) {
+    @if (!paymentsPage()) {
+      <h2 tuiTitle>
+        @if (oldLayout()) {
+          <span class="operations-heading-sections operations-medium-text" role="group" aria-label="Разделы операций">
+            @for (section of sections; track section.id) {
+              <button type="button"
+                [attr.aria-pressed]="activeSection() === section.id"
+                (click)="selectSection(section.id)">{{ section.label }}</button>
+            }
+          </span>
+        } @else {
+          <span class="operations-medium-text">{{ newLayout() ? 'Платежи' : 'Платежи и операции' }}</span>
+        }
+      </h2>
+    }
+    @if (paymentsPage() && paymentsSection() === 'payments' && columnLayout(); as layout) {
       <payment-column-settings [layout]="layout" />
     }
     @if (!oldLayout() && !paymentsPage()) {
@@ -88,6 +86,7 @@ class OperationsHeading {
   readonly oldLayout = input(false);
   readonly newLayout = input(false);
   readonly paymentsPage = input(false);
+  readonly paymentsSection = input<PaymentsSection>('payments');
   readonly columnLayout = input<WritableSignal<PaymentColumnLayout>>();
   protected readonly sections = sections;
   protected readonly activeSection = linkedSignal<boolean, OperationSection>({
@@ -421,7 +420,9 @@ function mountHomeFeed(app: ApplicationRef, block: HTMLElement, layout: FeedLayo
       const row = document.createElement('article');
       const direction = operation.incoming ? 'income' : 'expense';
       const amountValue = operation.amount.replace(/[^\d,.]/g, '').replace(',', '.');
-      const statusAppearance = paymentStatusAppearances[entry.status];
+      const statusAppearance = operation.incoming && operation.details.state === 'completed'
+        ? 'info'
+        : paymentStatusAppearances[entry.status];
       row.className = 'home-operation';
       row.setAttribute('showcaseOperationCell', '');
       Object.assign(row.dataset, {
@@ -480,7 +481,7 @@ function mountHomeFeed(app: ApplicationRef, block: HTMLElement, layout: FeedLayo
         presentation: layout === 'new' ? {
           purpose: operation.purpose,
           category: operation.category,
-          status: operation.incoming ? null : operation.details.status,
+          status: operation.details.status,
           statusAppearance,
           requiresSignature: entry.status === 'signature',
           account: operation.account,
@@ -753,7 +754,8 @@ function mountOperations(app: ApplicationRef, block: HTMLElement): void {
   const isOld = () => dashboard?.dataset['accountLayout'] === 'old';
   const layout = (): FeedLayout => block.dataset['operationFeedLayout'] === 'future' ? 'future' : isOld() ? 'old' : 'new';
   const isNew = () => layout() === 'new';
-  const currentDirection = () => isNew() && block.dataset['operationsFeedVariant'] === 'current'
+  const statusVariant = () => block.dataset['operationsFeedVariant'] === 'statuses';
+  const currentDirection = () => isNew() && (block.dataset['operationsFeedVariant'] === 'current' || statusVariant())
     ? block.querySelector('[data-operation-filter][aria-pressed="true"]')?.getAttribute('data-operation-filter') ?? 'all'
     : null;
   const userId = block.closest<HTMLElement>('[data-user-id]')?.dataset['userId']?.trim() || 'demo';
@@ -833,13 +835,36 @@ function mountOperations(app: ApplicationRef, block: HTMLElement): void {
   block.querySelectorAll(':scope > .home-day').forEach(day => day.remove());
   let feed = mountHomeFeed(app, block, activeLayout, filterControls, preferences);
   const paymentsContent = document.querySelector('.payments-content');
+  const navigationSlot = block.closest('.desktop-app')?.querySelector<HTMLElement>('[data-payments-navigation]');
+  const paymentSections = navigationSlot ?? document.createElement('nav');
+  paymentSections.classList.add('payments-navigation');
+  paymentSections.setAttribute('aria-label', 'Разделы платежей');
+  paymentSections.hidden = true;
+  const sectionPanel = document.createElement('div');
+  sectionPanel.className = 'payments-section-panel';
+  sectionPanel.setAttribute('role', 'status');
+  sectionPanel.hidden = true;
+  const navigationView = paymentsContent && heading ? mount(app, PaymentsNavigation, paymentSections) : null;
+  const sectionPanelView = navigationView ? mount(app, OperationsEmptyState, sectionPanel, {message: ''}) : null;
+  let paymentSection: PaymentsSection = 'payments';
   const syncPaymentRow = () => {
     const active = block.parentElement === paymentsContent;
+    const showTable = active && paymentSection === 'payments';
     headingView?.setInput('paymentsPage', active);
-    if (quickFilters) quickFilters.hidden = !active;
-    feed.showPaymentRows?.(active);
+    headingView?.setInput('paymentsSection', paymentSection);
+    paymentSections.hidden = !active;
+    sectionPanel.hidden = !active || showTable;
+    sectionPanelView?.setInput('message', paymentSection === 'registers'
+      ? 'В прототипе нет данных по реестрам'
+      : 'В прототипе нет данных по поступлениям в валюте');
+    block.toggleAttribute('data-other-payments-section', active && !showTable);
+    if (quickFilters) quickFilters.hidden = !showTable;
+    feed.showPaymentRows?.(showTable);
   };
-  if (paymentsContent) {
+
+  if (navigationView && paymentsContent && heading) {
+    if (!navigationSlot) heading.prepend(paymentSections);
+    block.append(sectionPanel);
     new MutationObserver(syncPaymentRow).observe(paymentsContent, {childList: true});
     syncPaymentRow();
   }
@@ -850,7 +875,14 @@ function mountOperations(app: ApplicationRef, block: HTMLElement): void {
   block.append(selectionHost);
   const selectionBar = mount(app, OperationsSelectionBar, selectionHost);
   const inputs = () => [...block.querySelectorAll<HTMLInputElement>('.operations-select-payment')];
-  const visibleInputs = () => inputs().filter(checkbox => !checkbox.closest('[hidden]'));
+  const visibleInputs = () => block.hasAttribute('data-other-payments-section')
+    ? [] : inputs().filter(checkbox => !checkbox.closest('[hidden]'));
+
+  navigationView?.instance.activeSection.subscribe(section => {
+    paymentSection = section;
+    syncPaymentRow();
+    updateSelection();
+  });
 
   new MutationObserver(updateSelection).observe(block, {
     subtree: true,
@@ -915,9 +947,14 @@ function mountOperations(app: ApplicationRef, block: HTMLElement): void {
     };
     const ref = filters ? mount(app, OperationFilters, filters, {
       ...filterInputs, accountOptions: feed.accountOptions, paymentRows: feed.paymentRows,
-      currentDirection: currentDirection(),
+      currentDirection: currentDirection(), statusVariant: statusVariant(),
     }) : null;
-    const syncCurrentDirection = () => ref?.setInput('currentDirection', currentDirection());
+    const syncCurrentDirection = () => {
+      ref?.setInput('statusVariant', statusVariant());
+      ref?.setInput('currentDirection', currentDirection());
+    };
+    if (statusVariant()) ref?.instance.readStatusCounts();
+    block.addEventListener('operations-status-counts', () => ref?.instance.readStatusCounts());
     block.addEventListener('operations-feed-variant-change', syncCurrentDirection);
     block.addEventListener('operations-feed-direction-change', syncCurrentDirection);
     let tableRef: typeof ref = null;

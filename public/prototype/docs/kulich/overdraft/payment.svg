@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="paint0_linear_0_2841" x1="23.75" y1="11.0552" x2="17.25" y2="5.05518" gradientUnits="userSpaceOnUse">
+<stop stop-color="#428BF9"/>
+<stop stop-color="#428BF9" offset="1" stop-opacity="0.85"/>
+</linearGradient>
+</defs>
+<g id="Mask">
+<path id="Mask_2" opacity="0.7" d="M4.75 5.05518L17.75 5.05518V18.0552H4.75L4.75 5.05518ZM11.25 8.55518C12.6307 8.55518 13.75 9.67446 13.75 11.0552L13.75 14.5552H11.75C10.0931 14.5552 8.75 13.212 8.75 11.5552V11.0552C8.75 9.67446 9.86929 8.55518 11.25 8.55518Z" fill-rule="evenodd" clip-rule="evenodd" fill="#428BF9"/>
+<path id="Mask_3" opacity="0.35" d="M4.74979 18.0552H4.25C3.72234 18.0552 3.21854 17.953 2.75731 17.7674C2.86613 19.3253 4.16438 20.5553 5.74993 20.5553H20.25L23.4768 14.7584L22.3689 13.2202L20.601 16.4841C20.0767 17.4522 19.0641 18.0553 17.9631 18.0553L4.74996 18.0553L4.74979 18.0552Z" fill-rule="evenodd" clip-rule="evenodd" fill="#428BF9"/>
+<path id="Mask_4" d="M19.75 5.05518H17.75V18.0552H19.75L23.75 11.0552L19.75 5.05518ZM4.75 5.05518H0.25V14.0552C0.25 16.2643 2.04086 18.0552 4.25 18.0552H4.75V5.05518Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_2841)"/>
+</g>
+</svg>

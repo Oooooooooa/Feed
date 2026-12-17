@@ -2,7 +2,7 @@ import {NgTemplateOutlet} from '@angular/common';
 import {ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, linkedSignal, output, signal, TemplateRef, viewChild} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {TUI_FIRST_DAY, TUI_LAST_DAY, TuiDay, TuiDayRange, TuiMonth} from '@taiga-ui/cdk';
-import {TuiButton, TuiCalendar, TuiCheckbox, TuiDataList, TuiDropdown, TuiIcon, TuiNumberFormat} from '@taiga-ui/core';
+import {TuiButton, TuiCalendar, TuiCheckbox, TuiDataList, TuiDropdown, TuiError, TuiGroup, TuiIcon, TuiNumberFormat} from '@taiga-ui/core';
 import {TuiBadge, TuiCalendarRange, TuiChip, TuiComboBox, TuiDayRangePeriod, TuiFade, TuiInputNumber, TuiInputRange} from '@taiga-ui/kit';
 
 import {OperationsAccountPicker, type OperationAccount} from './account-picker';
@@ -70,11 +70,34 @@ function savedFilterDate(value: unknown): TuiDay | null {
 @Component({
   imports: [
     FormsModule, NgTemplateOutlet, OperationsAccountPicker, OperationsCreatorPicker, OperationsTypePicker, TuiBadge, TuiButton, TuiCalendar, TuiCalendarRange, TuiCheckbox,
-    TuiChip, TuiComboBox, TuiDataList, TuiDropdown, TuiFade, TuiIcon, TuiInputNumber, TuiInputRange, TuiNumberFormat,
+    TuiChip, TuiComboBox, TuiDataList, TuiDropdown, TuiFade, TuiError, TuiGroup, TuiIcon, TuiInputNumber, TuiInputRange, TuiNumberFormat,
   ],
   template: `
     @if (!tableOnly()) {
-      @if (newLayout() && currentDirection() !== 'income') {
+      @if (statusVariant()) {
+        @if (currentDirection() !== 'income') {
+          <div class="operations-status-row" role="group" aria-label="Статусы операций">
+            @for (item of statusOptions; track item.id) {
+              @let active = directionSelection()().includes(item.id);
+              <button type="button" tuiChip size="s" [attr.aria-pressed]="active"
+                [appearance]="active ? 'accent' : 'secondary-grayscale'"
+                (click)="changeSelection(directionSelection(), item.id, !active)">
+                {{ item.label }}
+                <span tuiBadge size="s" appearance="neutral" [attr.tuiTheme]="active ? 'dark' : null">{{ statusCounts()[item.id] ?? 0 }}</span>
+              </button>
+            }
+          </div>
+        }
+        <div class="operations-other-filters">
+          <ng-container *ngTemplateOutlet="toolbarFilters" />
+        </div>
+      } @else {
+        <ng-container *ngTemplateOutlet="toolbarFilters" />
+      }
+    }
+
+    <ng-template #toolbarFilters>
+      @if (newLayout() && !statusVariant() && currentDirection() !== 'income') {
         <div class="operations-clearable-filter">
           <button #statusTrigger type="button" tuiChip size="s" [appearance]="toolbarStatusActive() ? 'accent' : 'secondary-grayscale'"
             [tuiDropdown]="directionDropdown" [tuiDropdownOpen]="statusOpen()" (tuiDropdownOpenChange)="setStatusOpen($event)" aria-haspopup="listbox"
@@ -302,7 +325,7 @@ function savedFilterDate(value: unknown): TuiDay | null {
           <tui-icon icon="@tui.pragmatic.small.chevron-down" style="color: var(--tui-text-tertiary)" aria-hidden="true" />
         </button>
       }
-    }
+    </ng-template>
 
     <ng-template #optionCount let-count>
       <span tuiBadge size="m" appearance="neutral" style="margin-inline-start: auto">{{ count }}</span>
@@ -311,7 +334,7 @@ function savedFilterDate(value: unknown): TuiDay | null {
     <ng-template #directionDropdown>
       <tui-data-list size="l" [attr.aria-label]="currentDirection() ? 'Статусы операций' : 'Направления и статусы операций'"
         aria-multiselectable="true">
-        @let selection = currentDirection() ? currentStatuses : outgoingStatuses;
+        @let selection = currentDirection() ? directionSelection() : outgoingStatuses;
         @if (!currentDirection()) {
           <label tuiOption [attr.aria-selected]="allPaymentsSelected()">
             <input tuiCheckbox size="m" type="checkbox" [ngModel]="allPaymentsSelected()"
@@ -376,14 +399,39 @@ function savedFilterDate(value: unknown): TuiDay | null {
     <ng-template #amountRangeDropdown let-trigger="trigger">
       <div class="operations-amount-picker" role="dialog" aria-label="Сумма операции">
         @if (amountBounds(); as bounds) {
-          <tui-input-range tuiTextfieldSize="l" [tuiNumberFormat]="{precision: 2, decimalSeparator: ','}"
-            [min]="bounds[0]" [max]="bounds[1]" [step]="0.01" [disabled]="bounds[0] === bounds[1]"
-            [prefix]="['от ', 'до ']" [postfix]="[' ₽', ' ₽']"
-            [ngModel]="draftAmountRange()" (ngModelChange)="draftAmountRange.set($event)">
-            Сумма
-          </tui-input-range>
-          <button type="button" tuiButton size="l" appearance="secondary"
-            (click)="applyAmountRange(); trigger?.focus()">Применить</button>
+          @if (amountFields) {
+            <div>
+              <button type="button" tuiButton size="s" appearance="flat" iconStart="@tui.pragmatic.small.cross"
+                (click)="clearAmountDraft()">Сбросить</button>
+            </div>
+            <div tuiGroup orientation="vertical" size="l" [collapsed]="true">
+              <tui-textfield tuiTextfieldSize="l" [tuiTextfieldCleaner]="true">
+                <label tuiLabel>От</label>
+                <input tuiInputNumber [min]="0" postfix=" ₽" [tuiNumberFormat]="{precision: 2, decimalSeparator: ','}"
+                  [ngModel]="draftMin()" (ngModelChange)="draftMin.set($event)" aria-label="Сумма от" />
+              </tui-textfield>
+              <tui-textfield tuiTextfieldSize="l" [tuiTextfieldCleaner]="true">
+                <label tuiLabel>До</label>
+                <input tuiInputNumber [min]="0" postfix=" ₽" [tuiNumberFormat]="{precision: 2, decimalSeparator: ','}"
+                  [ngModel]="draftMax()" (ngModelChange)="draftMax.set($event)" aria-label="Сумма до"
+                  [attr.aria-invalid]="invalidAmount()" />
+              </tui-textfield>
+            </div>
+            @if (invalidAmount()) {
+              <tui-error error="Сумма «до» должна быть не меньше суммы «от»" />
+            }
+            <button type="button" tuiButton size="m" appearance="secondary" [disabled]="invalidAmount()"
+              (click)="applyAmountRange(); trigger?.focus()">Применить</button>
+          } @else {
+            <tui-input-range tuiTextfieldSize="l" [tuiNumberFormat]="{precision: 2, decimalSeparator: ','}"
+              [min]="bounds[0]" [max]="bounds[1]" [step]="0.01" [disabled]="bounds[0] === bounds[1]"
+              [prefix]="['от ', 'до ']" [postfix]="[' ₽', ' ₽']"
+              [ngModel]="draftAmountRange()" (ngModelChange)="draftAmountRange.set($event)">
+              Сумма
+            </tui-input-range>
+            <button type="button" tuiButton size="l" appearance="secondary"
+              (click)="applyAmountRange(); trigger?.focus()">Применить</button>
+          }
         } @else {
           <tui-data-list emptyContent="Нет операций" />
         }
@@ -515,6 +563,16 @@ export class OperationFilters {
   readonly newLayout = input(false);
   readonly tableOnly = input(false);
   readonly currentDirection = input<string | null>(null);
+  readonly statusVariant = input(false);
+  private readonly chipSelections = {
+    all: signal<readonly string[]>([]),
+    expense: signal<readonly string[]>([]),
+  };
+  protected readonly directionSelection = computed(() => {
+    if (!this.statusVariant()) return this.currentStatuses;
+    const direction = this.currentDirection();
+    return this.chipSelections[direction === 'expense' ? 'expense' : 'all'];
+  });
   readonly tablePreferencesChange = output<SavedPaymentFilters>();
   private readonly allDirections = ['expense', 'income'] as const;
 
@@ -606,7 +664,7 @@ export class OperationFilters {
   protected readonly outgoingStatuses = signal<readonly string[]>([]);
   protected readonly currentStatuses = signal<readonly string[]>([]);
   protected readonly toolbarStatusCount = computed(() =>
-    (this.currentDirection() ? this.currentStatuses() : this.outgoingStatuses()).length);
+    (this.currentDirection() ? this.directionSelection()() : this.outgoingStatuses()).length);
   protected readonly toolbarStatusActive = computed(() =>
     this.currentDirection() ? this.toolbarStatusCount() > 0 : this.directionFilterActive());
   protected readonly allOutgoingSelected = computed(() => this.outgoingStatuses().length === this.statusOptions.length);
@@ -635,7 +693,7 @@ export class OperationFilters {
     this.statusOpen.set(open);
   }
 
-  private readStatusCounts(): void {
+  readStatusCounts(): void {
     const tabs = this.host.nativeElement.closest('.home-operations')?.querySelector('.home-status-tabs');
     const counts: Record<string, number> = {
       all: Number(tabs?.getAttribute('data-operation-all-count') ?? 0),
@@ -867,7 +925,7 @@ export class OperationFilters {
 
   protected resetToolbarStatusFilter(): void {
     if (this.currentDirection()) {
-      this.currentStatuses.set([]);
+      this.directionSelection().set([]);
       this.emitFilters();
     } else {
       this.resetDirectionFilter();
@@ -960,7 +1018,26 @@ export class OperationFilters {
     this.amountOpen.set(open);
   }
 
+  protected readonly amountFields = !!this.host.nativeElement.closest('[data-amount-fields]');
+  protected readonly draftMin = signal<number | null>(null);
+  protected readonly draftMax = signal<number | null>(null);
+  protected readonly invalidAmount = computed(() => {
+    const from = this.draftMin();
+    const to = this.draftMax();
+    return from !== null && to !== null && from > to;
+  });
+
+  protected clearAmountDraft(): void {
+    this.draftMin.set(null);
+    this.draftMax.set(null);
+  }
+
   private prepareAmountRange(): void {
+    if (this.amountFields) {
+      this.draftMin.set(this.minAmount());
+      this.draftMax.set(this.maxAmount());
+      return;
+    }
     const bounds = this.amountBounds();
     if (bounds) {
       this.draftAmountRange.set([this.minAmount() ?? bounds[0], this.maxAmount() ?? bounds[1]]);
@@ -968,12 +1045,17 @@ export class OperationFilters {
   }
 
   protected applyAmountRange(): void {
-    const bounds = this.amountBounds();
-    if (!bounds) return;
-
-    const [from, to] = this.draftAmountRange();
-    this.minAmount.set(from <= bounds[0] ? null : from);
-    this.maxAmount.set(to >= bounds[1] ? null : to);
+    if (this.amountFields) {
+      if (this.invalidAmount()) return;
+      this.minAmount.set(this.draftMin());
+      this.maxAmount.set(this.draftMax());
+    } else {
+      const bounds = this.amountBounds();
+      if (!bounds) return;
+      const [from, to] = this.draftAmountRange();
+      this.minAmount.set(from <= bounds[0] ? null : from);
+      this.maxAmount.set(to >= bounds[1] ? null : to);
+    }
     this.amountOpen.set(false);
     this.setHeaderMenu('amountMenu', false);
     this.emitFilters();
@@ -1024,7 +1106,9 @@ export class OperationFilters {
         ...(outgoingStatuses.length ? {outgoingStatuses} : {}),
         ...(this.tableOnly()
           ? {purposes, creators, creationMethods}
-          : {currentStatuses: this.currentStatuses()}),
+          : {currentStatuses: this.currentStatuses(), chipStatuses: {
+              all: this.chipSelections.all(), expense: this.chipSelections.expense(),
+            }}),
         ...(this.newLayout() ? {paymentTypes} : {}),
         favoriteOnly: this.favoriteOnly(),
       },

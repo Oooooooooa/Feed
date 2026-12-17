@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="140 140 24 24" fill="none">
+<g id="tui-ic-medium / home">
+<g id="Mask_25">
+<path id="Mask_26" d="M152 141L161 150V158C161 159.657 159.657 161 158 161H155V154H149V161H143V150L152 141Z" fill="url(#paint6_linear_0_1)" />
+</g>
+</g>
+<defs>
+<linearGradient id="paint6_linear_0_1" x1="138.413" y1="161" x2="155.032" y2="139.653" gradientUnits="userSpaceOnUse">
+<stop stop-color="#333333" />
+<stop offset="1" stop-opacity="0.61" stop-color="#333333" />
+</linearGradient>
+</defs>
+</svg>

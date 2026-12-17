@@ -1,0 +1,66 @@
+.kit-cell-operation {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  color: rgba(0, 0, 0, .8);
+  font: 400 15px/24px var(--tui-font);
+}
+
+.kit-cell-operation[data-state='hover'] { background: rgba(36, 74, 127, .06); }
+
+@media (hover: hover) {
+  .kit-cell-operation:hover { background: rgba(36, 74, 127, .06); }
+}
+
+.kit-cell-operation-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #81c785;
+}
+
+.kit-cell-operation-avatar img { width: 24px; height: 24px; }
+.kit-cell-operation[data-variant='income'] .kit-cell-operation-avatar { background: #a381ff; }
+.kit-cell-operation[data-variant='card'] .kit-cell-operation-avatar { background: #ffb74c; }
+.kit-cell-operation-star {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+}
+
+.kit-cell-operation-copy { flex: 1; min-width: 0; }
+.kit-cell-operation p { margin: 0; }
+.kit-cell-operation small {
+  display: block;
+  margin-top: 4px;
+  color: rgba(0, 0, 0, .54);
+  font: 400 13px/20px var(--tui-font);
+}
+.kit-cell-operation-amount {
+  flex: 0 0 auto;
+  max-width: 160px;
+  text-align: end;
+}
+.kit-cell-operation-amount p { white-space: nowrap; }
+.kit-cell-operation-amount p span { opacity: .64; }
+.kit-cell-operation[data-variant='income'] .kit-cell-operation-amount p { color: #00a127; }
+
+@media (max-width: 600px) {
+  .kit-cell-operation { gap: 12px; flex-wrap: wrap; }
+  .kit-cell-operation-copy { flex-basis: calc(100% - 60px); }
+  .kit-cell-operation-amount { margin-inline-start: 60px; text-align: start; }
+}
+
+.demo-cell-operation {
+  display: grid;
+  gap: 4px;
+  width: min(100%, 704px);
+}

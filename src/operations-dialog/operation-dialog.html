@@ -30,10 +30,8 @@
           <p>{{ item.category }}</p>
           <strong class="operation-details__amount" [class.operation-details__amount_positive]="item.incoming && item.details?.state !== 'error'"
             [class.operation-details__amount_negative]="item.details?.state === 'error'">{{ item.amount }}</strong>
-          @if (details) {
-            <span tuiBadge tuiStatus size="m" [appearance]="statusAppearance[details.state]">{{ details.status }}</span>
-          } @else if (item.incoming) {
-            <p class="operation-details__mobile-status">Исполнено</p>
+          @if (details || item.incoming) {
+            <span tuiBadge tuiStatus size="m" [appearance]="statusAppearance()">{{ statusLabel() }}</span>
           }
         </div>
 
@@ -127,11 +125,11 @@
                 <span class="operation-details__history-avatar" aria-hidden="true">
                   <span [tuiAvatar]="historyIcon[details.state]" size="xs" [round]="true"
                     [style.--t-size]="'var(--tui-height-xs)'"
-                    [style.background]="'var(--tui-status-' + statusAppearance[details.state] + ', var(--tui-text-secondary))'"
+                    [style.background]="'var(--tui-status-' + statusAppearance() + ', var(--tui-text-secondary))'"
                     [style.color]="'var(--tui-text-primary-on-dark)'"></span>
                 </span>
                 <span tuiTitle>
-                  {{ details.status }}
+                  {{ statusLabel() }}
                   <span tuiSubtitle>{{ details.historyDate }}</span>
                 </span>
               </div>
@@ -141,11 +139,12 @@
               <h2>История</h2>
               <details>
                 <summary>
-                  <span tuiAvatar size="xs" class="operation-details__status-icon" aria-hidden="true"><span></span></span>
-                  <span>Исполнено <small>{{ item.date }}</small></span>
+                  <span tuiAvatar size="xs" class="operation-details__status-icon" aria-hidden="true"
+                    [style.background]="item.incoming ? 'var(--tui-status-info)' : null"><span></span></span>
+                  <span>{{ statusLabel() }} <small>{{ item.date }}</small></span>
                   <img class="operation-details__chevron" src="icons/chevron.svg" alt="">
                 </summary>
-                <p>Операция исполнена {{ item.date }}.</p>
+                <p>{{ item.incoming ? 'Средства зачислены' : 'Операция исполнена' }} {{ item.date }}.</p>
               </details>
             </section>
           }

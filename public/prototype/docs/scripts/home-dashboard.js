@@ -46,7 +46,7 @@
   const feedOptions = [...(feedSetting?.querySelectorAll('[data-operations-feed-option]') ?? [])];
   const feedStorageKey = 'prototype.operations-feed-variant';
   const launchParams = new URLSearchParams(location.search);
-  const feedUrlValues = {current: 'variant-1', future: 'variant-2'};
+  const feedUrlValues = {current: 'variant-1', future: 'variant-2', statuses: 'variant-3'};
   const requestedFeed = launchParams.get('feed');
   const requestedVariant = feedOptions.find(option => {
     const variant = option.dataset.operationsFeedOption;
@@ -56,7 +56,8 @@
   let feedVariant = requestedVariant ?? 'future';
   if (!requestedVariant) {
     try {
-      if (localStorage.getItem(feedStorageKey) === 'current') feedVariant = 'current';
+      const saved = localStorage.getItem(feedStorageKey);
+      if (feedOptions.some(option => option.dataset.operationsFeedOption === saved)) feedVariant = saved;
     } catch {}
   }
 
@@ -177,7 +178,8 @@
 
   function filterOperations() {
     const payments = isNew() && operationsWidget.parentElement.matches('.payments-content');
-    const current = isCurrentFeed() && !payments;
+    const statusVariant = !payments && feedVariant === 'statuses';
+    const current = (isCurrentFeed() || statusVariant) && !payments;
     const facets = payments ? tableFacets ?? defaultFacets : toolbarFacets;
     const isOldDrafts = isOld && section === 'draft';
     const isOldWork = isOld && section === 'work';
@@ -188,8 +190,8 @@
     const paymentTypes = isNew() ? facets.paymentTypes ?? [] : [];
     const minAmount = isOld || isNew() ? facets.minAmount : null;
     const maxAmount = isOld || isNew() ? facets.maxAmount : null;
-    const newStatuses = current
-      ? (kind === 'income' ? [] : facets.currentStatuses ?? [])
+    const newStatuses = statusVariant ? facets.chipStatuses?.[kind] ?? []
+      : current ? (kind === 'income' ? [] : facets.currentStatuses ?? [])
       : facets.statuses ?? [];
     const outgoingStatuses = current ? [] : facets.outgoingStatuses ?? [];
     const statusChanged = isNew()
@@ -297,6 +299,9 @@
       if (countDirections) {
         button.dataset.operationOutgoingCount = String(outgoingByStatus.get(key) ?? 0);
       }
+    }
+    if (statusVariant) {
+      operationsWidget.dispatchEvent(new Event('operations-status-counts'));
     }
     if (countDirections) {
       statusTabs.dataset.operationAllCount = String(totalForDirections);
@@ -416,8 +421,9 @@
   filters.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     dragged = false;
-    if (isOld || event.pointerType === 'touch' || filters.scrollWidth <= filters.clientWidth) return;
-    drag = {id: event.pointerId, x: event.clientX, scroll: filters.scrollLeft};
+    const scroller = event.target.closest('.operations-status-row, .operations-other-filters') ?? filters;
+    if (isOld || event.pointerType === 'touch' || scroller.scrollWidth <= scroller.clientWidth) return;
+    drag = {id: event.pointerId, x: event.clientX, scroller, scroll: scroller.scrollLeft};
   });
   window.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId) return;
@@ -431,7 +437,7 @@
       dragged = true;
       filters.classList.add('operations-filters-dragging');
     }
-    filters.scrollLeft = drag.scroll - distance;
+    drag.scroller.scrollLeft = drag.scroll - distance;
   });
   function stopDrag(event) {
     if (drag?.id !== event.pointerId) return;
@@ -527,7 +533,9 @@
     const headings = groups.filter(group => !group.hidden).map(group => group.querySelector(':scope > h3'));
     const first = headings[0];
     const headingStyle = first && getComputedStyle(first);
-    const inset = parseFloat(headingStyle?.insetBlockStart);
+    // Sticky offsets are local to the scroller. The pinned popover uses viewport coordinates.
+    const scroller = dashboard.closest('[data-operations-scroll]');
+    const inset = parseFloat(headingStyle?.insetBlockStart) + (scroller?.getBoundingClientRect().top ?? 0);
     const positions = headings.map(heading => heading.getBoundingClientRect());
     const index = positions.findLastIndex(bounds => bounds.top <= inset);
     const heading = headings[index];
@@ -662,6 +670,16 @@
       syncFeedUrl();
     }
 
+    // A table opened from S01 shares New's content, but its Home belongs to Kulich.
+    if (launchParams.get('from') === 'kulich' && launchParams.get('page') === 'payments') {
+      app.addEventListener('click', event => {
+        if (new URLSearchParams(location.search).get('from') !== 'kulich'
+          || !event.target.closest('.nav-item[data-page="home"]')) return;
+        event.preventDefault();
+        event.stopPropagation();
+        location.assign('./kulich.html?layout=kulich&feed=' + feedUrlValues[feedVariant]);
+      }, true);
+    }
     const paymentsObserver = new MutationObserver(syncPaymentsCard);
     paymentsObserver.observe(app, {attributes: true, attributeFilter: ['data-current-page']});
     paymentsObserver.observe(dashboard, {attributes: true, attributeFilter: ['data-account-layout', 'data-widget-ui']});

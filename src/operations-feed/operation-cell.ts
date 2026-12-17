@@ -7,7 +7,7 @@ import {TuiAvatar, TuiBadge, TuiBadgedContent, TuiChip, TuiFade, TuiSkeleton, Tu
 import type {OperationAvatar, OperationCellData, OperationStatus} from './showcase-catalog';
 import {defaultPaymentColumnLayout, type PaymentColumnLayout} from './payment-columns';
 
-type PaymentStatusAppearance = 'positive' | 'warning' | 'negative' | 'neutral';
+type PaymentStatusAppearance = 'positive' | 'warning' | 'negative' | 'neutral' | 'info';
 
 export interface PaymentTableRow {
   readonly company: string;
@@ -152,9 +152,7 @@ export const operationAvatarAssets = new URL('./icons/showcase/', import.meta.ur
                   </span>
                   <span tuiSubtitle class="operations-payment-meta">
                     <span tuiFade tuiFadeSize="4em">{{ payment.category }}</span>
-                    @if (payment.status; as status) {
-                      <span tuiBadge tuiStatus size="s" [appearance]="payment.statusAppearance">{{ status }}</span>
-                    }
+                    <span tuiBadge tuiStatus size="s" [appearance]="payment.statusAppearance">{{ payment.status }}</span>
                   </span>
                 } @else if (row.description) {
                   <span tuiSubtitle>
@@ -241,9 +239,7 @@ export const operationAvatarAssets = new URL('./icons/showcase/', import.meta.ur
               }
               @case ('status') {
                 <div tuiCell="l" data-payment-column="status">
-                  @if (payment.status; as status) {
-                    <span tuiBadge tuiStatus class="payments-table-status" size="m" [appearance]="columns.statusAppearance">{{ status }}</span>
-                  }
+                  <span tuiBadge tuiStatus class="payments-table-status" size="m" [appearance]="columns.statusAppearance">{{ payment.status }}</span>
                 </div>
               }
               @case ('amount') {
@@ -289,7 +285,7 @@ export class ShowcaseOperationCell {
   readonly presentation = input<{
     purpose: string;
     category: string;
-    status: string | null;
+    status: string;
     statusAppearance: PaymentStatusAppearance;
     requiresSignature: boolean;
     account: string;

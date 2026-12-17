@@ -1,0 +1,536 @@
+.ux-notification-card {
+  --radius: 24px;
+  --shadow-card: 0 14px 21px rgba(0, 0, 0, .12);
+  --motion: 180ms cubic-bezier(.2, .8, .2, 1);
+  --motion-smooth: 320ms cubic-bezier(.2, 0, 0, 1);
+  --focus-ring: #001024;
+  --critical-signal: #f52222;
+  --skeleton-shimmer-duration: 1000ms;
+  --skeleton-reveal-duration: 400ms;
+  --skeleton-reveal-blur: 2px;
+  --skeleton-reveal-easing: ease-in-out;
+  --card-tilt-perspective: 1000px;
+  --card-tilt-return-duration: 540ms;
+  --card-tilt-follow-duration: 180ms;
+  --card-tilt-easing: cubic-bezier(.2, .8, .2, 1);
+  --card-tilt-glare-opacity: .18;
+  --card-tilt-glare-fade: 300ms;
+  max-width: 100%;
+  font-family: "Neue Haas Unica W1G", "Helvetica Neue", Arial, sans-serif;
+}
+
+.ux-notification-card {
+  width: 288px;
+  min-height: 74px;
+  position: relative;
+  isolation: isolate;
+  cursor: default;
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .6);
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  transition:
+    background-color var(--motion),
+    box-shadow var(--motion),
+    border-color var(--motion),
+    transform var(--motion-smooth);
+  transition-delay: 0ms, 0ms, 0ms, 0ms;
+  box-shadow:
+    0 1px 1px rgba(0, 16, 36, .03),
+    0 8px 24px rgba(0, 16, 36, .06);
+  transform-origin: center;
+}
+
+.ux-notification-card.is-motion-ready {
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+.ux-notification-card-surface {
+  width: 100%;
+  min-height: inherit;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: inherit;
+  background: rgba(255, 255, 255, .6);
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    0 1px 1px rgba(0, 16, 36, .03),
+    0 8px 24px rgba(0, 16, 36, .06);
+  transform-origin: center;
+  transition:
+    background-color var(--motion),
+    box-shadow var(--motion),
+    border-color var(--motion),
+    transform var(--motion-smooth);
+  transition-delay: 0ms, 0ms, 0ms, 0ms;
+}
+
+.ux-notification-card:hover .ux-notification-card-surface,
+.ux-notification-card:focus-within .ux-notification-card-surface {
+  background: rgba(255, 255, 255, .78);
+  box-shadow: var(--shadow-card);
+  border-color: rgba(255, 255, 255, .92);
+  transform: translateY(-2px) scale(1.01);
+  transition-delay: 0ms, 100ms, 0ms, 0ms;
+}
+
+.ux-notification-card[data-card-hover="tilt"] .ux-notification-card-surface {
+  transform:
+    perspective(var(--card-tilt-perspective))
+    rotateX(var(--card-tilt-rx, 0deg))
+    rotateY(var(--card-tilt-ry, 0deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    background-color var(--motion),
+    box-shadow var(--motion),
+    border-color var(--motion),
+    transform var(--card-tilt-return-duration) var(--card-tilt-easing);
+}
+
+.ux-notification-card[data-card-hover="tilt"] .ux-notification-card-surface.is-tilting {
+  transition:
+    background-color var(--motion),
+    box-shadow var(--motion),
+    border-color var(--motion),
+    transform var(--card-tilt-follow-duration) var(--card-tilt-easing);
+}
+
+.ux-notification-card .notification-tilt-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle 90px at var(--card-tilt-gx, 50%) var(--card-tilt-gy, 50%), rgba(255, 255, 255, .45), rgba(255, 255, 255, .05) 54%, transparent 84%),
+    radial-gradient(circle 210px at var(--card-tilt-gx, 50%) var(--card-tilt-gy, 50%), rgba(255, 255, 255, .18), transparent 78%);
+  transition: opacity var(--card-tilt-glare-fade) var(--card-tilt-easing);
+}
+
+.ux-notification-card-surface::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  padding: 1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 170px at var(--card-tilt-gx, 50%) var(--card-tilt-gy, 50%),
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, .9) 42%,
+    rgba(255, 255, 255, .16) 72%,
+    transparent 92%
+  );
+  opacity: 0;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, .55));
+  transition: opacity 150ms ease;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.ux-notification-card[data-card-hover="tilt"].is-tilt-hover .notification-tilt-glare {
+  opacity: var(--card-tilt-glare-opacity);
+}
+
+.ux-notification-card[data-card-hover="tilt"].is-tilt-hover .ux-notification-card-surface::after {
+  opacity: 1;
+}
+
+.ux-notification-card[data-card-hover="tilt"]:hover .ux-notification-card-surface,
+.ux-notification-card[data-card-hover="tilt"]:focus-within .ux-notification-card-surface {
+  border-color: rgba(255, 255, 255, .46);
+}
+
+.ux-notification-card-content {
+  min-height: inherit;
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    opacity var(--skeleton-reveal-duration) var(--skeleton-reveal-easing),
+    filter var(--skeleton-reveal-duration) var(--skeleton-reveal-easing);
+}
+
+.ux-notification-card .notification-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  filter: blur(var(--skeleton-reveal-blur));
+  background:
+    linear-gradient(
+      108deg,
+      rgba(255, 255, 255, .08) 18%,
+      rgba(255, 255, 255, .68) 44%,
+      rgba(255, 255, 255, .14) 70%
+    );
+  background-size: 240% 100%;
+  background-position: 120% 0;
+  transition:
+    opacity var(--skeleton-reveal-duration) var(--skeleton-reveal-easing),
+    filter var(--skeleton-reveal-duration) var(--skeleton-reveal-easing);
+}
+
+.ux-notification-card.is-ptr-refreshing .ux-notification-card-content {
+  opacity: 0;
+  filter: blur(var(--skeleton-reveal-blur));
+}
+
+.ux-notification-card.is-ptr-refreshing .notification-skeleton {
+  opacity: 1;
+  filter: blur(0);
+  animation: notification-card-shimmer var(--skeleton-shimmer-duration) cubic-bezier(.2, 0, 0, 1) 1;
+}
+
+.ux-notification-card.is-ptr-resetting .ux-notification-card-content,
+.ux-notification-card.is-ptr-resetting .notification-skeleton {
+  transition: none !important;
+}
+
+@keyframes notification-card-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+.ux-notification-card .critical-card-wave {
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--critical-signal) 64%, transparent);
+  opacity: 0;
+  transform: scale(.92);
+  will-change: transform, opacity, filter;
+}
+
+.ux-notification-card .critical-card-glow {
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid rgba(245, 34, 34, .34);
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 4px rgba(245, 34, 34, .08),
+    0 12px 30px rgba(245, 34, 34, .16);
+  opacity: 0;
+  transform: scale(.985);
+  will-change: transform, opacity, filter;
+}
+
+.ux-notification-card .critical-card-edge {
+  width: 3px;
+  position: absolute;
+  inset-block: 14px;
+  inset-inline-start: -1px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 0 4px 4px 0;
+  background: var(--critical-signal);
+  box-shadow: 0 0 12px rgba(245, 34, 34, .42);
+  opacity: 0;
+  transform: scaleY(.24);
+  transform-origin: center;
+  will-change: transform, opacity, filter;
+}
+
+.ux-notification-card .critical-card-wave {
+  width: 32px;
+  height: 32px;
+  inset-inline-end: 16px;
+  inset-block-start: 16px;
+  z-index: 0;
+  border-radius: 50%;
+}
+
+
+.ux-notification-card .notification-header {
+  width: 100%;
+  min-height: 72px;
+  display: flex;
+  position: relative;
+  z-index: 1;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 16px 16px 20px;
+}
+
+.ux-notification-card .notification-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.ux-notification-card .notification-caption {
+  font-size: 13px;
+  line-height: 20px;  margin: 0;
+
+  color: #46505e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.ux-notification-card .notification-title {
+  font-size: 15px;
+  line-height: 20px;
+  margin: 0;
+
+  position: relative;
+  max-height: 40px;
+  color: rgba(0, 0, 0, .8);
+  white-space: normal;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+.ux-notification-card .notification-title.wrap {
+  white-space: normal;
+}
+
+/* Fade is applied only to line 2 and only when the title really exceeds 2 lines. */
+.ux-notification-card .notification-title.is-fade-clipped {
+  -webkit-mask-image:
+    linear-gradient(#000 0 0),
+    linear-gradient(90deg, #000 0%, #000 85.065%, transparent 100%);
+  -webkit-mask-size: 100% 20px, 100% 20px;
+  -webkit-mask-position: left top, left bottom;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: source-over;
+  mask-image:
+    linear-gradient(#000 0 0),
+    linear-gradient(90deg, #000 0%, #000 85.065%, transparent 100%);
+  mask-size: 100% 20px, 100% 20px;
+  mask-position: left top, left bottom;
+  mask-repeat: no-repeat;
+  mask-composite: add;
+}
+
+.ux-notification-card .notification-avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(66, 139, 249, .25);
+}
+
+.ux-notification-card .notification-avatar .svg-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.ux-notification-card .notification-lock-avatar,
+.ux-notification-card .notification-lock-icon {
+  perspective: 180px;
+  transform-style: preserve-3d;
+}
+
+.ux-notification-card .notification-lock-icon {
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+
+.ux-notification-card .notification-avatar.neutral { background: rgba(0, 0, 0, .03); }
+.ux-notification-card .notification-avatar.negative { background: rgba(245, 34, 34, .14); }
+.ux-notification-card .notification-avatar.negative-strong { background: rgba(245, 34, 34, .25); }
+.ux-notification-card .notification-avatar.positive { background: rgba(0, 185, 45, .16); }
+
+.ux-notification-card .notification-progress {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: block;
+}
+
+.ux-notification-card .info-accessory {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: block;
+}
+
+
+.ux-notification-card .hide-anchor {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 55px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ux-notification-card .hide-control {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--tui-shadow-popup, 0 10px 40px rgba(0, 0, 0, .14));
+  opacity: 0;
+  transform: translateX(0);
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    width var(--motion),
+    height var(--motion),
+    transform var(--motion),
+    opacity 120ms ease;
+  transition-delay: 0ms, 0ms, 0ms, 0ms;
+}
+
+.ux-notification-card:hover .hide-control {
+  opacity: 1;
+  transition-delay: 0ms, 0ms, 0ms, 100ms;
+}
+
+.ux-notification-card:focus-within .hide-control {
+  opacity: 1;
+}
+
+.ux-notification-card .hide-control .eye,
+.ux-notification-card .hide-control .label {
+  position: absolute;
+  transition: opacity 100ms ease, transform var(--motion);
+}
+
+.ux-notification-card .hide-control .eye {
+  left: 4px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  display: block;
+  opacity: 1;
+  transform: translateX(0);
+  color: #9299A2;
+  overflow: visible;
+}
+
+.ux-notification-card .hide-control .label {
+  font-size: 11px;
+  line-height: 13px;  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+
+  color: #9299A2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-3px);
+}
+
+.ux-notification-card .hide-control:hover {
+  width: 55px;
+  height: 26px;
+  transform: translateX(4px);
+}
+
+.ux-notification-card .hide-control:hover .eye {
+  opacity: 0;
+  transform: translateX(6px);
+}
+
+.ux-notification-card .hide-control:hover .label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.ux-notification-card.notification-ghost {
+  position: fixed !important;
+  margin: 0 !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none !important;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.ux-notification-card.notification-ghost.is-tilt-exit {
+  transform-origin: center center;
+}
+
+.ux-notification-card.notification-ghost .ux-notification-card-surface {
+  background: rgba(255, 255, 255, .78) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.ux-notification-card.notification-ghost .hide-anchor { display: none !important; }
+.ux-notification-card .barbie-card-tail { position: absolute; z-index: 3; top: calc(50% - 6px); right: -4px; width: 4px; height: 12px; background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjEyIiB2aWV3Qm94PSIwIDAgNCAxMiIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTAgMTJDMCAxMS4wNTA4LjM4MyAxMC4xNTIzIDEuMDMxIDkuNTUwOEwyLjMwNSA4LjM4NjdDMy4zMzYgNy40NDE0IDMuODUyIDYuOTY2OCAzLjk2OSA2LjM2NzJDNC4wMDggNi4xMjcgNC4wMDggNS44NzcgMy45NjkgNS42MzQ4QzMuODUyIDUuMDM1MiAzLjMzNiA0LjU2MjUgMi4zMDUgMy42MTUyTDEuMDMxIDIuNDUxMkMuMzgzIDEuODQ5NiAwIC45NDkyIDAgMFYxMloiIGZpbGw9IiNmZmYiLz4KPC9zdmc+Cg==") center / 4px 12px no-repeat; pointer-events: none; }
+.ux-notification-card .barbie-card-tail { transform-origin: left center; transform: scaleX(var(--barbie-tail-stretch, 1)) scaleY(var(--barbie-tail-height, 1)) skewY(var(--barbie-tail-skew, 0deg)); transition: transform var(--card-tilt-return-duration) var(--card-tilt-easing); }
+.ux-notification-card-surface.is-tilting .barbie-card-tail { transition-duration: var(--card-tilt-follow-duration); }
+
+.ux-notification-card.is-compact {
+  transform-origin: right center;
+}
+
+.ux-notification-card.is-compact .ux-notification-card-surface {
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0, 16, 36, .13);
+}
+
+.ux-notification-card[data-hiding="true"] {
+  pointer-events: none;
+}
+
+.ux-notification-card .hide-control:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (hover: none) {
+  .ux-notification-card .hide-control { opacity: 1; }
+  .ux-notification-card:hover .ux-notification-card-surface {
+    transform: none;
+    background: rgba(255, 255, 255, .6);
+    box-shadow: 0 1px 1px rgba(0, 16, 36, .03), 0 8px 24px rgba(0, 16, 36, .06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ux-notification-card *,
+  .ux-notification-card *::after {
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: .01ms !important;
+  }
+
+  .ux-notification-card .ux-notification-card-surface { transform: none !important; }
+  .ux-notification-card .notification-tilt-glare,
+  .ux-notification-card .ux-notification-card-surface::after { opacity: 0 !important; }
+}

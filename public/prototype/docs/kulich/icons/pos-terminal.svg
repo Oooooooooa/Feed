@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="140 290 24 24" fill="none">
+<g id="tui-ic-medium / pos-terminal">
+<g id="Mask_12">
+<path id="Mask_13" fill-rule="evenodd" clip-rule="evenodd" d="M155 312.5H157.5C158.605 312.5 159.5 311.605 159.5 310.5V296C159.5 294.895 158.605 294 157.5 294H155C156.105 294 157 294.895 157 296V310.5C157 311.605 156.105 312.5 155 312.5Z" fill="#333333" />
+<path id="Mask_14" fill-rule="evenodd" clip-rule="evenodd" d="M146.5 294.063C145.637 294.285 145 295.068 145 296V312.5H155C156.105 312.5 157 311.605 157 310.5V296C157 294.895 156.105 294 155 294H154V295C154 295.649 154.211 296.281 154.6 296.8L155.5 298H149H148.5H148L147.379 297.379C146.816 296.816 146.5 296.053 146.5 295.257V294.063ZM147.5 301C147.5 300.448 147.948 300 148.5 300H153.5C154.052 300 154.5 300.448 154.5 301V306C154.5 306.552 154.052 307 153.5 307H148.5C147.948 307 147.5 306.552 147.5 306V301Z" fill="url(#paint0_linear_0_1)" />
+<path id="Mask_15" fill-rule="evenodd" clip-rule="evenodd" d="M146.5 291H148.5H149H154V295C154 295.649 154.211 296.281 154.6 296.8L155.5 298H149H148.5H148L147.379 297.379C146.816 296.816 146.5 296.053 146.5 295.257V291Z" fill="url(#paint1_linear_0_1)" />
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1" x1="157" y1="312" x2="145.862" y2="294.937" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.5" stop-color="#333333" />
+<stop offset="1" stop-opacity="0.8" stop-color="#333333" />
+</linearGradient>
+<linearGradient id="paint1_linear_0_1" x1="153.132" y1="298" x2="153.132" y2="291" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.15" stop-color="#333333" />
+<stop offset="1" stop-opacity="0.5" stop-color="#333333" />
+</linearGradient>
+</defs>
+</svg>

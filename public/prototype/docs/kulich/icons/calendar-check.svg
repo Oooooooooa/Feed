@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="140 240 24 24" fill="none">
+<g id="tui-ic-medium / calendar-check">
+<g id="Mask_16">
+<path id="Mask_17" fill-rule="evenodd" clip-rule="evenodd" d="M162 246.5H142V257.5C142 259.709 143.791 261.5 146 261.5H155.5V255H162V246.5ZM156.443 250.68L150.743 256.381L146.5 252.138L146.853 251.784C147.634 251.003 148.901 251.003 149.682 251.784L150.743 252.845L153.252 250.336C154.019 249.568 155.259 249.553 156.045 250.302L156.443 250.68Z" fill="url(#paint2_linear_0_1)" />
+<path id="Mask_18" fill-rule="evenodd" clip-rule="evenodd" d="M158 242.5H142V246.5H162C162 244.291 160.209 242.5 158 242.5Z" fill="url(#paint3_linear_0_1)" />
+<path id="Mask_19" opacity="0.4" d="M162 255L155.5 255L155.5 261.5L162 255Z" fill="#333333" />
+</g>
+</g>
+<defs>
+<linearGradient id="paint2_linear_0_1" x1="160.5" y1="259.278" x2="143.918" y2="241.213" gradientUnits="userSpaceOnUse">
+<stop stop-color="#333333" />
+<stop offset="1" stop-opacity="0.7" stop-color="#333333" />
+</linearGradient>
+<linearGradient id="paint3_linear_0_1" x1="162" y1="242.5" x2="142.5" y2="246" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.45" stop-color="#333333" />
+<stop offset="1" stop-opacity="0.3" stop-color="#333333" />
+</linearGradient>
+</defs>
+</svg>

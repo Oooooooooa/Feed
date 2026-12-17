@@ -1,0 +1,12 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.4">
+<path opacity="0.6" fill-rule="evenodd" clip-rule="evenodd" d="M18 7C18 4.23858 15.7614 2 13 2H11C8.23858 2 6 4.23858 6 7V11.5H9V7C9 5.89543 9.89543 5 11 5H13C14.1046 5 15 5.89543 15 7V11.5H18V7Z" fill="black"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M4 22V11.5H20V18C20 20.2091 18.2091 22 16 22H4ZM13.5 15H10.5V18.5H11.5C12.6046 18.5 13.5 17.6046 13.5 16.5V15Z" fill="url(#paint0_linear_618_15803)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_618_15803" x1="4.5" y1="11.5" x2="18" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="black"/>
+<stop stop-color="black" offset="1" stop-opacity="0.8"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="140 390 24 24" fill="none">
+<g id="tui-ic-medium / wallet">
+<g id="Mask_6">
+<path id="Mask_7" opacity="0.4" d="M142 397V400C142 397.791 143.791 396 146 396L160 396V393H146C143.791 393 142 394.791 142 397Z" fill="#333333" />
+<path id="Mask_8" fill-rule="evenodd" clip-rule="evenodd" d="M142 400C142 397.791 143.791 396 146 396H162V407.25C162 409.321 160.372 411 158.364 411H142V400ZM157 402C156.172 402 155.5 402.672 155.5 403.5C155.5 404.328 156.172 405 157 405H157.5C158.328 405 159 404.328 159 403.5C159 402.672 158.328 402 157.5 402H157Z" fill="#333333" />
+</g>
+</g>
+</svg>

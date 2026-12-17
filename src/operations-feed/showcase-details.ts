@@ -58,6 +58,7 @@ export function showcaseOperationDetails(row: OperationCellData, context: Operat
   const receipt = row.status?.includes('receipt') ?? false;
   const state = failed ? 'error' : pending ? 'pending' : 'completed';
   const status = failed ? 'Отклонено' : pending ? receipt ? 'На авторизации' : 'На исполнении' : 'Исполнено';
+  const resolvedStatus = context.feedStatus ? feedDetails[context.feedStatus] : {state, status};
   const minute = 5 + seed % 43;
   const clockTime = (offset: number) => `${10 + seed % 8}:${String(minute + offset).padStart(2, '0')}`;
   const shortDate = date.replace(/ \d{4}$/, '');
@@ -65,9 +66,8 @@ export function showcaseOperationDetails(row: OperationCellData, context: Operat
   const assetUrl = (path?: string) => path ? new URL(path, context.avatarBase).href : undefined;
   const details = {
     dateTime: `${shortDate} • ${clockTime(0)}`,
-    state,
-    status,
-    ...(context.feedStatus && feedDetails[context.feedStatus]),
+    state: resolvedStatus.state,
+    status: incoming && resolvedStatus.state === 'completed' ? 'Зачислено' : resolvedStatus.status,
     document: isPilot ? '44' : document ?? reference.slice(-6),
     accountNumber: accountNumber('40702', currencyCode, accountReference),
     currency,

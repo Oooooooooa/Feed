@@ -257,11 +257,22 @@
   const brandImages = [...document.querySelectorAll('.brand-pill__logo')];
   const originalBrandSources = brandImages.map(image => image.getAttribute('src'));
   function setLayout(value) {
+    if (value === 'kulich') {
+      const url = new URL('./kulich.html?layout=kulich', location.href);
+      const variant = document.querySelector('.home-operations')?.dataset.operationsFeedVariant;
+      if (variant) url.searchParams.set('feed', variant === 'current' ? 'variant-1' : 'variant-2');
+      location.assign(url);
+      return;
+    }
     if (value === 'future') {
       location.assign('./future/desktop-20260521d.html?layout=future');
       return;
     }
     const url = new URL(location.href);
+    if (value !== 'new' && url.searchParams.get('from') === 'kulich') {
+      url.searchParams.delete('from');
+      url.searchParams.delete('page');
+    }
     url.searchParams.set('layout', value);
     history.replaceState(null, '', url);
     dashboard.dataset.accountLayout = value;

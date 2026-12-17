@@ -571,7 +571,7 @@
               <link rel="stylesheet" href="../operations-dialog/launcher.css">
               <script type="module" src="../operations-dialog/launcher.js"></script>
               <link rel="stylesheet" href="../operations-feed/styles.css?v=20261210-startup">
-              <script type="module" src="../operations-feed/main.js?v=20261210-startup"></script>
+              <script type="module" src="../operations-feed/main.js?v=20261210-credited-status"></script>
               <header class="home-card__header"><h2>Платежи и операции</h2></header>
               <div class="home-status-tabs" role="group" aria-label="Статус операций">
                 <button type="button" aria-pressed="true" data-operation-status="all">Все <span data-operation-count></span></button>
@@ -1127,6 +1127,7 @@
           <button class="prototype-mode-pill" type="button" data-prototype-layout="old" aria-pressed="false">old</button>
           <button class="prototype-mode-pill" type="button" data-prototype-layout="new" aria-pressed="false">new</button>
           <button class="prototype-mode-pill is-active" type="button" data-prototype-layout="future" aria-pressed="true">Future</button>
+          <button class="prototype-mode-pill" type="button" data-prototype-layout="kulich" aria-pressed="false">Kulich</button>
         </div>
         <div class="prototype-mode-switch" role="group" aria-label="Структура меню">
           <button class="prototype-mode-pill is-active" type="button" data-nav-structure-mode="current" aria-pressed="true">Как сейчас</button>
@@ -1149,7 +1150,8 @@
       document.querySelectorAll('[data-prototype-layout]').forEach(button => {
         button.addEventListener('click', () => {
           const layout = button.dataset.prototypeLayout;
-          if (layout !== 'future') location.assign('../desktop-20260521d.html?layout=' + layout);
+          if (layout === 'kulich') location.assign('../kulich.html?layout=kulich');
+          else if (layout !== 'future') location.assign('../desktop-20260521d.html?layout=' + layout);
         });
       });
     </script>

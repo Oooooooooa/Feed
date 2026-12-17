@@ -1,0 +1,38 @@
+.kit-operation-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.kit-operation-actions .kit-operation-action[data-size='m'] {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  gap: 12px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+  font: 400 15px/24px var(--tui-font);
+}
+
+.kit-operation-actions .kit-operation-action:hover { background: var(--tui-background-base-alt); }
+.kit-operation-action img { display: block; flex-shrink: 0; }
+.kit-operation-action > span { overflow: hidden; text-overflow: ellipsis; }
+
+.kit-operation-actions .kit-operation-action-more[data-size='m'] {
+  width: 44px;
+  justify-content: center;
+  padding: 0;
+  border-radius: 5px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .12);
+  color: #336fee;
+  font-weight: 500;
+}
+
+.kit-operation-action[data-overflow] {
+  position: absolute;
+  visibility: hidden;
+}
