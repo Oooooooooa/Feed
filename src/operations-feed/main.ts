@@ -54,7 +54,7 @@ const paymentTypeLabels: Partial<Record<string, string>> = {
   imports: [TuiLink, TuiTitle, PaymentColumnSettings],
   hostDirectives: [{directive: TuiHeader, inputs: ['tuiHeader']}],
   template: `
-    @if (!paymentsPage()) {
+    @if (!paymentsPage() || showPaymentsTitle()) {
       <h2 tuiTitle>
         @if (oldLayout()) {
           <span class="operations-heading-sections operations-medium-text" role="group" aria-label="Разделы операций">
@@ -86,6 +86,7 @@ class OperationsHeading {
   readonly oldLayout = input(false);
   readonly newLayout = input(false);
   readonly paymentsPage = input(false);
+  readonly showPaymentsTitle = input(false);
   readonly paymentsSection = input<PaymentsSection>('payments');
   readonly columnLayout = input<WritableSignal<PaymentColumnLayout>>();
   protected readonly sections = sections;
@@ -764,6 +765,7 @@ function mountOperations(app: ApplicationRef, block: HTMLElement): void {
   const headingView = heading
     ? mount(app, OperationsHeading, heading, {
       tuiHeader: isOld() || isNew() ? 'h5' : 'h6',
+      showPaymentsTitle: block.hasAttribute('data-payments-title'),
       newLayout: isNew(),
       oldLayout: isOld(),
       columnLayout: preferences.layout,
