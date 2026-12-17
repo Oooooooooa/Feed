@@ -58,6 +58,10 @@
     #feed-widget .payments-table-head :is(.payments-column-filter-name, .payments-column-label, .payments-column-filter-icon) {
       translate: 0 -1px;
     }
+    /* Let the checkbox stack above the row-wide details button. */
+    #feed-widget .payments-table-row [data-payment-column="counterparty"] {
+      isolation: auto;
+    }
     #feed-widget .payments-table-head-scroll {
       --chip-inset: 10px;
       margin-inline: calc(-1 * var(--chip-inset));
