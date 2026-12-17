@@ -18,7 +18,7 @@ import {provideEventPlugins} from '@taiga-ui/event-plugins';
             <img [src]="'./kulich/previews/filters-' + number + '.png?v=2'" alt="" />
           </div>
         </a>
-        <a tuiButton size="l" appearance="primary" [href]="url" target="_blank" rel="noopener"
+        <a tuiButton size="l" appearance="secondary" [href]="url" target="_blank" rel="noopener"
           [attr.aria-label]="'Перейти в новой вкладке. ' + description">Перейти</a>
       </article>
     }
